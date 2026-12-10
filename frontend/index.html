@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CemSearch — search cemetery and burial records to trace your family history.">
+  <meta name="description" content="CemSearch: search burial records from 960 cemeteries across south-central Ontario, Canada, to trace your family history.">
   <title>CemSearch | In Search of our Roots</title>
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -39,7 +39,7 @@
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="search.html">Search Records</a></li>
-          <li><a href="#">Cemeteries</a></li>
+          <li><a href="cemeteries.html">Cemeteries</a></li>
           <li><a href="tutorial.html">Tutorial</a></li>
           <li><a href="#">About</a></li>
           <li><a href="#" class="btn btn-outline btn-sm">Contribute</a></li>
@@ -52,11 +52,12 @@
     <!-- ============ Hero + Search ============ -->
     <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">Genealogy &amp; Burial Records</p>
+        <p class="eyebrow">South-Central Ontario · Genealogy &amp; Burial Records</p>
         <h1>Honoring the past.<br>Connecting generations.</h1>
         <p class="hero-lede">
-          Search interment records, headstone inscriptions, and cemetery
-          histories to discover where your ancestors rest.
+          Search burial records, headstone inscriptions, and family notes from
+          960 cemeteries across south-central Ontario, from Haliburton to the
+          Quebec border, and discover where your ancestors rest.
         </p>
 
         <form class="search-card" action="#" method="get" role="search">
@@ -80,7 +81,7 @@
             </div>
             <div class="field field-wide">
               <label for="cemetery">Cemetery or location</label>
-              <input id="cemetery" name="where" type="text" autocomplete="off" placeholder="Cemetery name, city, county, or state">
+              <input id="cemetery" name="where" type="text" autocomplete="off" placeholder="Cemetery, township, or county">
             </div>
             <div class="field field-action">
               <button type="submit" class="btn btn-primary btn-block">
@@ -95,12 +96,53 @@
     </section>
 
     <!-- ============ Stats ============ -->
-    <section class="stats" aria-label="Collection at a glance">
+    <section class="stats" aria-label="The CemSearch collection at a glance">
       <div class="container stats-grid">
-        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Burial records</span></div>
-        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Cemeteries indexed</span></div>
-        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Headstone photographs</span></div>
-        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Volunteer contributors</span></div>
+        <div class="stat"><span class="stat-num">960</span><span class="stat-label">Cemeteries documented</span></div>
+        <div class="stat"><span class="stat-num">27</span><span class="stat-label">Ontario counties</span></div>
+        <div class="stat"><span class="stat-num">463,115</span><span class="stat-label">Burial transcriptions</span></div>
+        <div class="stat"><span class="stat-num">45,750</span><span class="stat-label">Monument photographs</span></div>
+      </div>
+    </section>
+
+    <!-- ============ Coverage area ============ -->
+    <section class="section coverage">
+      <div class="container coverage-inner">
+        <div class="coverage-text">
+          <p class="eyebrow">Our Coverage Area</p>
+          <h2>Rooted in south-central Ontario</h2>
+          <div class="rule rule-left" aria-hidden="true"></div>
+          <p>
+            CemSearch is a genealogy resource built for people searching for
+            their roots in a 27-county area of south-central Ontario, Canada.
+            Volunteers have been documenting its cemeteries since the late 1990s,
+            and the work continues today.
+          </p>
+          <ul class="extent-list">
+            <li><span>North</span> to Haliburton</li>
+            <li><span>East</span> to the Quebec border</li>
+            <li><span>West</span> to Bowmanville</li>
+            <li><span>Beyond</span> a few selected cemeteries in Connecticut, USA</li>
+          </ul>
+          <a href="cemeteries.html" class="btn btn-outline">Explore the cemetery map</a>
+        </div>
+
+        <figure class="compass" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="150" class="ring"/>
+            <circle cx="160" cy="160" r="118" class="ring ring-inner"/>
+            <path d="M160 26 176 144 160 160 144 144Z" class="pt pt-dark"/>
+            <path d="M160 294 144 176 160 160 176 176Z" class="pt"/>
+            <path d="M294 160 176 176 160 160 176 144Z" class="pt pt-dark"/>
+            <path d="M26 160 144 144 160 160 144 176Z" class="pt"/>
+            <path d="M160 92 168 152 160 160 152 152Z M228 160 168 168 160 160 168 152Z M160 228 152 168 160 160 168 168Z M92 160 152 152 160 160 152 168Z" class="pt pt-minor" transform="rotate(45 160 160)"/>
+            <circle cx="160" cy="160" r="7" class="hub"/>
+          </svg>
+          <span class="cp cp-n">Haliburton</span>
+          <span class="cp cp-e">Quebec<br>border</span>
+          <span class="cp cp-s">Lake Ontario</span>
+          <span class="cp cp-w">Bowmanville</span>
+        </figure>
       </div>
     </section>
 
@@ -120,7 +162,7 @@
             </div>
             <h3>Search by Name</h3>
             <p>Look up individuals by name, dates, and location across every cemetery in our index.</p>
-            <a href="#" class="card-link">Start a search <span aria-hidden="true">→</span></a>
+            <a href="search.html" class="card-link">Start a search <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card">
@@ -128,8 +170,8 @@
               <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             </div>
             <h3>Browse Cemeteries</h3>
-            <p>Explore cemeteries by state and county, with maps, histories, and section plats.</p>
-            <a href="#" class="card-link">Browse locations <span aria-hidden="true">→</span></a>
+            <p>Find cemeteries across south-central Ontario on our coverage map, with details for each one.</p>
+            <a href="cemeteries.html" class="card-link">Browse locations <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card">
@@ -225,13 +267,13 @@
       <div class="footer-brand">
         <span class="brand-name">CemSearch</span>
         <span class="brand-tagline">In Search of our Roots</span>
-        <p>A free genealogy resource dedicated to documenting and preserving cemetery and burial records.</p>
+        <p>A free genealogy resource documenting and preserving cemetery and burial records across south-central Ontario, Canada.</p>
       </div>
       <nav aria-label="Research">
         <h4>Research</h4>
         <ul>
           <li><a href="search.html">Search Records</a></li>
-          <li><a href="#">Browse Cemeteries</a></li>
+          <li><a href="cemeteries.html">Browse Cemeteries</a></li>
           <li><a href="tutorial.html">Tutorial</a></li>
         </ul>
       </nav>

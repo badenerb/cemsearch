@@ -529,6 +529,83 @@ kbd {
 .tutorial-cta h2 { font-size: 2rem; }
 
 /* ==========================================================================
+   Homepage: coverage area
+   ========================================================================== */
+.coverage { padding-bottom: 4rem; }
+.coverage-inner {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center;
+}
+.coverage h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: .75rem; }
+.rule-left { margin: 0 0 1.5rem; }
+.coverage-text > p { color: var(--c-ink-soft); }
+.extent-list {
+  margin: 1.5rem 0 2rem;
+  border-top: 1px solid var(--c-border);
+}
+.extent-list li {
+  display: grid; grid-template-columns: 90px 1fr; align-items: baseline;
+  padding: .7rem 0; border-bottom: 1px solid var(--c-border);
+  color: var(--c-ink);
+}
+.extent-list span {
+  font-size: .75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .14em; color: var(--c-gold-dk);
+}
+
+.compass {
+  position: relative; margin: 0 auto;
+  width: 100%; max-width: 460px; aspect-ratio: 460 / 360;
+  padding: 2.25rem 5.25rem;
+}
+.compass svg { width: 100%; height: 100%; overflow: visible; }
+.compass .ring { fill: none; stroke: var(--c-border); stroke-width: 1.5; }
+.compass .ring-inner { stroke: var(--c-gold); stroke-dasharray: 2 6; }
+.compass .pt { fill: #d9d1bf; }
+.compass .pt-dark { fill: var(--c-primary); }
+.compass .pt-minor { fill: var(--c-gold); opacity: .55; }
+.compass .hub { fill: var(--c-gold); }
+.cp {
+  position: absolute;
+  font-family: var(--font-serif); font-style: italic; font-weight: 600;
+  font-size: 1.15rem; color: var(--c-ink); line-height: 1.1; text-align: center;
+}
+.cp-n { top: 0; left: 50%; transform: translateX(-50%); }
+.cp-s { bottom: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--c-muted); }
+.cp-e { right: 0; top: 50%; transform: translateY(-50%); }
+.cp-w { left: 0; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   Cemeteries page
+   ========================================================================== */
+.stats-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.section-sub { max-width: 620px; margin: 1.25rem auto 0; color: var(--c-ink-soft); }
+
+.map-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-top: 4px solid var(--c-gold);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.map-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem 1.5rem;
+  padding: .9rem 1.25rem; border-bottom: 1px solid var(--c-border);
+}
+.map-hint { margin: 0; color: var(--c-ink-soft); font-size: .95rem; }
+.map-actions { display: flex; gap: .6rem; }
+.map-frame { position: relative; height: 620px; background: var(--c-bg-alt); }
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-card:fullscreen { border-radius: 0; border: 0; }
+.map-card:fullscreen .map-frame { flex: 1; height: auto; }
+.map-note { margin: 1rem 0 0; font-size: .9rem; color: var(--c-muted); text-align: center; }
+
+.badge-link { text-decoration: none; }
+.badge-link:hover { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+
+/* ==========================================================================
    Search page
    ========================================================================== */
 .page-banner-compact { padding: 2.25rem 0 2.5rem; }
@@ -672,7 +749,19 @@ kbd {
   .panel-actions { grid-column: 1 / -1; flex-direction: row; justify-content: center; }
   .panel-actions .btn-block { width: auto; min-width: 200px; }
 }
+@media (max-width: 860px) {
+  .coverage-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .compass { max-width: 320px; }
+  .map-frame { height: 480px; }
+  .stats-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-grid-3 .stat + .stat { border-top: 0; border-left: 1px solid var(--c-border); }
+}
 @media (max-width: 700px) {
+  .stats-grid-3 .stat { padding: 1.5rem .5rem; }
+  .stats-grid-3 .stat-num { font-size: 1.9rem; }
+  .map-frame { height: 420px; }
+  .cp { font-size: 1rem; }
+  .compass { padding: 2rem 4.25rem; }
   .search-panel { grid-template-columns: 1fr; }
   .col-loc, .col-age { display: none; }
   .record-fields { grid-template-columns: 1fr; }

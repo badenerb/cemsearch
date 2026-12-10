@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Map of the cemeteries CemSearch documents across south-central Ontario, Canada.">
+  <title>Cemeteries | CemSearch</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CemSearch home">
+        <img class="brand-mark" src="images/logo.png" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">CemSearch</span>
+          <span class="brand-tagline">In Search of our Roots</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Search Records</a></li>
+          <li><a href="cemeteries.html" aria-current="page">Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#" class="btn btn-outline btn-sm">Contribute</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Cemeteries</span>
+        </nav>
+        <h1>Cemeteries</h1>
+        <p class="page-lede">
+          Our coverage area spans 27 counties of south-central Ontario, from
+          Haliburton in the north to the Quebec border in the east and
+          Bowmanville in the west.
+        </p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Cemetery coverage">
+      <div class="container stats-grid stats-grid-3">
+        <div class="stat"><span class="stat-num">960</span><span class="stat-label">Cemeteries documented</span></div>
+        <div class="stat"><span class="stat-num">449</span><span class="stat-label">Shown on the map</span></div>
+        <div class="stat"><span class="stat-num">474</span><span class="stat-label">Awaiting coordinates</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Coverage Map</p>
+          <h2>Find a cemetery</h2>
+          <div class="rule" aria-hidden="true"></div>
+        </header>
+
+        <div class="map-card" id="map-card">
+          <div class="map-toolbar">
+            <p class="map-hint">Zoom in to explore. Click any marker to see what we know about that cemetery.</p>
+            <div class="map-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="map-reset">Reset map</button>
+              <button type="button" class="btn btn-primary btn-sm" id="map-fullscreen">Full screen</button>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe id="coverage-map"
+              src="https://www.google.com/maps/d/embed?mid=1Ba6hzMxzKx0hPqoX_hryzQbSja3KQUzc"
+              title="Map of cemeteries in the CemSearch coverage area"
+              loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <p class="map-note">
+          Cemeteries still awaiting GPS coordinates aren’t on the map yet. In full
+          screen, press <kbd>Esc</kbd> to exit.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Searchable Online</p>
+          <h2>Cemeteries on the new site</h2>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="section-sub">
+            We are moving the CemSearch collection to this new site one cemetery
+            at a time. These cemeteries can be searched here now.
+          </p>
+        </header>
+        <ul class="cemetery-list" id="online-cemeteries">
+          <li class="cemetery-item"><p class="meta">Loading…</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">CemSearch</span>
+        <span class="brand-tagline">In Search of our Roots</span>
+        <p>A free genealogy resource documenting and preserving cemetery and burial records across south-central Ontario, Canada.</p>
+      </div>
+      <nav aria-label="Research">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="search.html">Search Records</a></li>
+          <li><a href="cemeteries.html">Browse Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Get involved">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Submit a Record</a></li>
+          <li><a href="#">Report a Correction</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> CemSearch. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cemeteries.js"></script>
+</body>
+</html>
