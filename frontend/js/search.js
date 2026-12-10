@@ -181,7 +181,7 @@
     }
   }
 
-  const isDefault = (f, v) => (f === 'lm' && v === 'exact') || (f === 'fm' && v === 'starts') || (f === 'range' && v === '0');
+  const isDefault = (f, v) => ((f === 'lm' || f === 'fm') && v === 'contains') || (f === 'range' && v === '0');
 
   /* ---------- Rendering ---------- */
 
@@ -196,7 +196,7 @@
       els.empty.replaceChildren(
         el('p', { textContent: 'No records match your search. Try:' }),
         el('ul', { className: 'check-list' },
-          el('li', { textContent: '“Sounds like” or “Starts with” for the last name' }),
+          el('li', { textContent: '“Sounds like” for the last name, if you aren’t sure of the spelling' }),
           el('li', { textContent: 'Removing the dates, or widening the year range' }),
           el('li', { textContent: 'Fewer words in “Notes contain”' })));
       return;
@@ -310,8 +310,8 @@
   load().then(() => {
     const params = new URLSearchParams(location.search);
     const q = Object.fromEntries(FIELDS.map(f => [f, params.get(f) || '']));
-    if (!q.lm) q.lm = 'exact';
-    if (!q.fm) q.fm = 'starts';
+    if (!q.lm) q.lm = 'contains';   // Contains is the default: broadest useful match
+    if (!q.fm) q.fm = 'contains';
     if (!q.range) q.range = '0';
     writeForm(q);
     if (params.get('all')) run(q, { updateUrl: false, browse: true });
