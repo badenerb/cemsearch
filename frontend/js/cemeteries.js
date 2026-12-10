@@ -34,7 +34,7 @@
           el('h3', {}, el('a', { href: `search.html?cemetery=${encodeURIComponent(c.code)}`, textContent: `${c.name} Cemetery` })),
           el('p', { className: 'meta', textContent: c.location ? `${c.location}, Ontario` : 'Ontario' })),
         el('a', { className: 'badge badge-link', href: `search.html?cemetery=${encodeURIComponent(c.code)}`,
-                  textContent: `Search ${c.count.toLocaleString()} records` }))));
+                  textContent: `Search ${c.count.toLocaleString('en-CA')} records` }))));
     })
     .catch(() => {
       list.replaceChildren(el('li', { className: 'cemetery-item' },

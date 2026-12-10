@@ -79,7 +79,7 @@
     for (const c of data.cemeteries) {
       els.cemetery.append(el('option', { value: c.code, textContent: c.name }));
     }
-    const n = records.length.toLocaleString();
+    const n = records.length.toLocaleString('en-CA');
     const k = data.cemeteries.length;
     els.summary.textContent = `Searching ${n} burial records from ${k} ` +
       `cemeter${k === 1 ? 'y' : 'ies'}. More cemeteries will be added as they are converted.`;
@@ -173,7 +173,7 @@
     }
 
     const label = browse ? 'All records' : 'Found';
-    els.status.textContent = `${label}: ${n.toLocaleString()} record${n === 1 ? '' : 's'}` +
+    els.status.textContent = `${label}: ${n.toLocaleString('en-CA')} record${n === 1 ? '' : 's'}` +
       (!browse && q.notes && n > 100 ? '. Tip: add more words to “Notes contain” to narrow this down.' : '');
     renderPage();
   }
