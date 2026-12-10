@@ -28,7 +28,8 @@ def clean(value):
     return re.sub(r"\s+", " ", str(value)).strip()
 
 
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]*\w")
+# Tolerates stray spaces typed around "@" or dots, e.g. "name@ rogers.com".
+EMAIL = re.compile(r"[\w.+-]+\s*@\s*[\w-]+(?:\s*\.\s*[\w-]+)+")
 PHONE = re.compile(r"\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
 POSTAL = re.compile(r"\b[A-Z]\d[A-Z]\s?\d[A-Z]\d\b")  # Canadian postal code
 STREET = re.compile(r",?\s*\b\d+\s+(?:[A-Z][\w']*\s+){1,3}"
