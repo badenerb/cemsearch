@@ -60,16 +60,16 @@
           Quebec border, and discover where your ancestors rest.
         </p>
 
-        <form class="search-card" action="#" method="get" role="search">
+        <form class="search-card" id="home-search" action="search.html" method="get" role="search">
           <h2 class="search-title">Search Burial Records</h2>
           <div class="search-grid">
             <div class="field">
               <label for="first-name">First name</label>
-              <input id="first-name" name="first" type="text" autocomplete="off" placeholder="e.g. Margaret">
+              <input id="first-name" name="first" type="text" autocomplete="off" placeholder="e.g. Charles">
             </div>
             <div class="field">
               <label for="last-name">Last name <span class="req" aria-hidden="true">*</span></label>
-              <input id="last-name" name="last" type="text" autocomplete="off" placeholder="e.g. Whitaker" required>
+              <input id="last-name" name="last" type="text" autocomplete="off" placeholder="e.g. Henwood" required>
             </div>
             <div class="field">
               <label for="birth-year">Birth year</label>
@@ -80,8 +80,10 @@
               <input id="death-year" name="died" type="number" inputmode="numeric" min="1500" max="2100" placeholder="YYYY">
             </div>
             <div class="field field-wide">
-              <label for="cemetery">Cemetery or location</label>
-              <input id="cemetery" name="where" type="text" autocomplete="off" placeholder="Cemetery, township, or county">
+              <label for="cemetery">Cemetery</label>
+              <select id="cemetery" name="cemetery">
+                <option value="">All cemeteries</option>
+              </select>
             </div>
             <div class="field field-action">
               <button type="submit" class="btn btn-primary btn-block">
@@ -90,7 +92,10 @@
               </button>
             </div>
           </div>
-          <p class="search-help"><a href="#">Advanced search</a> · <a href="tutorial.html#name-matching">Search tips</a></p>
+          <p class="search-help">
+            <span id="search-scope"></span>
+            <a href="search.html">Advanced search</a> · <a href="tutorial.html#name-matching">Search tips</a>
+          </p>
         </form>
       </div>
     </section>
@@ -300,5 +305,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
