@@ -1,0 +1,8 @@
+{
+  "_comment": "Settings for scripts/build_site.py. At launch on cemsearch.ca: set base_url to the live address and indexable to true.",
+  "base_url": "https://badenerb.github.io/cemsearch",
+  "indexable": false,
+  "recent_years": 25,
+  "crawl_delay": 2,
+  "contact_email": "helpus@cemsearch.ca"
+}

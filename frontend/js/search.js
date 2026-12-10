@@ -5,7 +5,7 @@
  * bookmarked or shared, and so other pages can link straight to a search.
  *
  * Clicking a name opens a quick view; from there "View full record" goes to
- * record.html. Name links point at record.html too, so opening one in a new
+ * its record page. Name links point at the record page too, so opening one in a new
  * tab goes straight to the full page.
  */
 (() => {

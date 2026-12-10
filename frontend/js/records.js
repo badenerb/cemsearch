@@ -65,7 +65,8 @@ window.CemRecords = (() => {
   const plotParts = r => [r.section && `Sec. ${r.section}`, r.row && `Row ${r.row}`, r.stone && `Stone ${r.stone}`]
     .filter(Boolean);
   const stoneKey = r => r.stone ? [r.code, r.section, r.row, r.stone].join('|') : null;
-  const recordUrl = r => `record.html?id=${encodeURIComponent(r.uid)}`;
+  // Each record has a pre-built page (made by scripts/build_site.py).
+  const recordUrl = r => `records/${encodeURIComponent(r.uid)}.html`;
 
   // The labelled facts shown for a record, in display order, blanks removed.
   function detailFields(r) {

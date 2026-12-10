@@ -1,15 +1,43 @@
-/* CemSearch — full record page: record.html?id=<CODE>-<id>, e.g. ?id=CANTON-94.
+/* CemSearch — full record page.
  *
- * Loads only the cemetery the record belongs to. Sections for photographs
+ * Two modes:
+ *  - records/<CODE>-<id>.html: pre-built by scripts/build_site.py with all
+ *    content in the HTML (readable by search engines without JavaScript).
+ *    Here the script only wires up the buttons.
+ *  - record.html?id=<CODE>-<id>: the template, filled in from the data. The
+ *    published site redirects it to the pre-built page.
+ *
+ * In template mode, loads only the cemetery the record belongs to. Sections for photographs
  * are in place: when records gain a `photos` list
  * ([{ src, caption }], paths relative to the site), they are shown here.
  */
 (() => {
+  const $ = id => document.getElementById(id);
+
+  function wireCopy(getText) {
+    $('rec-cite-copy').addEventListener('click', async e => {
+      try {
+        await navigator.clipboard.writeText(getText());
+        e.target.textContent = 'Copied';
+      } catch {
+        e.target.textContent = 'Select the text above to copy';
+      }
+      setTimeout(() => { e.target.textContent = 'Copy citation'; }, 2500);
+    });
+  }
+
+  if (document.body.hasAttribute('data-static-record')) {
+    $('rec-print').addEventListener('click', () => window.print());
+    setBackLink();
+    const accessed = document.querySelector('.js-accessed');
+    if (accessed) accessed.textContent = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+    wireCopy(() => $('rec-cite').textContent.trim());
+    return;
+  }
+
   const {
     lifeSpan, shortSpan, fullName, plotParts, stoneKey, recordUrl, el, detailFields, loadForUid,
   } = window.CemRecords;
-
-  const $ = id => document.getElementById(id);
   const uid = new URLSearchParams(location.search).get('id') || '';
 
   function notFound() {
@@ -85,15 +113,7 @@
 
     const cite = citation(r);
     $('rec-cite').textContent = cite;
-    $('rec-cite-copy').addEventListener('click', async e => {
-      try {
-        await navigator.clipboard.writeText(cite);
-        e.target.textContent = 'Copied';
-      } catch {
-        e.target.textContent = 'Select the text above to copy';
-      }
-      setTimeout(() => { e.target.textContent = 'Copy citation'; }, 2500);
-    });
+    wireCopy(() => cite);
 
     $('rec-actions').hidden = false;
     $('rec-body').hidden = false;

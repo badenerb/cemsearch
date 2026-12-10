@@ -23,9 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # Adds record pages, sitemap, robots.txt, llms.txt and search tags.
+      - name: Build site
+        run: python3 scripts/build_site.py
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: frontend
+          path: _site
 
   deploy:
     needs: build
