@@ -29,3 +29,15 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
     if (el) observer.observe(el);
   });
 }
+
+// Email links are assembled here rather than written in the HTML, so the
+// address isn't sitting in the page source for spam bots to collect.
+document.querySelectorAll('.js-email').forEach(a => {
+  const address = `${a.dataset.user}@${a.dataset.domain}`;
+  const subject = a.dataset.subject ? `?subject=${encodeURIComponent(a.dataset.subject)}` : '';
+  a.href = `mailto:${address}${subject}`;
+  a.textContent = address;
+});
+
+// Other places that show the current year.
+document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });

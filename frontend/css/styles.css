@@ -262,7 +262,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Cards ---------- */
 .card-grid {
   display: grid; gap: 1.5rem;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 .card {
   background: var(--c-surface);
@@ -336,7 +336,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Footer ---------- */
 .site-footer { background: #182622; color: #aeb9b5; padding-top: 4rem; font-size: .95rem; }
 .footer-grid {
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem;
   padding-bottom: 3rem;
 }
 .footer-brand .brand-name { color: #fff; display: block; line-height: 1.1; }
@@ -610,6 +610,87 @@ kbd {
 .badge-link:hover { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
 
 /* ==========================================================================
+   About page
+   ========================================================================== */
+.prose-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 4rem;
+  padding-top: 3.5rem; padding-bottom: 5rem; align-items: start;
+}
+.prose { max-width: 720px; }
+.prose section { padding-bottom: 2.25rem; margin-bottom: 2.25rem; border-bottom: 1px solid var(--c-border); }
+.prose section:last-child { border-bottom: 0; margin-bottom: 0; }
+.prose h2 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
+.prose p, .prose li { color: var(--c-ink-soft); }
+.source-list { margin: .5rem 0 1.25rem; }
+
+.prose-aside { position: sticky; top: 96px; }
+.aside-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border); border-top: 4px solid var(--c-gold);
+  border-radius: 10px; padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.glance { margin: 0 0 1.5rem; }
+.glance > div { padding: .75rem 0; border-bottom: 1px solid var(--c-bg-alt); }
+.glance dt {
+  font-family: var(--font-serif); font-size: 1.9rem; font-weight: 700;
+  color: var(--c-primary); line-height: 1.1;
+}
+.glance dd { margin: .15rem 0 0; font-size: .85rem; color: var(--c-muted); text-transform: uppercase; letter-spacing: .08em; }
+.aside-card .btn-text { display: block; text-align: center; margin-top: .25rem; }
+
+/* ==========================================================================
+   Contact page
+   ========================================================================== */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.contact-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border); border-top: 4px solid var(--c-gold);
+  border-radius: 10px; padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+.contact-card .card-icon svg {
+  width: 24px; height: 24px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.contact-card h2, .contact-help h2 { font-size: 1.9rem; }
+.contact-card p, .contact-help p, .contact-help li { color: var(--c-ink-soft); }
+.contact-email { margin: 1.5rem 0 0; }
+.contact-email .btn { font-size: 1.05rem; overflow-wrap: anywhere; }
+.contact-help { padding-top: .5rem; }
+
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+.team-card {
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 2rem 1.5rem; text-align: center;
+}
+.team-card h3 { font-size: 1.6rem; margin: 1rem 0 .2rem; }
+.team-card p { color: var(--c-ink-soft); font-size: .975rem; margin: 0; }
+.team-role {
+  font-size: .78rem !important; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--c-gold-dk) !important; margin-bottom: .75rem !important;
+}
+.avatar {
+  display: inline-grid; place-items: center;
+  width: 76px; height: 76px; border-radius: 50%;
+  background: var(--c-primary); color: #fff;
+  font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; letter-spacing: .04em;
+  border: 3px solid var(--c-surface); box-shadow: 0 0 0 1px var(--c-gold);
+}
+.memoriam {
+  display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: start;
+  max-width: 820px; margin: 0 auto;
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-gold); border-radius: 10px;
+  padding: 2rem;
+}
+.memoriam h3 { font-size: 1.8rem; margin-bottom: .2rem; }
+.memoriam .eyebrow { margin-bottom: .3rem; }
+.memoriam p { color: var(--c-ink-soft); }
+.memoriam p:last-child { margin-bottom: 0; }
+.avatar-memoriam { background: #5b6461; }
+
+/* ==========================================================================
    Search page
    ========================================================================== */
 .page-banner-compact { padding: 2.25rem 0 2.5rem; }
@@ -770,10 +851,17 @@ kbd {
   .coverage-inner { grid-template-columns: 1fr; gap: 2.5rem; }
   .compass { max-width: 320px; }
   .map-frame { height: 480px; }
+  .prose-layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; }
+  .prose-aside { position: static; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
   .stats-grid-3 { grid-template-columns: repeat(3, 1fr); }
   .stats-grid-3 .stat + .stat { border-top: 0; border-left: 1px solid var(--c-border); }
 }
 @media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .memoriam { grid-template-columns: 1fr; padding: 1.5rem; }
+  .contact-card { padding: 1.5rem; }
   .stats-grid-3 .stat { padding: 1.5rem .5rem; }
   .stats-grid-3 .stat-num { font-size: 1.9rem; }
   .map-frame { height: 420px; }
@@ -796,8 +884,7 @@ kbd {
   .toc a[aria-current="true"] { border-left: 0; }
 }
 @media (max-width: 1024px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
 
