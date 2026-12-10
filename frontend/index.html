@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CemSearch — search cemetery and burial records to trace your family history.">
+  <title>CemSearch | Cemetery &amp; Burial Records Search</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CemSearch home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 30V13a8 8 0 0 1 16 0v17z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 9v10M12 13h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 30h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">CemSearch</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#">Search Records</a></li>
+          <li><a href="#">Cemeteries</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#" class="btn btn-outline btn-sm">Contribute</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero + Search ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Genealogy &amp; Burial Records</p>
+        <h1>Honoring the past.<br>Connecting generations.</h1>
+        <p class="hero-lede">
+          Search interment records, headstone inscriptions, and cemetery
+          histories to discover where your ancestors rest.
+        </p>
+
+        <form class="search-card" action="#" method="get" role="search">
+          <h2 class="search-title">Search Burial Records</h2>
+          <div class="search-grid">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input id="first-name" name="first" type="text" autocomplete="off" placeholder="e.g. Margaret">
+            </div>
+            <div class="field">
+              <label for="last-name">Last name <span class="req" aria-hidden="true">*</span></label>
+              <input id="last-name" name="last" type="text" autocomplete="off" placeholder="e.g. Whitaker" required>
+            </div>
+            <div class="field">
+              <label for="birth-year">Birth year</label>
+              <input id="birth-year" name="born" type="number" inputmode="numeric" min="1500" max="2100" placeholder="YYYY">
+            </div>
+            <div class="field">
+              <label for="death-year">Death year</label>
+              <input id="death-year" name="died" type="number" inputmode="numeric" min="1500" max="2100" placeholder="YYYY">
+            </div>
+            <div class="field field-wide">
+              <label for="cemetery">Cemetery or location</label>
+              <input id="cemetery" name="where" type="text" autocomplete="off" placeholder="Cemetery name, city, county, or state">
+            </div>
+            <div class="field field-action">
+              <button type="submit" class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Search
+              </button>
+            </div>
+          </div>
+          <p class="search-help"><a href="#">Advanced search</a> · <a href="#">Search tips</a></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ Stats ============ -->
+    <section class="stats" aria-label="Collection at a glance">
+      <div class="container stats-grid">
+        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Burial records</span></div>
+        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Cemeteries indexed</span></div>
+        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Headstone photographs</span></div>
+        <div class="stat"><span class="stat-num">—</span><span class="stat-label">Volunteer contributors</span></div>
+      </div>
+    </section>
+
+    <!-- ============ Ways to explore ============ -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Explore</p>
+          <h2>Ways to begin your research</h2>
+          <div class="rule" aria-hidden="true"></div>
+        </header>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </div>
+            <h3>Search by Name</h3>
+            <p>Look up individuals by name, dates, and location across every cemetery in our index.</p>
+            <a href="#" class="card-link">Start a search <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </div>
+            <h3>Browse Cemeteries</h3>
+            <p>Explore cemeteries by state and county, with maps, histories, and section plats.</p>
+            <a href="#" class="card-link">Browse locations <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v12"/><path d="M2 19h20M9 9h6M9 13h6"/></svg>
+            </div>
+            <h3>Research Guides</h3>
+            <p>Learn to read weathered stones, interpret symbols, and use sexton and church records.</p>
+            <a href="#" class="card-link">Read the guides <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+            </div>
+            <h3>Contribute Records</h3>
+            <p>Help preserve history by submitting photos, transcriptions, and corrections.</p>
+            <a href="#" class="card-link">Become a volunteer <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Recently added ============ -->
+    <section class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Recently Indexed</p>
+          <h2>Newly added cemeteries</h2>
+          <div class="rule" aria-hidden="true"></div>
+        </header>
+
+        <ul class="cemetery-list">
+          <!-- Placeholder rows: to be populated by the backend -->
+          <li class="cemetery-item">
+            <div>
+              <h3><a href="#">Cemetery Name</a></h3>
+              <p class="meta">City, County, State · Est. YYYY</p>
+            </div>
+            <span class="badge">0 records</span>
+          </li>
+          <li class="cemetery-item">
+            <div>
+              <h3><a href="#">Cemetery Name</a></h3>
+              <p class="meta">City, County, State · Est. YYYY</p>
+            </div>
+            <span class="badge">0 records</span>
+          </li>
+          <li class="cemetery-item">
+            <div>
+              <h3><a href="#">Cemetery Name</a></h3>
+              <p class="meta">City, County, State · Est. YYYY</p>
+            </div>
+            <span class="badge">0 records</span>
+          </li>
+          <li class="cemetery-item">
+            <div>
+              <h3><a href="#">Cemetery Name</a></h3>
+              <p class="meta">City, County, State · Est. YYYY</p>
+            </div>
+            <span class="badge">0 records</span>
+          </li>
+        </ul>
+
+        <div class="center">
+          <a href="#" class="btn btn-outline">View all cemeteries</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Call to action ============ -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <blockquote>
+          “To live in hearts we leave behind is not to die.”
+          <cite>— Thomas Campbell</cite>
+        </blockquote>
+        <div class="cta-body">
+          <h2>Help us preserve these records</h2>
+          <p>
+            Every photograph and transcription helps a family find their
+            history. Join our community of volunteers today.
+          </p>
+          <a href="#" class="btn btn-gold">Get involved</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">CemSearch</span>
+        <p>A free genealogy resource dedicated to documenting and preserving cemetery and burial records.</p>
+      </div>
+      <nav aria-label="Research">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="#">Search Records</a></li>
+          <li><a href="#">Browse Cemeteries</a></li>
+          <li><a href="#">Research Guides</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Get involved">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Submit a Record</a></li>
+          <li><a href="#">Report a Correction</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> CemSearch. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-open', !open);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
