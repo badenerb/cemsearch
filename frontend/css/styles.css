@@ -105,7 +105,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: flex; align-items: center; gap: .6rem;
   text-decoration: none; color: var(--c-primary);
 }
-.brand-mark { width: 30px; height: 30px; }
+.brand-mark { width: 40px; height: 40px; object-fit: contain; }
 .brand-name {
   font-family: var(--font-serif);
   font-size: 1.7rem; font-weight: 700; letter-spacing: .01em;
