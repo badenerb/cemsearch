@@ -1,12 +1,20 @@
 /* CemSearch — client-side burial record search.
  *
- * Loads data/cemeteries.json, then each cemetery's record file, and filters
- * in the browser. The search is kept in the URL (?last=...&lm=...) so results
- * can be bookmarked or shared, and so other pages can link straight to a search.
+ * Loads every cemetery's records (see records.js) and filters in the browser.
+ * The search is kept in the URL (?last=...&lm=...) so results can be
+ * bookmarked or shared, and so other pages can link straight to a search.
+ *
+ * Clicking a name opens a quick view; from there "View full record" goes to
+ * record.html. Name links point at record.html too, so opening one in a new
+ * tab goes straight to the full page.
  */
 (() => {
+  const {
+    norm, soundex, year, formatDate, lifeSpan, shortSpan, fullName, sortName,
+    plotParts, stoneKey, recordUrl, el, fieldList, loadAll,
+  } = window.CemRecords;
+
   const PAGE_SIZE = 25;
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const FIELDS = ['last', 'lm', 'first', 'fm', 'born', 'died', 'range', 'cemetery', 'notes'];
 
   const $ = id => document.getElementById(id);
@@ -22,25 +30,7 @@
   let page = 0;
   let sort = { key: 'name', dir: 1 };
 
-  /* ---------- Helpers ---------- */
-
-  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-
-  // Standard American Soundex.
-  function soundex(name) {
-    const codes = { b: 1, f: 1, p: 1, v: 1, c: 2, g: 2, j: 2, k: 2, q: 2, s: 2, x: 2, z: 2,
-                    d: 3, t: 3, l: 4, m: 5, n: 5, r: 6 };
-    const letters = norm(name).replace(/[^a-z]/g, '');
-    if (!letters) return '';
-    let out = letters[0].toUpperCase();
-    let prev = codes[letters[0]] || 0;
-    for (const c of letters.slice(1)) {
-      const code = codes[c] || 0;
-      if (code && code !== prev) out += code;
-      if (c !== 'h' && c !== 'w') prev = code;
-    }
-    return (out + '000').slice(0, 4);
-  }
+  /* ---------- Matching ---------- */
 
   // Does `value` match `query` under the chosen mode? Multi-word names match
   // if any word does (so "Ann" finds "Margaret Ann" with Starts with).
@@ -60,35 +50,6 @@
     return false;
   }
 
-  // Dates are "YYYYMMDD" with "?" for unknown digits.
-  function year(d) {
-    const y = (d || '').slice(0, 4);
-    return /^\d{4}$/.test(y) ? Number(y) : null;
-  }
-
-  function formatDate(d) {
-    if (!d) return '';
-    const y = d.slice(0, 4), m = d.slice(4, 6), day = d.slice(6, 8);
-    const month = /^\d\d$/.test(m) && +m >= 1 && +m <= 12 ? MONTHS[+m - 1] : '';
-    const dd = month && /^\d\d$/.test(day) && +day > 0 ? String(+day) : '';
-    return [dd, month, y].filter(Boolean).join(' ');
-  }
-
-  function formatAge(age) {
-    if (!age) return '';
-    const [y, m, d] = age;
-    const parts = [];
-    if (y != null) parts.push(`${y} yr${y === 1 ? '' : 's'}`);
-    if (m) parts.push(`${m} mo${m === 1 ? '' : 's'}`);
-    if (d) parts.push(`${d} day${d === 1 ? '' : 's'}`);
-    return parts.join(', ');
-  }
-
-  const fullName = r => [r.given, r.surname].filter(Boolean).join(' ') || 'Unknown';
-  const sortName = r => `${r.surname || ''}, ${r.given || ''}`.replace(/^, |, $/, '') || 'Unknown';
-  const plotParts = r => [r.section && `Sec. ${r.section}`, r.row && `Row ${r.row}`, r.stone && `Stone ${r.stone}`]
-    .filter(Boolean);
-
   // Location cell: each part stays on one line, but the cell can wrap between parts.
   function plotCell(r) {
     const td = el('td', { className: 'col-loc' });
@@ -98,31 +59,30 @@
     });
     return td;
   }
-  const stoneKey = r => r.stone ? [r.code, r.section, r.row, r.stone].join('|') : null;
 
-  function el(tag, props = {}, ...children) {
-    const node = document.createElement(tag);
-    Object.assign(node, props);
-    for (const c of children) if (c != null) node.append(c);
-    return node;
+  // A link to a record: opens the quick view, but is a real link to the full page.
+  function recordLink(r, text) {
+    const a = el('a', { href: recordUrl(r), textContent: text });
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // new tab: full page
+      e.preventDefault();
+      openRecord(r);
+    });
+    return a;
   }
 
   /* ---------- Data ---------- */
 
   async function load() {
-    const manifest = await fetch('data/cemeteries.json').then(r => r.json());
-    const files = await Promise.all(manifest.cemeteries.map(c =>
-      fetch(`data/${c.file}`).then(r => r.json()).then(d => ({ ...c, data: d }))));
-
-    for (const c of files) {
+    const data = await loadAll();
+    records = data.records;
+    for (const c of data.cemeteries) {
       els.cemetery.append(el('option', { value: c.code, textContent: c.name }));
-      for (const r of c.data.records) {
-        records.push({ ...r, code: c.code, cemetery: c.name, uid: `${c.code}-${r.id}` });
-      }
     }
     const n = records.length.toLocaleString();
-    els.summary.textContent = `Searching ${n} burial records from ${files.length} ` +
-      `cemeter${files.length === 1 ? 'y' : 'ies'}. More cemeteries will be added as they are converted.`;
+    const k = data.cemeteries.length;
+    els.summary.textContent = `Searching ${n} burial records from ${k} ` +
+      `cemeter${k === 1 ? 'y' : 'ies'}. More cemeteries will be added as they are converted.`;
     els.browseAll.disabled = false;
   }
 
@@ -174,6 +134,8 @@
     if (active) active.closest('th').setAttribute('aria-sort', sort.dir === 1 ? 'ascending' : 'descending');
   }
 
+  const isDefault = (f, v) => ((f === 'lm' || f === 'fm') && v === 'contains') || (f === 'range' && v === '0');
+
   function run(q, { updateUrl = true, browse = false } = {}) {
     if (!browse && !hasCriteria(q)) {
       els.status.textContent = 'Enter at least one search term.';
@@ -190,8 +152,6 @@
       history.replaceState(null, '', `${location.pathname}?${params}`);
     }
   }
-
-  const isDefault = (f, v) => ((f === 'lm' || f === 'fm') && v === 'contains') || (f === 'range' && v === '0');
 
   /* ---------- Rendering ---------- */
 
@@ -221,9 +181,7 @@
   function renderPage() {
     const start = page * PAGE_SIZE;
     const rows = results.slice(start, start + PAGE_SIZE).map(r => {
-      const link = el('a', { href: `#r=${r.uid}`, textContent: sortName(r) });
-      link.addEventListener('click', e => { e.preventDefault(); openRecord(r); });
-      const nameCell = el('td', {}, link);
+      const nameCell = el('td', {}, recordLink(r, sortName(r)));
       if (r.maiden) nameCell.append(el('span', { className: 'muted', textContent: ` (née ${r.maiden})` }));
       return el('tr', {},
         nameCell,
@@ -241,23 +199,13 @@
     els.pager.querySelector('[data-page="next"]').disabled = page >= pages - 1;
   }
 
-  /* ---------- Record detail ---------- */
+  /* ---------- Quick view ---------- */
 
   function openRecord(r) {
     $('record-cemetery').textContent = `${r.cemetery} Cemetery`;
     $('record-name').textContent = fullName(r);
-    $('record-dates').textContent = [formatDate(r.born) || '?', formatDate(r.died) || '?'].join(' – ');
-
-    const sex = { M: 'Male', F: 'Female' }[r.sex] || 'Unknown';
-    const buried = { Y: 'Yes', N: 'No — named on stone only' }[r.buried] || 'Unknown';
-    const fields = [
-      ['Surname', r.surname], ['Given name(s)', r.given], ['Maiden name', r.maiden],
-      ['Sex', sex], ['Born', formatDate(r.born)], ['Died', formatDate(r.died)],
-      ['Age', formatAge(r.age)], ['Buried here', buried],
-      ['Section', r.section], ['Row', r.row], ['Plot', r.plot], ['Stone', r.stone],
-    ].filter(([, v]) => v);
-    $('record-fields').replaceChildren(...fields.map(([k, v]) =>
-      el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))));
+    $('record-dates').textContent = lifeSpan(r);
+    $('record-fields').replaceChildren(...fieldList(r));
 
     $('record-memo-wrap').hidden = !r.memo;
     $('record-memo').textContent = r.memo || '';
@@ -265,21 +213,17 @@
     const key = stoneKey(r);
     const others = key ? records.filter(o => o !== r && stoneKey(o) === key) : [];
     $('record-stone-wrap').hidden = others.length === 0;
-    $('record-stone').replaceChildren(...others.map(o => {
-      const a = el('a', { href: `#r=${o.uid}`, textContent: fullName(o) });
-      a.addEventListener('click', e => { e.preventDefault(); openRecord(o); });
-      return el('li', {}, a, el('span', { className: 'muted',
-        textContent: ` ${[formatDate(o.born), formatDate(o.died)].filter(Boolean).join(' – ')}` }));
-    }));
+    $('record-stone').replaceChildren(...others.map(o =>
+      el('li', {}, recordLink(o, fullName(o)), el('span', { className: 'muted', textContent: ` ${shortSpan(o)}` }))));
+
+    $('record-full').href = recordUrl(r);
 
     history.replaceState(null, '', `${location.pathname}${location.search}#r=${r.uid}`);
     if (!els.dialog.open) els.dialog.showModal();
     els.dialog.scrollTop = 0;
   }
 
-  function closeRecord() {
-    els.dialog.close();
-  }
+  const closeRecord = () => els.dialog.close();
   els.dialog.addEventListener('close', () =>
     history.replaceState(null, '', `${location.pathname}${location.search}`));
 

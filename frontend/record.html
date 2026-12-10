@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A burial record from CemSearch, south-central Ontario cemetery records.">
+  <title>Burial Record | CemSearch</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CemSearch home">
+        <img class="brand-mark" src="images/logo.png" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">CemSearch</span>
+          <span class="brand-tagline">In Search of our Roots</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html" aria-current="page">Search Records</a></li>
+          <li><a href="cemeteries.html">Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner record-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="search.html" id="crumb-search">Search Records</a> <span aria-hidden="true">/</span>
+          <span id="crumb-name">Record</span>
+        </nav>
+        <p class="eyebrow" id="rec-cemetery"></p>
+        <h1 id="rec-name">Loading record…</h1>
+        <p class="record-banner-dates" id="rec-dates"></p>
+        <p class="record-banner-sub" id="rec-sub"></p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="record-actions" id="rec-actions" hidden>
+        <a href="search.html" class="btn btn-text" id="rec-back">← Back to search</a>
+        <div class="record-actions-right">
+          <button type="button" class="btn btn-outline btn-sm" id="rec-print">Print</button>
+          <a href="contact.html" class="btn btn-outline btn-sm">Suggest a correction</a>
+        </div>
+      </div>
+
+      <div class="record-layout" id="rec-body" hidden>
+        <div class="record-main">
+          <section class="record-panel">
+            <h2>Details</h2>
+            <dl class="record-fields record-fields-page" id="rec-fields"></dl>
+          </section>
+
+          <section class="record-panel" id="rec-memo-wrap" hidden>
+            <h2>Notes</h2>
+            <p class="record-note" id="rec-memo"></p>
+          </section>
+
+          <section class="record-panel" id="rec-photos-wrap">
+            <h2>Photographs</h2>
+            <div class="photo-grid" id="rec-photos" hidden></div>
+            <div class="photo-empty" id="rec-photos-empty">
+              <span class="photo-icon photo-icon-lg" aria-hidden="true"></span>
+              <p>No photographs are available for this record yet.</p>
+            </div>
+          </section>
+
+          <section class="record-panel" id="rec-stone-wrap" hidden>
+            <h2>Also on this stone</h2>
+            <ul class="stone-list" id="rec-stone"></ul>
+          </section>
+        </div>
+
+        <aside class="record-side">
+          <section class="aside-card">
+            <p class="eyebrow">Burial Location</p>
+            <h2 class="side-title" id="rec-cem-name"></h2>
+            <p class="muted" id="rec-cem-place"></p>
+            <dl class="glance glance-compact" id="rec-plot"></dl>
+            <a class="btn btn-primary btn-block" id="rec-cem-search" href="search.html">Search this cemetery</a>
+            <a class="btn btn-text btn-block" href="cemeteries.html">View the cemetery map</a>
+          </section>
+
+          <section class="aside-card cite-card">
+            <p class="eyebrow">Cite this record</p>
+            <p class="cite-text" id="rec-cite"></p>
+            <button type="button" class="btn btn-outline btn-sm btn-block" id="rec-cite-copy">Copy citation</button>
+          </section>
+        </aside>
+      </div>
+
+      <div class="record-missing" id="rec-missing" hidden>
+        <h2>Record not found</h2>
+        <p>We couldn’t find that record. It may have been moved or the link may be incomplete.</p>
+        <a href="search.html" class="btn btn-primary">Search the records</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">CemSearch</span>
+        <span class="brand-tagline">In Search of our Roots</span>
+        <p>A free genealogy resource documenting and preserving cemetery and burial records across south-central Ontario, Canada.</p>
+      </div>
+      <nav aria-label="Research">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="search.html">Search Records</a></li>
+          <li><a href="cemeteries.html">Browse Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">About CemSearch</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>CemSearch: In Search of our Roots. Data and images &copy; 2000–<span id="year">2026</span> Longstreet, all rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/record.js"></script>
+</body>
+</html>
