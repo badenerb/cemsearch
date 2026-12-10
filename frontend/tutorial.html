@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How to use CemSearch: search burial records, narrow by cemetery, read records, and browse the cemetery map.">
+  <title>Tutorial | CemSearch</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CemSearch home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 30V13a8 8 0 0 1 16 0v17z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 9v10M12 13h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 30h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">CemSearch</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">Search Records</a></li>
+          <li><a href="#">Cemeteries</a></li>
+          <li><a href="tutorial.html" aria-current="page">Tutorial</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#" class="btn btn-outline btn-sm">Contribute</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Page banner ============ -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Tutorial</span>
+        </nav>
+        <h1>How to Use CemSearch</h1>
+        <p class="page-lede">
+          A short guide to finding burial records, reading what you find, and
+          exploring the cemeteries in our collection.
+        </p>
+      </div>
+    </section>
+
+    <div class="container tutorial-layout">
+      <!-- ============ Table of contents ============ -->
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#what-is-cemsearch">What is CemSearch?</a></li>
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#searching">Searching for a person</a></li>
+          <li><a href="#name-matching">Name matching options</a></li>
+          <li><a href="#one-cemetery">Searching one cemetery</a></li>
+          <li><a href="#notes-search">Searching notes</a></li>
+          <li><a href="#results">Reading your results</a></li>
+          <li><a href="#record">The burial record</a></li>
+          <li><a href="#same-stone">Others on the same stone</a></li>
+          <li><a href="#cemeteries-map">Browsing cemeteries</a></li>
+          <li><a href="#faq">Tips &amp; FAQ</a></li>
+        </ol>
+      </aside>
+
+      <!-- ============ Content ============ -->
+      <article class="tutorial-content">
+
+        <section id="what-is-cemsearch" class="step">
+          <span class="step-num">1</span>
+          <h2>What is CemSearch?</h2>
+          <p>
+            CemSearch is a free genealogy database for anyone tracing family
+            roots in central Ontario. It holds burial plot details and
+            headstone photographs from hundreds of cemeteries, reaching north to
+            Haliburton, east to Prince Edward County, and west to Oshawa.
+          </p>
+          <p>
+            Every record was transcribed and photographed by volunteers. The
+            collection keeps growing as new cemeteries are documented.
+          </p>
+        </section>
+
+        <section id="getting-started" class="step">
+          <span class="step-num">2</span>
+          <h2>Getting started</h2>
+          <p>
+            You can search from the <a href="index.html">home page</a>: the
+            <strong>Search Burial Records</strong> form is at the top. For more
+            control, open <strong>Search Records</strong> in the menu, or click
+            <strong>Advanced search</strong> below the form.
+          </p>
+          <div class="callout">
+            <strong>Tip:</strong> Keep this tutorial open in a second tab or
+            window and refer to it while you search.
+          </div>
+        </section>
+
+        <section id="searching" class="step">
+          <span class="step-num">3</span>
+          <h2>Searching for a person</h2>
+          <p>Only the <strong>last name</strong> is required. Each extra field you fill in narrows the results.</p>
+
+          <figure class="mock">
+            <div class="mock-window">
+              <div class="mock-grid">
+                <div class="mock-field"><span>First name</span><div class="mock-input">Ar</div></div>
+                <div class="mock-field"><span>Last name *</span><div class="mock-input">MacDougall</div></div>
+                <div class="mock-field"><span>Birth year</span><div class="mock-input mock-empty">YYYY</div></div>
+                <div class="mock-field"><span>Death year</span><div class="mock-input mock-empty">YYYY</div></div>
+                <div class="mock-field mock-wide"><span>Cemetery or location</span><div class="mock-input mock-empty">All cemeteries</div></div>
+                <div class="mock-field"><span>&nbsp;</span><div class="mock-btn">Search</div></div>
+              </div>
+            </div>
+            <figcaption>Example: searching for a MacDougall whose first name starts with “Ar”.</figcaption>
+          </figure>
+
+          <dl class="field-list">
+            <div><dt>Last name</dt><dd>The surname at burial. A maiden name works too.</dd></div>
+            <div><dt>First name</dt><dd>All or part of a given name. “Ar” finds Arthur, Arwilda, Archibald, and so on.</dd></div>
+            <div><dt>Birth / death year</dt><dd>Optional. If you aren’t sure of a date, leave it blank rather than guess.</dd></div>
+            <div><dt>Cemetery or location</dt><dd>Leave blank to search every cemetery, or narrow it down (see <a href="#one-cemetery">step 5</a>).</dd></div>
+          </dl>
+        </section>
+
+        <section id="name-matching" class="step">
+          <span class="step-num">4</span>
+          <h2>Name matching options</h2>
+          <p>
+            Advanced search lets you choose how each name is matched. Spellings
+            on old stones and in records vary, so these options help you find
+            names that don’t match exactly.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Best for</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Exact</th><td>The name must match exactly. <span class="tag">Default for last name</span></td><td>The shortest, most relevant list</td></tr>
+                <tr><th scope="row">Starts with</th><td>Matches names that begin with the letters you type. <span class="tag">Default for first name</span></td><td>Nicknames and abbreviations</td></tr>
+                <tr><th scope="row">Contains</th><td>Finds the letters anywhere in the name.</td><td>Partial or damaged inscriptions</td></tr>
+                <tr><th scope="row">Sounds like</th><td>Matches names that sound alike, such as MacDougall and McDougal.</td><td>Uncertain spellings</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Know the record ID?</strong> Advanced search also has a
+            <em>Record ID</em> box. Enter a Plot ID or Person ID there to go
+            straight to that record.
+          </div>
+        </section>
+
+        <section id="one-cemetery" class="step">
+          <span class="step-num">5</span>
+          <h2>Searching one cemetery</h2>
+          <p>
+            By default CemSearch searches every cemetery in the database. To
+            search only one, start typing its name, town, or township in the
+            <strong>Cemetery or location</strong> box and pick it from the list
+            that appears.
+          </p>
+          <p>
+            If nothing appears, that cemetery probably hasn’t been documented
+            yet. Check the <a href="#cemeteries-map">cemetery map</a> to see
+            what’s covered, or <a href="#">contact us</a> to suggest it.
+          </p>
+        </section>
+
+        <section id="notes-search" class="step">
+          <span class="step-num">6</span>
+          <h2>Searching notes</h2>
+          <p>
+            Many records have notes, such as inscriptions, family
+            relationships, or military service. Advanced search has a
+            <strong>Notes contain</strong> box that searches the notes of every
+            person in every cemetery.
+          </p>
+          <ul class="check-list">
+            <li>It isn’t case-sensitive.</li>
+            <li>It searches your words as a phrase, so the words must appear together.</li>
+            <li>Short, common phrases like “wife of” match too many records. Add a word, such as “wife of samuel”.</li>
+          </ul>
+        </section>
+
+        <section id="results" class="step">
+          <span class="step-num">7</span>
+          <h2>Reading your results</h2>
+          <p>
+            Results list each person’s full name, birth and death dates, and
+            cemetery. Click a column heading to sort by it, and click any row
+            to open that record.
+          </p>
+
+          <figure class="mock">
+            <div class="mock-window">
+              <p class="mock-summary">72 results for <strong>MacDougall</strong></p>
+              <div class="table-wrap">
+                <table class="data-table mock-table">
+                  <thead><tr><th>Name</th><th>Born</th><th>Died</th><th>Cemetery</th><th><span class="sr-only">Photo</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><a href="#">MacDougall, Arwilda</a></td><td>18__</td><td>19__</td><td>Cemetery Name</td><td><span class="photo-icon" title="Photo available" aria-label="Photo available"></span></td></tr>
+                    <tr><td><a href="#">MacDougall, Archibald</a></td><td>18__</td><td>19__</td><td>Cemetery Name</td><td></td></tr>
+                    <tr><td><a href="#">MacDougall, Arthur J.</a></td><td>18__</td><td>19__</td><td>Cemetery Name</td><td><span class="photo-icon" title="Photo available" aria-label="Photo available"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <figcaption>The camera icon <span class="photo-icon" aria-hidden="true"></span> means a photo of the headstone is available. These rows are sample data.</figcaption>
+          </figure>
+        </section>
+
+        <section id="record" class="step">
+          <span class="step-num">8</span>
+          <h2>The burial record</h2>
+          <p>The record page shows everything we know about the person:</p>
+          <ul class="check-list">
+            <li><strong>Vital details:</strong> name, dates, age, and plot location.</li>
+            <li><strong>Notes:</strong> inscriptions, relationships, and other details from the stone or from cemetery records.</li>
+            <li><strong>Photos:</strong> headstone and personal photos. Click any photo to enlarge it.</li>
+            <li><strong>Cemetery details:</strong> location, GPS coordinates, a map link, and photos of the cemetery.</li>
+          </ul>
+        </section>
+
+        <section id="same-stone" class="step">
+          <span class="step-num">9</span>
+          <h2>Others on the same stone</h2>
+          <p>
+            Family members are often buried together or listed on one
+            monument. If anyone shares this person’s stone or plot, they appear
+            under <strong>Also on this stone</strong>. Click a name to open
+            that person’s record. This is often the fastest way to find
+            spouses, children, and parents.
+          </p>
+        </section>
+
+        <section id="cemeteries-map" class="step">
+          <span class="step-num">10</span>
+          <h2>Browsing cemeteries</h2>
+          <p>
+            Open <strong>Cemeteries</strong> in the menu to see a map of every
+            cemetery in the collection, along with a list you can filter by
+            name or county.
+          </p>
+          <ul class="check-list">
+            <li>Click a marker to see that cemetery’s details, photos, and records.</li>
+            <li>Zoom with the + / − buttons, your mouse wheel, or by pinching on a touch screen.</li>
+            <li>Use the full-screen button for a larger view, and press <kbd>Esc</kbd> to exit.</li>
+            <li>Click <strong>Reset map</strong> to return to the starting view.</li>
+          </ul>
+          <div class="callout">
+            Some cemeteries don’t have GPS coordinates yet, so they appear in
+            the list but not on the map.
+          </div>
+        </section>
+
+        <section id="faq" class="step">
+          <span class="step-num">11</span>
+          <h2>Tips &amp; FAQ</h2>
+
+          <details class="faq">
+            <summary>I can’t find someone I know is buried in the area.</summary>
+            <p>Try <em>Sounds like</em> matching, search by last name only, and clear any date fields. Their cemetery may also not be documented yet.</p>
+          </details>
+          <details class="faq">
+            <summary>My search returns too many results.</summary>
+            <p>Add part of a first name, a birth or death year, or pick a single cemetery.</p>
+          </details>
+          <details class="faq">
+            <summary>I found an error in a record.</summary>
+            <p>Use <strong>Report a correction</strong> on the record page. Volunteers review every submission.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I contribute photos or transcriptions?</summary>
+            <p>Yes. See <a href="#">Contribute</a> to learn how to become a volunteer.</p>
+          </details>
+          <details class="faq">
+            <summary>Is CemSearch free?</summary>
+            <p>Yes, CemSearch is free to use. Donations help us keep documenting cemeteries.</p>
+          </details>
+        </section>
+
+        <div class="tutorial-cta">
+          <h2>Ready to begin?</h2>
+          <a href="index.html" class="btn btn-primary">Start your search</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">CemSearch</span>
+        <p>A free genealogy resource dedicated to documenting and preserving cemetery and burial records.</p>
+      </div>
+      <nav aria-label="Research">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="#">Search Records</a></li>
+          <li><a href="#">Browse Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Get involved">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Submit a Record</a></li>
+          <li><a href="#">Report a Correction</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> CemSearch. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

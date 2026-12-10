@@ -36,7 +36,7 @@
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="#">Search Records</a></li>
           <li><a href="#">Cemeteries</a></li>
-          <li><a href="#">Resources</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
           <li><a href="#">About</a></li>
           <li><a href="#" class="btn btn-outline btn-sm">Contribute</a></li>
         </ul>
@@ -85,7 +85,7 @@
               </button>
             </div>
           </div>
-          <p class="search-help"><a href="#">Advanced search</a> · <a href="#">Search tips</a></p>
+          <p class="search-help"><a href="#">Advanced search</a> · <a href="tutorial.html#name-matching">Search tips</a></p>
         </form>
       </div>
     </section>
@@ -134,7 +134,7 @@
             </div>
             <h3>Research Guides</h3>
             <p>Learn to read weathered stones, interpret symbols, and use sexton and church records.</p>
-            <a href="#" class="card-link">Read the guides <span aria-hidden="true">→</span></a>
+            <a href="tutorial.html" class="card-link">Read the guides <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card">
@@ -227,7 +227,7 @@
         <ul>
           <li><a href="#">Search Records</a></li>
           <li><a href="#">Browse Cemeteries</a></li>
-          <li><a href="#">Research Guides</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
         </ul>
       </nav>
       <nav aria-label="Get involved">
@@ -252,16 +252,6 @@
     </div>
   </footer>
 
-  <script>
-    // Mobile navigation toggle
-    const toggle = document.querySelector('.nav-toggle');
-    const nav = document.getElementById('primary-nav');
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      nav.classList.toggle('is-open', !open);
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="js/main.js"></script>
 </body>
 </html>
