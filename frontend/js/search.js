@@ -86,8 +86,18 @@
 
   const fullName = r => [r.given, r.surname].filter(Boolean).join(' ') || 'Unknown';
   const sortName = r => `${r.surname || ''}, ${r.given || ''}`.replace(/^, |, $/, '') || 'Unknown';
-  const plotLocation = r => [r.section && `Sec. ${r.section}`, r.row && `Row ${r.row}`, r.stone && `Stone ${r.stone}`]
-    .filter(Boolean).join(' · ');
+  const plotParts = r => [r.section && `Sec. ${r.section}`, r.row && `Row ${r.row}`, r.stone && `Stone ${r.stone}`]
+    .filter(Boolean);
+
+  // Location cell: each part stays on one line, but the cell can wrap between parts.
+  function plotCell(r) {
+    const td = el('td', { className: 'col-loc' });
+    plotParts(r).forEach((part, i) => {
+      if (i) td.append(' · ');
+      td.append(el('span', { className: 'nw', textContent: part }));
+    });
+    return td;
+  }
   const stoneKey = r => r.stone ? [r.code, r.section, r.row, r.stone].join('|') : null;
 
   function el(tag, props = {}, ...children) {
@@ -217,11 +227,11 @@
       if (r.maiden) nameCell.append(el('span', { className: 'muted', textContent: ` (née ${r.maiden})` }));
       return el('tr', {},
         nameCell,
-        el('td', { textContent: formatDate(r.born) }),
-        el('td', { textContent: formatDate(r.died) }),
+        el('td', { className: 'nw', textContent: formatDate(r.born) }),
+        el('td', { className: 'nw', textContent: formatDate(r.died) }),
         el('td', { className: 'col-age', textContent: r.age && r.age[0] != null ? r.age[0] : '' }),
-        el('td', { textContent: r.cemetery }),
-        el('td', { className: 'col-loc', textContent: plotLocation(r) }));
+        el('td', { className: 'col-cem', textContent: r.cemetery }),
+        plotCell(r));
     });
     els.body.replaceChildren(...rows);
 

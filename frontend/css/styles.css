@@ -679,8 +679,16 @@ kbd {
 .results-empty .check-list { display: inline-block; text-align: left; margin-top: .5rem; }
 
 .results-table { font-size: .95rem; }
-.results-table th, .results-table td { white-space: nowrap; }
-.results-table td:first-child { white-space: normal; min-width: 200px; }
+/* Cells may wrap so the table fits its column on desktop; dates and
+   location parts (e.g. "Row 4-5") never break in the middle. */
+.results-table th, .results-table td { padding: .7rem .75rem; }
+.results-table th { white-space: nowrap; }
+.results-table .nw { white-space: nowrap; }
+.results-table td:first-child { min-width: 9.5rem; }
+@media (min-width: 1200px) {
+  /* Room to spare on wide screens: keep the plot location on one line. */
+  .results-table .col-loc { white-space: nowrap; }
+}
 .results-table td a { font-weight: 600; text-decoration: none; }
 .results-table td a:hover { text-decoration: underline; }
 .results-table tbody tr:hover { background: #fbf9f4; }
@@ -746,6 +754,11 @@ kbd {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+/* Between the stacked layout and wide screens, narrow the sidebar so the
+   results table still fits without scrolling. */
+@media (max-width: 1100px) {
+  .search-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 2rem; }
+}
 @media (max-width: 960px) {
   .search-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-top: 1.75rem; }
   .search-panel { position: static; }
@@ -767,7 +780,8 @@ kbd {
   .cp { font-size: 1rem; }
   .compass { padding: 2rem 4.25rem; }
   .search-panel { grid-template-columns: 1fr; }
-  .col-loc, .col-age { display: none; }
+  .col-loc, .col-age, .col-cem { display: none; }   /* all shown in the record view */
+  .results-table th, .results-table td { padding: .6rem .5rem; }
   .record-fields { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
