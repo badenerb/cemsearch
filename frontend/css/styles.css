@@ -294,6 +294,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
   margin-bottom: 2.5rem;
 }
+/* A single cemetery is centred rather than sitting in the left column. */
+.cemetery-list:has(> .cemetery-item:only-child) { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .cemetery-item {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   background: var(--c-surface);
