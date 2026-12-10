@@ -1,0 +1,15 @@
+# Original database files are private: never commit them.
+# Only the filtered, converted data in frontend/data/ is published.
+data/raw/
+*.DBF
+*.DBT
+*.MDX
+*.dbf
+*.dbt
+*.mdx
+
+# Python
+__pycache__/
+.venv/
+
+.DS_Store

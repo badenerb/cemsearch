@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Convert a CemSearch dBASE cemetery table (.DBF + .DBT memo) to JSON for the site.
+
+Usage:
+    python scripts/convert_dbf.py data/raw/CANTON.DBF frontend/data/canton.json
+
+The original .DBF/.DBT/.MDX files are private and git-ignored. This script
+writes the public copy, and leaves out:
+  * the table's "_INFO_" metadata row
+  * anyone with no death date, since they may still be living
+and it removes contributors' email addresses, street addresses, postal codes
+and phone numbers from the memo notes.
+
+Requires: pip install dbfread
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+from dbfread import DBF
+
+
+def clean(value):
+    """Trim whitespace and collapse CR/LF and runs of spaces in text fields."""
+    if value is None:
+        return ""
+    return re.sub(r"\s+", " ", str(value)).strip()
+
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]*\w")
+PHONE = re.compile(r"\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
+POSTAL = re.compile(r"\b[A-Z]\d[A-Z]\s?\d[A-Z]\d\b")  # Canadian postal code
+STREET = re.compile(r",?\s*\b\d+\s+(?:[A-Z][\w']*\s+){1,3}"
+                    r"(?:Street|St|Road|Rd|Avenue|Ave|Drive|Dr|Lane|Ln|Crescent|Cres|Court|Ct|Boulevard|Blvd)\b\.?"
+                    r"(?:,?\s*[A-Z][a-z]+(?:\s+(?:ON|Ont|Ontario))?)?")
+
+
+def redact(memo):
+    """Remove contributors' contact details from a memo before it is published."""
+    memo = re.sub(r"\b(Info(?:rmation)? from)\s+" + EMAIL.pattern, r"\1 a contributor", memo, flags=re.I)
+    memo = EMAIL.sub("[email removed]", memo)
+    memo = STREET.sub("", memo)
+    memo = POSTAL.sub("", memo)
+    memo = PHONE.sub("", memo)
+    # Tidy punctuation left behind by the removals.
+    memo = re.sub(r"\s+([,.])", r"\1", memo)
+    memo = re.sub(r"([,.])(?:\s*[,.])+", r"\1", memo)
+    return re.sub(r"\s{2,}", " ", memo).strip()
+
+
+def clean_date(value):
+    """Return YYYYMMDD with '?' for unknown digits (e.g. '1833????').
+
+    Some dates are stored short, like '200406' for June 2004; pad those.
+    """
+    value = clean(value)
+    if not re.fullmatch(r"[0-9]{2}[0-9?]{2,6}", value):
+        return ""
+    return value.ljust(8, "?")
+
+
+def to_int(value):
+    value = clean(value)
+    return int(value) if value.isdigit() else None
+
+
+def soundex(name):
+    """Standard American Soundex, matching the SSDX/GSDX columns in the table."""
+    codes = {**dict.fromkeys("BFPV", "1"), **dict.fromkeys("CGJKQSXZ", "2"),
+             **dict.fromkeys("DT", "3"), "L": "4", **dict.fromkeys("MN", "5"), "R": "6"}
+    letters = [c for c in name.upper() if c.isalpha()]
+    if not letters:
+        return ""
+    out, prev = letters[0], codes.get(letters[0], "")
+    for c in letters[1:]:
+        code = codes.get(c, "")
+        if code and code != prev:
+            out += code
+        if c not in "HW":  # H and W don't separate letters with the same code
+            prev = code
+    return (out + "000")[:4]
+
+
+def convert(dbf_path):
+    table = DBF(dbf_path, encoding="cp1252", char_decode_errors="replace")
+    records, skipped_living, meta = [], 0, {}
+
+    for row in table:
+        if clean(row["STONE_NO"]) == "_INFO_":
+            meta = {"name": clean(row["GIVEN"]), "code": clean(row["FILE_NO"])}
+            continue
+        died = clean_date(row["DIED"])
+        if not died:
+            skipped_living += 1
+            continue
+
+        surname, given = clean(row["SURNAME"]), clean(row["GIVEN"])
+        rec = {
+            "id": len(records) + 1,
+            "surname": surname,
+            "given": given,
+            "maiden": clean(row["MAIDEN"]),
+            "sex": clean(row["SEX"]),
+            "born": clean_date(row["BORN"]),
+            "died": died,
+            "age": [to_int(row["AGEYEARS"]), to_int(row["AGEMOS"]), to_int(row["AGEDAYS"])],
+            "buried": clean(row["BURIED"]),
+            "section": clean(row["SECT_NO"]),
+            "row": clean(row["ROW_NO"]),
+            "plot": clean(row["PLOT_NO"]),
+            "stone": clean(row["STONE_NO"]),
+            # The old system's own Soundex codes. They sometimes differ from
+            # standard Soundex (e.g. Knight -> C523), so the site checks both.
+            "sdx": clean(row["SSDX"]).replace("?", ""),
+            "msdx": clean(row["MSDX"]).replace("?", ""),
+            "memo": redact(clean(row["MEMO"])),
+        }
+        # Drop empty values to keep the file small; the site treats missing as blank.
+        records.append({k: v for k, v in rec.items() if v not in ("", None) and v != [None, None, None]})
+
+    return meta, records, skipped_living
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    src, dest = Path(sys.argv[1]), Path(sys.argv[2])
+    meta, records, skipped = convert(src)
+
+    # Report how often the stored codes differ from standard Soundex.
+    mismatches = [r for r in records if r.get("surname") and r.get("sdx") != soundex(r["surname"])]
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"cemetery": meta.get("name") or src.stem.title(), "code": meta.get("code", src.stem),
+               "count": len(records), "records": records}
+    dest.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    print(f"{src.name}: wrote {len(records)} records to {dest}")
+    print(f"  left out {skipped} record(s) with no death date (possibly living)")
+    print(f"  stored surname Soundex differs from standard for {len(mismatches)} record(s)")
+
+
+if __name__ == "__main__":
+    main()

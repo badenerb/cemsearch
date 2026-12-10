@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search CemSearch burial records by name, dates, cemetery, and notes.">
+  <title>Search Records | CemSearch</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CemSearch home">
+        <img class="brand-mark" src="images/logo.png" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">CemSearch</span>
+          <span class="brand-tagline">In Search of our Roots</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html" aria-current="page">Search Records</a></li>
+          <li><a href="#">Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#" class="btn btn-outline btn-sm">Contribute</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner page-banner-compact">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Search Records</span>
+        </nav>
+        <h1>Search Burial Records</h1>
+        <p class="page-lede" id="collection-summary">Loading records…</p>
+      </div>
+    </section>
+
+    <div class="container search-layout">
+      <!-- ============ Search form ============ -->
+      <form id="search-form" class="search-panel" role="search" aria-label="Burial records" novalidate>
+        <fieldset>
+          <legend>Name</legend>
+          <div class="field">
+            <label for="last">Last or maiden name</label>
+            <input id="last" name="last" type="text" autocomplete="off" placeholder="e.g. Pattison">
+          </div>
+          <div class="field">
+            <label for="lm">Match last name</label>
+            <select id="lm" name="lm">
+              <option value="exact">Exact</option>
+              <option value="starts">Starts with</option>
+              <option value="contains">Contains</option>
+              <option value="sounds">Sounds like</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="first">First name(s)</label>
+            <input id="first" name="first" type="text" autocomplete="off" placeholder="e.g. Ar">
+          </div>
+          <div class="field">
+            <label for="fm">Match first name</label>
+            <select id="fm" name="fm">
+              <option value="starts">Starts with</option>
+              <option value="exact">Exact</option>
+              <option value="contains">Contains</option>
+              <option value="sounds">Sounds like</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dates</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="born">Birth year</label>
+              <input id="born" name="born" type="number" inputmode="numeric" min="1500" max="2100" placeholder="YYYY">
+            </div>
+            <div class="field">
+              <label for="died">Death year</label>
+              <input id="died" name="died" type="number" inputmode="numeric" min="1500" max="2100" placeholder="YYYY">
+            </div>
+          </div>
+          <div class="field">
+            <label for="range">Year range</label>
+            <select id="range" name="range">
+              <option value="0">Exact year</option>
+              <option value="2">± 2 years</option>
+              <option value="5">± 5 years</option>
+              <option value="10">± 10 years</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>More</legend>
+          <div class="field">
+            <label for="cemetery">Cemetery</label>
+            <select id="cemetery" name="cemetery">
+              <option value="">All cemeteries</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="notes">Notes contain</label>
+            <input id="notes" name="notes" type="text" autocomplete="off" placeholder="e.g. son of robert">
+            <p class="field-hint">Searches notes as a phrase. Not case-sensitive.</p>
+          </div>
+        </fieldset>
+
+        <div class="panel-actions">
+          <button type="submit" class="btn btn-primary btn-block">Search</button>
+          <button type="button" id="clear" class="btn btn-text">Clear</button>
+        </div>
+      </form>
+
+      <!-- ============ Results ============ -->
+      <section class="results" aria-labelledby="results-heading">
+        <div class="results-head">
+          <h2 id="results-heading">Results</h2>
+          <p id="results-status" class="results-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="results-empty" class="results-empty">
+          <p>Enter a name, date, or note on the left and press <strong>Search</strong>.</p>
+          <button type="button" id="browse-all" class="btn btn-outline btn-sm" disabled>Browse all records</button>
+        </div>
+
+        <div id="results-table-wrap" class="table-wrap" hidden>
+          <table class="data-table results-table">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending"><button type="button" class="sort" data-sort="name">Name</button></th>
+                <th scope="col"><button type="button" class="sort" data-sort="born">Born</button></th>
+                <th scope="col"><button type="button" class="sort" data-sort="died">Died</button></th>
+                <th scope="col" class="col-age">Age</th>
+                <th scope="col"><button type="button" class="sort" data-sort="cemetery">Cemetery</button></th>
+                <th scope="col" class="col-loc">Location</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+
+        <nav id="pager" class="pager" aria-label="Results pages" hidden>
+          <button type="button" class="btn btn-outline btn-sm" data-page="prev">← Previous</button>
+          <span id="pager-info"></span>
+          <button type="button" class="btn btn-outline btn-sm" data-page="next">Next →</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ Record detail ============ -->
+  <dialog id="record" class="record-dialog" aria-labelledby="record-name">
+    <div class="record-head">
+      <div>
+        <p class="eyebrow" id="record-cemetery"></p>
+        <h2 id="record-name"></h2>
+        <p class="record-dates" id="record-dates"></p>
+      </div>
+      <button type="button" class="record-close" id="record-close" aria-label="Close record">×</button>
+    </div>
+    <dl class="record-fields" id="record-fields"></dl>
+    <div id="record-memo-wrap" class="record-memo" hidden>
+      <h3>Notes</h3>
+      <p id="record-memo"></p>
+    </div>
+    <div id="record-stone-wrap" class="record-stone" hidden>
+      <h3>Also on this stone</h3>
+      <ul id="record-stone"></ul>
+    </div>
+  </dialog>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">CemSearch</span>
+        <span class="brand-tagline">In Search of our Roots</span>
+        <p>A free genealogy resource dedicated to documenting and preserving cemetery and burial records.</p>
+      </div>
+      <nav aria-label="Research">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="search.html">Search Records</a></li>
+          <li><a href="#">Browse Cemeteries</a></li>
+          <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Get involved">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Submit a Record</a></li>
+          <li><a href="#">Report a Correction</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> CemSearch. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
