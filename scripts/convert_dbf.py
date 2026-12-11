@@ -39,11 +39,14 @@ STREET = re.compile(r",?\s*\b\d+\s+(?:[A-Z][\w']*\s+){1,3}"
 
 def redact(memo):
     """Remove contributors' contact details from a memo before it is published."""
+    original = memo
     memo = re.sub(r"\b(Info(?:rmation)? from)\s+" + EMAIL.pattern, r"\1 a contributor", memo, flags=re.I)
     memo = EMAIL.sub("[email removed]", memo)
     memo = STREET.sub("", memo)
     memo = POSTAL.sub("", memo)
     memo = PHONE.sub("", memo)
+    if memo == original:
+        return memo  # nothing removed: publish the note exactly as written
     # Tidy punctuation left behind by the removals.
     memo = re.sub(r"\s+([,.])", r"\1", memo)
     memo = re.sub(r"([,.])(?:\s*[,.])+", r"\1", memo)
