@@ -69,10 +69,15 @@
           </div>
           <h2>Email the CemSearch team</h2>
           <p>Messages reach our team, who will pass them to the right person.</p>
-          <p class="contact-email">
+          <div class="contact-email">
             <a class="js-email btn btn-primary" data-user="helpus" data-domain="cemsearch.ca"
                data-subject="CemSearch Website inquiry" href="contact.html">Email us</a>
-          </p>
+            <button type="button" class="js-copy-email btn btn-outline" data-user="helpus" data-domain="cemsearch.ca" hidden>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy address</span>
+            </button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
           <noscript><p class="muted">Turn on JavaScript to see our email address.</p></noscript>
         </div>
 

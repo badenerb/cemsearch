@@ -39,5 +39,38 @@ document.querySelectorAll('.js-email').forEach(a => {
   a.textContent = address;
 });
 
+// "Copy address" buttons beside email links, for people who use webmail
+// or whose computer has no email app set up.
+document.querySelectorAll('.js-copy-email').forEach(btn => {
+  const address = `${btn.dataset.user}@${btn.dataset.domain}`;
+  const label = btn.querySelector('span');
+  const status = btn.parentElement.querySelector('.copy-status');
+  let timer;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    let msg;
+    try {
+      await navigator.clipboard.writeText(address);
+      label.textContent = 'Copied!';
+      msg = `${address} copied to your clipboard.`;
+    } catch {
+      // No clipboard access (older browser or insecure page): select the
+      // address so the visitor can copy it themselves.
+      const link = btn.parentElement.querySelector('.js-email');
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      msg = 'Press Ctrl+C (or ⌘C on a Mac) to copy the selected address.';
+    }
+    if (status) status.textContent = msg;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      label.textContent = 'Copy address';
+      if (status) status.textContent = '';
+    }, 3000);
+  });
+});
+
 // Other places that show the current year.
 document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });

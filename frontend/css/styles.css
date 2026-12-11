@@ -657,8 +657,12 @@ kbd {
 }
 .contact-card h2, .contact-help h2 { font-size: 1.9rem; }
 .contact-card p, .contact-help p, .contact-help li { color: var(--c-ink-soft); }
-.contact-email { margin: 1.5rem 0 0; }
+.contact-email { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .contact-email .btn { font-size: 1.05rem; overflow-wrap: anywhere; }
+.contact-email .js-copy-email { display: inline-flex; align-items: center; gap: .5rem; }
+.contact-email .js-copy-email[hidden] { display: none; }
+.btn-icon { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy-status { flex-basis: 100%; min-height: 1.4em; font-size: .9rem; color: var(--c-muted); }
 .contact-help { padding-top: .5rem; }
 
 .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
