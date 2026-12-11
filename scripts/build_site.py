@@ -495,8 +495,8 @@ def record_main(r, others):
       <div class="record-actions">
         <a href="../search.html" class="btn btn-text" id="rec-back">← Back to search</a>
         <div class="record-actions-right">
-          <button type="button" class="btn btn-outline btn-sm" id="rec-print">Print</button>
-          <a href="../contact.html?record={esc(r['uid'])}#report" class="btn btn-outline btn-sm">Suggest a correction</a>
+          <button type="button" class="btn btn-outline btn-sm" id="rec-print"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</button>
+          <a href="../contact.html?record={esc(r['uid'])}#report" class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Suggest a correction</a>
         </div>
       </div>
 
