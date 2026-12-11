@@ -126,7 +126,10 @@ def plot_parts(r):
 
 
 def stone_key(r):
-    return (r["code"], r.get("section"), r.get("row"), r["stone"]) if r.get("stone") else None
+    """People on the same stone or plot: same cemetery and stone number, as
+    the old site's Plot ID (CANTON104;). Section and row are left out: the
+    same stone is sometimes recorded as row 2 for one person, 2-3 for another."""
+    return (r["code"], r["stone"]) if r.get("stone") else None
 
 
 def person_fields(r):
@@ -452,7 +455,7 @@ def record_main(r, others):
     if others:
         items = "".join(f'<li><a href="{esc(o["uid"])}.html">{esc(full_name(o))}</a>'
                         f'<span class="muted">{esc(short_span(o))}</span></li>' for o in others)
-        stone = f'<section class="record-panel"><h2>Also on this stone</h2><ul class="stone-list">{items}</ul></section>'
+        stone = f'<section class="record-panel"><h2>On the same stone or plot</h2><ul class="stone-list">{items}</ul></section>'
     place = f"{r['location']}, Ontario" if r["location"] else "Ontario"
     url = page_url(f"records/{r['uid']}.html")
     plot_text = ", ".join(plot_parts(r))
@@ -492,8 +495,8 @@ def record_main(r, others):
             <h2>Details</h2>
             <dl class="record-fields record-fields-page">{fields}</dl>
           </section>
-          {memo}
           {stone}
+          {memo}
         </div>
 
         <aside class="record-side">

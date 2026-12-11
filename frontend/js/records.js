@@ -66,7 +66,8 @@ window.CemRecords = (() => {
   const sortName = r => `${r.surname || ''}, ${r.given || ''}`.replace(/^, |, $/, '') || 'Unknown';
   const plotParts = r => [r.section && `Sec. ${r.section}`, r.row && `Row ${r.row}`, r.stone && `Stone ${r.stone}`]
     .filter(Boolean);
-  const stoneKey = r => r.stone ? [r.code, r.section, r.row, r.stone].join('|') : null;
+  // Same cemetery and stone number: the old site's Plot ID (CANTON104;).
+  const stoneKey = r => r.stone ? `${r.code}|${r.stone}` : null;
   // Each record has a pre-built page (made by scripts/build_site.py).
   const recordUrl = r => `records/${encodeURIComponent(r.uid)}.html`;
 
