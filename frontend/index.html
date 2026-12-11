@@ -138,15 +138,15 @@
       <div class="container">
         <h2>Getting started</h2>
         <ul class="start-list">
-          <li>
+          <li class="start-name">
             <h3><a href="search.html">Search by name</a></h3>
             <p>Start with a surname. If you aren’t sure of the spelling, choose “Sounds like”; it checks maiden names too.</p>
           </li>
-          <li>
+          <li class="start-cemetery">
             <h3><a href="cemeteries.html">Look up a cemetery</a></h3>
             <p>See where a cemetery is, read its history, and search everyone we have recorded there.</p>
           </li>
-          <li>
+          <li class="start-tutorial">
             <h3><a href="tutorial.html">Read the tutorial</a></h3>
             <p>How the search form works, how to read the results, and what each field in a record means.</p>
           </li>
@@ -155,7 +155,7 @@
     </section>
 
     <!-- ============ Recently added ============ -->
-    <section class="section">
+    <section class="section section-fence">
       <div class="container">
         <div class="section-head">
           <h2>Newly added cemeteries</h2>
@@ -171,9 +171,11 @@
     <!-- ============ Volunteers ============ -->
     <section class="cta">
       <div class="container cta-inner">
+        <!-- js/home.js swaps in a random quotation from js/quotes.js;
+             this one shows if scripts don't run. -->
         <blockquote>
-          <p>“To live in hearts we leave behind is not to die.”</p>
-          <cite>Thomas Campbell, <i>Hallowed Ground</i></cite>
+          <p id="quote-text">“To live in hearts we leave behind is not to die.”</p>
+          <cite id="quote-cite">Thomas Campbell, <i>Hallowed Ground</i></cite>
         </blockquote>
         <div class="cta-body">
           <h2>Recorded by volunteers</h2>
@@ -222,6 +224,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/quotes.js"></script>
   <script src="js/home.js"></script>
 </body>
 </html>

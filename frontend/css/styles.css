@@ -311,6 +311,15 @@ strong, b { font-weight: var(--weight-semibold); }
 /* ---------- Sections ---------- */
 .section { padding: var(--space-10) 0; }
 .section-alt { background: var(--color-surface-muted); }
+/* A faint iron cemetery fence, with stones and a cross behind it, along the
+   bottom edge of the homepage's "Newly added cemeteries" section. */
+.section.section-fence { position: relative; overflow: hidden; padding-bottom: calc(56px + var(--space-6)); }
+.section-fence::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 56'%3E%3Cpath fill='%232c4a42' fill-opacity='.08' d='M28 56V27A11 11 0 0 1 50 27V56ZM58 56V33A7 7 0 0 1 72 33V56ZM118 56V19A9 9 0 0 1 144 19V56ZM200 56V32A8 8 0 0 1 216 32V56ZM262 56V16h-7v-4h7v-7h4v7h7v4h-7V56ZM286 56V29A9 9 0 0 1 304 29V56ZM2 56V24h6V56ZM1 24l4-5 4 5zM12 56V30l1.2-4 1.2 4V56ZM20 56V30l1.2-4 1.2 4V56ZM28 56V30l1.2-4 1.2 4V56ZM36 56V30l1.2-4 1.2 4V56ZM44 56V30l1.2-4 1.2 4V56ZM52 56V30l1.2-4 1.2 4V56ZM60 56V30l1.2-4 1.2 4V56ZM68 56V30l1.2-4 1.2 4V56ZM76 56V30l1.2-4 1.2 4V56ZM82 56V24h6V56ZM81 24l4-5 4 5zM92 56V30l1.2-4 1.2 4V56ZM100 56V30l1.2-4 1.2 4V56ZM108 56V30l1.2-4 1.2 4V56ZM116 56V30l1.2-4 1.2 4V56ZM124 56V30l1.2-4 1.2 4V56ZM132 56V30l1.2-4 1.2 4V56ZM140 56V30l1.2-4 1.2 4V56ZM148 56V30l1.2-4 1.2 4V56ZM156 56V30l1.2-4 1.2 4V56ZM162 56V24h6V56ZM161 24l4-5 4 5zM172 56V30l1.2-4 1.2 4V56ZM180 56V30l1.2-4 1.2 4V56ZM188 56V30l1.2-4 1.2 4V56ZM196 56V30l1.2-4 1.2 4V56ZM204 56V30l1.2-4 1.2 4V56ZM212 56V30l1.2-4 1.2 4V56ZM220 56V30l1.2-4 1.2 4V56ZM228 56V30l1.2-4 1.2 4V56ZM236 56V30l1.2-4 1.2 4V56ZM242 56V24h6V56ZM241 24l4-5 4 5zM252 56V30l1.2-4 1.2 4V56ZM260 56V30l1.2-4 1.2 4V56ZM268 56V30l1.2-4 1.2 4V56ZM276 56V30l1.2-4 1.2 4V56ZM284 56V30l1.2-4 1.2 4V56ZM292 56V30l1.2-4 1.2 4V56ZM300 56V30l1.2-4 1.2 4V56ZM308 56V30l1.2-4 1.2 4V56ZM316 56V30l1.2-4 1.2 4V56ZM0 33h320v1.6H0ZM0 49h320v1.6H0Z'/%3E%3C/svg%3E") repeat-x bottom / 320px 56px;
+  pointer-events: none;
+}
+.section-fence > .container { position: relative; z-index: 1; }
 .section-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: var(--space-1) var(--space-3); margin-bottom: var(--space-4);
@@ -333,9 +342,27 @@ strong, b { font-weight: var(--weight-semibold); }
 .extent-list dd { margin: 0; }
 
 .start-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
-.start-list li { border-top: 1px solid var(--color-border-strong); padding-top: var(--space-2); }
+/* Each item is a card that is clickable anywhere: the title link's ::after
+   covers the card. A small scene in the headstone-row style sits along the
+   bottom edge. */
+.start-list li {
+  position: relative;
+  background: var(--color-surface) no-repeat right var(--space-2) bottom / 200px 60px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-3) calc(60px + var(--space-2));
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.start-list .start-name     { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 48'%3E%3Cg fill='%232c4a42' fill-opacity='.16'%3E%3Cpath d='M88.5 48Q89.4 42.6 87.3 39Q89.9 43.5 90.4 48ZM91.1 48Q92 42.6 92 42Q92.5 43.5 93 48ZM93.7 48Q94.6 42.6 96.7 39Q95.1 43.5 95.6 48ZM142.5 48Q143.4 43.8 141.3 41Q143.9 44.5 144.4 48ZM145.1 48Q146 43.8 146 44Q146.5 44.5 147 48ZM147.7 48Q148.6 43.8 150.7 41Q149.1 44.5 149.6 48ZM60 48V37A7 7 0 0 1 74 37V48Z'/%3E%3Cpath fill-rule='evenodd' d='M104 48V23A15 15 0 0 1 134 23V48ZM110 20h18v1.6h-18ZM112 25h14v1.4h-14ZM111 30h16v1.4h-16Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.start-list .start-cemetery { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 48'%3E%3Cg fill='%232c4a42' fill-opacity='.16'%3E%3Cpath d='M72 48V29A7 7 0 0 1 86 29V48ZM96 48V35A5 5 0 0 1 106 35V48ZM118 48V24A8 8 0 0 1 134 24V48ZM138 48V18h-4v-3h4v-4h3v4h4v3h-4V48ZM62 48V28l1.2-3 1.2 3V48ZM70 48V30l1.2-3 1.2 3V48ZM78 48V28l1.2-3 1.2 3V48ZM86 48V30l1.2-3 1.2 3V48ZM94 48V28l1.2-3 1.2 3V48ZM102 48V30l1.2-3 1.2 3V48ZM110 48V28l1.2-3 1.2 3V48ZM118 48V30l1.2-3 1.2 3V48ZM126 48V28l1.2-3 1.2 3V48ZM134 48V30l1.2-3 1.2 3V48ZM142 48V28l1.2-3 1.2 3V48ZM150 48V30l1.2-3 1.2 3V48ZM158 48V28l1.2-3 1.2 3V48ZM60 33h100v1.6h-100ZM60 42h100v1.6h-100Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.start-list .start-tutorial { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 48'%3E%3Cg fill='%232c4a42' fill-opacity='.16'%3E%3Cpath d='M80.5 48Q81.4 42.6 79.3 39Q81.9 43.5 82.4 48ZM83.1 48Q84 42.6 84 42Q84.5 43.5 85 48ZM85.7 48Q86.6 42.6 88.7 39Q87.1 43.5 87.6 48ZM107.4 48V12h1.2V48ZM108 27.1Q103.8 20.7 96.6 23.4Q100.8 29.8 108 27.1ZM108 27.1Q115.2 29.8 119.4 23.4Q112.2 20.7 108 27.1ZM108 12Q113.2 8 108 4Q102.8 8 108 12ZM108 12Q108.9 18.5 114.9 16Q114.1 9.5 108 12ZM108 12Q101.9 9.5 101.1 16Q107.1 18.5 108 12ZM131.4 48V24h1.2V48ZM132 34.1Q128.8 29.3 123.4 31.3Q126.6 36.1 132 34.1ZM132 34.1Q137.4 36.1 140.6 31.3Q135.2 29.3 132 34.1ZM132 24Q135.9 21 132 18Q128.1 21 132 24ZM132 24Q132.6 28.9 137.2 27Q136.5 22.1 132 24ZM132 24Q127.5 22.1 126.8 27Q131.4 28.9 132 24ZM146.5 48Q147.4 43.2 145.3 40Q147.9 44 148.4 48ZM149.1 48Q150 43.2 150 43Q150.5 44 151 48ZM151.7 48Q152.6 43.2 154.7 40Q153.1 44 153.6 48Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.start-list h3 { margin-bottom: var(--space-1); }
 .start-list h3 a { text-decoration: none; }
-.start-list h3 a:hover { text-decoration: underline; }
+.start-list h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.start-list h3 a:focus-visible { outline: none; }
+.start-list li:hover { border-color: var(--color-border-strong); }
+.start-list li:hover h3 a { text-decoration: underline; }
+.start-list li:active { background-color: var(--color-surface-hover); }
+.start-list li:has(a:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .start-list p { color: var(--color-text-muted); margin: 0; }
 
 /* ---------- Cemetery list ---------- */
@@ -370,7 +397,7 @@ strong, b { font-weight: var(--weight-semibold); }
 .cta blockquote p {
   font-family: var(--font-serif); font-style: italic; font-weight: var(--weight-regular);
   font-size: var(--text-lg); line-height: var(--leading-snug); color: var(--color-inverse-text);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-2); text-wrap: pretty;
 }
 .cta cite { font-style: normal; font-size: var(--text-sm); }
 .cta h2 { color: var(--color-inverse-text); }
@@ -378,7 +405,17 @@ strong, b { font-weight: var(--weight-semibold); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--color-inverse-deep); color: var(--color-inverse-muted); font-size: var(--text-sm); padding-top: var(--space-8); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-4); padding-bottom: var(--space-6); }
+/* The footer ends in a faint meadow of trilliums (Ontario's flower) and
+   grass, a companion to the headstone row along the page banners. */
+.site-footer { position: relative; overflow: hidden; padding-bottom: var(--space-8); }
+.site-footer::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 64'%3E%3Cpath fill='%23eef2f0' fill-opacity='.08' d='M6.2 64Q7.2 54.4 2.9 48Q7.8 56 8.4 64ZM9.4 64Q10.4 54.4 9 52Q11 56 11.6 64ZM12.6 64Q13.6 54.4 15 48Q14.2 56 14.8 64ZM15.8 64Q16.8 54.4 21.1 52Q17.4 56 18 64ZM37.3 64Q36.5 44 35.4 24h1.2Q37.9 44 38.7 64ZM36.9 40.8Q32 33.3 23.6 36.5Q28.5 44 36.9 40.8ZM36.9 40.8Q45.3 44 50.2 36.5Q41.8 33.3 36.9 40.8ZM36.9 40.8Q33.5 44.3 36.9 47.8Q40.3 44.3 36.9 40.8ZM36 24Q42.2 19.2 36 14.5Q29.8 19.2 36 24ZM36 24Q37 31.7 44.2 28.8Q43.2 21 36 24ZM36 24Q28.8 21 27.8 28.8Q35 31.7 36 24ZM55.8 64Q56.8 56.8 53.9 52Q57.4 58 58 64ZM59 64Q60 56.8 60 56Q60.6 58 61.2 64ZM62.2 64Q63.2 56.8 66.1 52Q63.8 58 64.4 64ZM83.3 64Q84.5 50 86.4 36h1.2Q85.9 50 84.7 64ZM85.7 47.8Q81.7 41.8 75 44.3Q78.9 50.3 85.7 47.8ZM85.7 47.8Q92.4 50.3 96.3 44.3Q89.6 41.8 85.7 47.8ZM85.7 47.8Q82.9 50.6 85.7 53.4Q88.4 50.6 85.7 47.8ZM87 36Q92 32.2 87 28.4Q82 32.2 87 36ZM87 36Q87.8 42.2 93.6 39.8Q92.8 33.6 87 36ZM87 36Q81.2 33.6 80.4 39.8Q86.2 42.2 87 36ZM104.2 64Q105.2 53.2 100.9 46Q105.8 55 106.4 64ZM107.4 64Q108.4 53.2 107 50Q109 55 109.6 64ZM110.6 64Q111.6 53.2 113 46Q112.2 55 112.8 64ZM113.8 64Q114.8 53.2 119.1 50Q115.4 55 116 64ZM145.8 64Q146.8 58 143.9 54Q147.4 59 148 64ZM149 64Q150 58 150 58Q150.6 59 151.2 64ZM152.2 64Q153.2 58 156.1 54Q153.8 59 154.4 64ZM175.3 64Q175.7 41 176.4 18h1.2Q177.1 41 176.7 64ZM176.6 37.3Q171.4 29.5 162.6 32.8Q167.7 40.6 176.6 37.3ZM176.6 37.3Q185.4 40.6 190.5 32.8Q181.7 29.5 176.6 37.3ZM176.6 37.3Q173 41 176.6 44.7Q180.1 41 176.6 37.3ZM177 18Q183.5 13 177 8Q170.5 13 177 18ZM177 18Q178.1 26.1 185.6 23Q184.6 14.9 177 18ZM177 18Q169.4 14.9 168.4 23Q175.9 26.1 177 18ZM199.3 64Q198.1 49 196.4 34h1.2Q199.5 49 200.7 64ZM198.3 46.6Q194.4 40.6 187.7 43.1Q191.6 49.1 198.3 46.6ZM198.3 46.6Q205.1 49.1 209 43.1Q202.3 40.6 198.3 46.6ZM198.3 46.6Q195.6 49.4 198.3 52.2Q201.1 49.4 198.3 46.6ZM197 34Q202 30.2 197 26.4Q192 30.2 197 34ZM197 34Q197.8 40.2 203.6 37.8Q202.8 31.6 197 34ZM197 34Q191.2 31.6 190.4 37.8Q196.2 40.2 197 34ZM220.2 64Q221.2 55.6 216.9 50Q221.8 57 222.4 64ZM223.4 64Q224.4 55.6 223 54Q225 57 225.6 64ZM226.6 64Q227.6 55.6 229 50Q228.2 57 228.8 64ZM229.8 64Q230.8 55.6 235.1 54Q231.4 57 232 64ZM257.8 64Q258.8 57.4 255.9 53Q259.4 58.5 260 64ZM261 64Q262 57.4 262 57Q262.6 58.5 263.2 64ZM264.2 64Q265.2 57.4 268.1 53Q265.8 58.5 266.4 64ZM291.3 64Q292.1 46 293.4 28h1.2Q293.5 46 292.7 64ZM293.1 43.1Q288.4 36 280.5 39Q285.1 46.1 293.1 43.1ZM293.1 43.1Q301.1 46.1 305.7 39Q297.8 36 293.1 43.1ZM293.1 43.1Q289.9 46.4 293.1 49.8Q296.3 46.4 293.1 43.1ZM294 28Q299.9 23.5 294 19Q288.1 23.5 294 28ZM294 28Q295 35.4 301.8 32.5Q300.9 25.2 294 28ZM294 28Q287.1 25.2 286.2 32.5Q293 35.4 294 28ZM314.2 64Q315.2 54.4 310.9 48Q315.8 56 316.4 64ZM317.4 64Q318.4 54.4 317 52Q319 56 319.6 64ZM320.6 64Q321.6 54.4 323 48Q322.2 56 322.8 64ZM323.8 64Q324.8 54.4 329.1 52Q325.4 56 326 64ZM341.8 64Q342.8 58.6 339.9 55Q343.4 59.5 344 64ZM345 64Q346 58.6 346 59Q346.6 59.5 347.2 64ZM348.2 64Q349.2 58.6 352.1 55Q349.8 59.5 350.4 64ZM0 62H360V64H0Z'/%3E%3C/svg%3E") repeat-x bottom / 360px 64px;
+  pointer-events: none;
+}
+.site-footer > .container { position: relative; z-index: 1; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-4); }
+.site-footer .footer-grid { padding-bottom: var(--space-6); }  /* outranks the phone .container padding */
 .footer-brand .brand-name { display: block; color: var(--color-inverse-text); }
 .footer-brand .brand-tagline { display: block; color: var(--color-inverse-muted); font-size: var(--text-sm); margin-bottom: var(--space-2); }
 .footer-brand p { max-width: 40ch; }

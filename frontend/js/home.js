@@ -54,3 +54,31 @@
     for (const el of form.elements) el.disabled = false;
   });
 })();
+
+/* ---------- A random quotation on each visit ---------- */
+(() => {
+  const quotes = window.CEMSEARCH_QUOTES || [];
+  const text = document.getElementById('quote-text');
+  const cite = document.getElementById('quote-cite');
+  if (!quotes.length || !text || !cite) return;
+
+  // Any quotation except the one shown last time, so a reload always changes it.
+  const KEY = 'cemsearch.lastQuote';
+  const last = Number(localStorage.getItem(KEY));
+  let i = Math.floor(Math.random() * quotes.length);
+  if (Number.isInteger(last) && last < quotes.length && quotes.length > 1) {
+    i = Math.floor(Math.random() * (quotes.length - 1));
+    if (i >= last) i += 1;
+  }
+  try { localStorage.setItem(KEY, String(i)); } catch { /* private browsing */ }
+
+  const q = quotes[i];
+  const lines = q.text.split('\n');
+  text.replaceChildren('“', ...lines.flatMap((line, n) => n ? [document.createElement('br'), line] : [line]), '”');
+  cite.replaceChildren(q.by);
+  if (q.source) {
+    const title = document.createElement('i');
+    title.textContent = q.source;
+    cite.append(', ', title);
+  }
+})();
