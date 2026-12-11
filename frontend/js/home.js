@@ -89,8 +89,9 @@
  *
  * Computers only: it doesn't run on phones or tablets (small screens or no
  * mouse), for people who ask their device for less motion, while the field is
- * scrolled out of view or the tab is in the background. It stops for good
- * once the visitor clicks or tabs into the field. Changing the placeholder
+ * scrolled out of view or the tab is in the background. Once the visitor
+ * clicks or tabs into the field it stops for good, and the example name is
+ * cleared so the field is empty for them to type in. Changing the placeholder
  * costs next to nothing: no layout, and one small timer.
  */
 (() => {
@@ -115,6 +116,7 @@
 
   function step() {
     timer = null;
+    if (done) return;
     if (!active()) { input.placeholder = resting; reset(); return; }
     const word = NAMES[name];
     let delay;
@@ -138,14 +140,23 @@
   }
 
   function update() {
+    if (done) return;
     if (active()) { if (!timer) timer = setTimeout(step, 600); }
     else { clearTimeout(timer); timer = null; input.placeholder = resting; reset(); }
   }
 
-  const stop = () => { done = true; update(); };
+  // The visitor has found the field: stop, and clear the example name. Where
+  // the animation never runs (phones), the field keeps its "e.g. Henwood".
+  function stop() {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    timer = null;
+    if (wanted.matches) input.placeholder = '';
+  }
   input.addEventListener('focus', stop);
   input.addEventListener('input', stop);
-  if (input.value) done = true;               // returned with the field filled in
+  if (input.value) stop();                    // returned with the field filled in
 
   new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(input);
   document.addEventListener('visibilitychange', update);
