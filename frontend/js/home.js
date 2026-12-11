@@ -115,9 +115,10 @@
   let timer = null;
   let onScreen = true;
   let done = false;                           // the visitor has used the field
-  // Start from the name already showing ("Henwood"): blink, erase, type the next.
+  // Start from the name already showing ("Henwood") and erase it straight
+  // away, so the motion begins as the page loads; then type the next name.
   let name, shown, phase, blinks;
-  const reset = () => { name = 0; shown = NAMES[0].length; phase = 'blink'; blinks = 0; };
+  const reset = () => { name = 0; shown = NAMES[0].length; phase = 'erase'; blinks = 0; };
   reset();
 
   const active = () => !done && wanted.matches && onScreen && !document.hidden;
@@ -149,7 +150,7 @@
 
   function update() {
     if (done) return;
-    if (active()) { if (!timer) timer = setTimeout(step, 600); }
+    if (active()) { if (!timer) timer = setTimeout(step, 150); }
     else { clearTimeout(timer); timer = null; input.placeholder = resting; reset(); }
   }
 
