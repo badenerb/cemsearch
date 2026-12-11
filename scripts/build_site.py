@@ -17,8 +17,9 @@ What it generates (settings come from site.json):
 Crawling policy:
   * While site.json has "indexable": false (the preview), every page is
     marked noindex.
-  * Records of deaths in the last "recent_years" years are always noindex
-    and left out of the sitemap: their notes often name living relatives.
+  * Records of deaths in the last "recent_years" years, and records with no
+    death date, are always noindex and left out of the sitemap: their notes
+    often name living relatives, and some people may still be living.
   * robots.txt welcomes search engines and AI answer/search bots, asks AI
     training crawlers to stay out, and keeps all crawlers away from search
     results, which are endless combinations of URLs.
@@ -812,7 +813,7 @@ The collection is being moved to this site one cemetery at a time. Searchable he
 
 Each burial record has its own page at `{BASE}/records/<CEMETERY>-<id>.html`, for example {BASE}/records/CANTON-94.html. A record page gives the person's name, maiden name, birth and death dates, age, burial location (section, row, plot, stone), notes, and others on the same stone, with schema.org Person data. All indexable records are listed in the sitemap, so there is no need to crawl or query the search page.
 
-Records of recent deaths (the last {CFG.get("recent_years", 25)} years) are not listed for search engines or AI tools, out of respect for living family members. People with no recorded death date are not published.
+Records of recent deaths (the last {CFG.get("recent_years", 25)} years) are not listed for search engines or AI tools, out of respect for living family members. Neither are records with no recorded death date.
 
 When citing a record, please link to its record page. Each page includes a suggested citation.
 
@@ -908,7 +909,7 @@ def main():
 
     print(f"Built {OUT.relative_to(ROOT)}/ for {BASE} ({'indexable' if INDEXABLE else 'preview: noindex'})")
     print(f"  {len(records)} record pages; {len(records) - len(indexed)} recent (deaths since "
-          f"{RECENT_CUTOFF}) kept out of search engines")
+          f"{RECENT_CUTOFF}, or no death date) kept out of search engines")
     print(f"  {len(cem_pages)} cemetery page(s)")
     print(f"  search: {n_groups} surname files (largest {sizes[-1] // 1024} KB, median "
           f"{sizes[len(sizes) // 2] // 1024} KB), surname list {names_size // 1024} KB")

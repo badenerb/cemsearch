@@ -11,14 +11,11 @@ frontend/data/cemeteries.json is added to it, named by its code until its
 real name and details are filled in. Entries already there are left alone.
 
 The original .DBF/.DBT/.MDX files are private and git-ignored. This script
-writes the public copy, and leaves out:
-  * the table's "_INFO_" metadata row
-  * anyone with no death date who is not marked as buried here, since they
-    may still be living (pre-arranged stones). People marked buried here
-    with no recorded date are historic graves and are kept, as the old
-    site shows them.
-and it removes contributors' email addresses, street addresses, postal codes
-and phone numbers from the memo notes.
+writes the public copy. Everyone is published, including people with no
+death date (permission given, December 2026); the site keeps their pages out
+of search engines, as it does for recent deaths. The table's "_INFO_"
+metadata row is left out, and contributors' email addresses, street
+addresses, postal codes and phone numbers are removed from the memo notes.
 
 Requires: pip install dbfread
 """
@@ -104,20 +101,20 @@ def soundex(name):
 
 
 def convert(dbf_path):
-    """Return {code: {"name", "records", "skipped"}} for every cemetery in the table."""
+    """Return {code: {"name", "records", "undated"}} for every cemetery in the table."""
     table = DBF(dbf_path, encoding="cp1252", char_decode_errors="replace")
     cemeteries = {}
 
     # A record's id matches the old cemsearch.ca person ID: the stone number
     # and the person's position on that stone in its cemetery, counting from 0
     # in file order (CANTON163^1 is the second person on stone 163). Everyone
-    # counts, including people left out below, so the numbers match the old
-    # site and old links can be forwarded. Stored as "163-1"; the page is
+    # counts, so the numbers match the old site and old links can be
+    # forwarded. Stored as "163-1"; the page is
     # CANTON-163-1.
     on_stone = {}
     for row in table:
         code = clean(row["FILE_NO"]).upper() or Path(dbf_path).stem.upper()
-        cem = cemeteries.setdefault(code, {"name": "", "records": [], "skipped": 0})
+        cem = cemeteries.setdefault(code, {"name": "", "records": [], "undated": 0})
         if clean(row["STONE_NO"]) == "_INFO_":
             cem["name"] = clean(row["GIVEN"])
             continue
@@ -125,9 +122,8 @@ def convert(dbf_path):
         position = on_stone.get((code, stone_no), 0)
         on_stone[(code, stone_no)] = position + 1
         died = clean_date(row["DIED"])
-        if not died and clean(row["BURIED"]) != "Y":
-            cem["skipped"] += 1
-            continue
+        if not died:
+            cem["undated"] += 1
 
         surname, given = clean(row["SURNAME"]), clean(row["GIVEN"])
         rec = {
@@ -190,7 +186,7 @@ def main():
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     records = [r for cem in cemeteries.values() for r in cem["records"]]
-    skipped = sum(cem["skipped"] for cem in cemeteries.values())
+    undated = sum(cem["undated"] for cem in cemeteries.values())
     # Report how often the stored codes differ from standard Soundex.
     mismatches = [r for r in records if r.get("surname") and r.get("sdx") != soundex(r["surname"])]
     print(f"{src.name}: wrote {len(records):,} records for {len(cemeteries)} cemeter"
@@ -198,7 +194,7 @@ def main():
     if added:
         print(f"  added {len(added)} cemeter{'y' if len(added) == 1 else 'ies'} to {manifest_path}, "
               f"named by code until their details are filled in")
-    print(f"  left out {skipped:,} record(s) with no death date and not buried here (possibly living)")
+    print(f"  {undated:,} record(s) have no death date: published, kept out of search engines")
     print(f"  stored surname Soundex differs from standard for {len(mismatches):,} record(s)")
 
 
