@@ -233,17 +233,22 @@ strong, b { font-weight: var(--weight-semibold); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after  { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---------- Homepage hero ---------- */
-.hero {
-  position: relative; overflow: hidden;
-  background: var(--color-inverse); color: var(--color-inverse-muted);
-  padding: var(--space-8) 0 var(--space-10);
-}
-/* A faint row of headstone silhouettes along the bottom edge. */
-.hero::after {
+/* ---------- Headstone row: the site's signature motif ----------
+   A faint row of headstone silhouettes along the bottom edge of every
+   dark banner (homepage hero and interior page banners). */
+.hero, .page-banner { position: relative; overflow: hidden; }
+.hero::after, .page-banner::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70' preserveAspectRatio='none'%3E%3Cpath fill='%23eef2f0' fill-opacity='.07' d='M0 70V52h14V40a8 8 0 0 1 16 0v12h22V30a11 11 0 0 1 22 0v22h20V44h4v-6h4v6h4v8h26V36a9 9 0 0 1 18 0v16h24V42a7 7 0 0 1 14 0v10h18V28a12 12 0 0 1 24 0v24h10v18z'/%3E%3C/svg%3E") repeat-x bottom / 480px 70px;
   pointer-events: none;
+}
+.page-banner::after { height: 48px; background-size: 330px 48px; }
+.page-banner > .container { position: relative; z-index: 1; }
+
+/* ---------- Homepage hero ---------- */
+.hero {
+  background: var(--color-inverse); color: var(--color-inverse-muted);
+  padding: var(--space-8) 0 var(--space-10);
 }
 .hero-inner { position: relative; z-index: 1; }
 .hero-inner {
@@ -397,7 +402,7 @@ strong, b { font-weight: var(--weight-semibold); }
 /* ==========================================================================
    Interior pages
    ========================================================================== */
-.page-banner { background: var(--color-inverse); color: var(--color-inverse-muted); padding: var(--space-6) 0; }
+.page-banner { background: var(--color-inverse); color: var(--color-inverse-muted); padding: var(--space-6) 0 var(--space-8); }
 .page-banner h1 { color: var(--color-inverse-text); max-width: 28ch; margin-bottom: var(--space-1); }
 .page-banner .eyebrow { color: var(--color-inverse-muted); }
 .page-lede { max-width: 60ch; font-size: var(--text-md); line-height: var(--leading-snug); margin: 0; }
@@ -644,7 +649,7 @@ kbd {
 /* ==========================================================================
    Full record page
    ========================================================================== */
-.record-banner { padding: var(--space-5) 0; }
+.record-banner { padding: var(--space-5) 0 var(--space-8); }
 .record-banner h1 { margin-bottom: var(--space-1); }
 .record-banner-dates { margin: 0; font-size: var(--text-md); color: var(--color-inverse-text); font-variant-numeric: tabular-nums; }
 .record-banner-sub { margin: var(--space-0-5) 0 0; font-style: italic; }
@@ -725,6 +730,7 @@ kbd {
   .cite-card .btn, .skip-link, #rec-photos-wrap:has(#rec-photos[hidden]) { display: none !important; }
   body { background: #fff; }
   .page-banner { background: none; color: #000; padding: 0 0 var(--space-2); }
+  .page-banner::after, .hero::after { display: none; }
   .page-banner h1, .record-banner-dates, .page-banner .eyebrow { color: #000; }
   .record-layout { grid-template-columns: 1fr; padding: 0; gap: var(--space-2); }
   .record-side { position: static; }
@@ -734,7 +740,7 @@ kbd {
 /* ==========================================================================
    Search page
    ========================================================================== */
-.page-banner-compact { padding: var(--space-5) 0; }
+.page-banner-compact { padding: var(--space-5) 0 var(--space-8); }
 
 .search-layout {
   display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-5); align-items: start;
