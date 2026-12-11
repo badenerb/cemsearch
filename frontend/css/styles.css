@@ -78,6 +78,8 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+/* "hidden" always hides, even on elements whose class sets display (the pager). */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -704,7 +706,6 @@ kbd {
 .contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1-5); margin-top: var(--space-3); }
 .contact-email .btn { overflow-wrap: anywhere; }
 .contact-email .js-copy-email { white-space: nowrap; overflow-wrap: normal; }
-.contact-email .js-copy-email[hidden] { display: none; }
 .copy-status { flex-basis: 100%; min-height: 1.5em; margin: 0; font-size: var(--text-sm); color: var(--color-text-subtle); }
 
 .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
@@ -892,7 +893,6 @@ kbd {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   gap: var(--space-1) var(--space-2); margin: 0 0 var(--space-1-5);
 }
-.results-toolbar[hidden] { display: none; }
 .results-range { margin: 0; font-size: var(--text-sm); color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
 .per-page { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-0-5); font-size: var(--text-sm); color: var(--color-text-muted); }
 .per-page > span:first-child { margin-right: var(--space-0-5); }

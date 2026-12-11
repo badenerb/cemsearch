@@ -4,8 +4,8 @@
  * fetches only the surname files it needs (data/search/, built by
  * scripts/build_site.py): one file for "Sounds like", or for the other
  * match types, the files for the surnames that match (from the list in
- * data/search/surnames.json). A search with only a cemetery loads that
- * cemetery's file. The filters then run in the browser. The search is kept in the URL (?last=...&lm=...) so results can be
+ * data/search/surnames.json). A last name is required, so no search lists
+ * a whole cemetery. The filters then run in the browser. The search is kept in the URL (?last=...&lm=...) so results can be
  * bookmarked or shared, and so other pages can link straight to a search.
  *
  * Clicking a name opens a quick view; from there "View full record" goes to
@@ -21,8 +21,7 @@
 
   const PAGE_SIZES = [20, 50, 75, 100];
   // A last name matching more surname groups than this (one letter with
-  // "Contains", say) would mean downloading most of the collection. With a
-  // cemetery chosen, that cemetery's file is used instead; without one, the
+  // "Contains", say) would mean downloading most of the collection, so the
   // visitor is asked for more letters.
   const MAX_GROUPS = 150;
   const DEFAULT_PER = 20;
@@ -131,21 +130,14 @@
 
   class TooBroad extends Error {}
 
-  // The records a search has to look through: the matching surname files,
-  // or a whole cemetery when there's no last name.
+  // The records a search has to look through: the matching surname files.
   async function candidates(q) {
-    if (q.last) {
-      const keys = await surnameKeys(q.last, q.lm);
-      if (keys.length > MAX_GROUPS) {
-        if (q.cemetery) return cemeteryRecords(q.cemetery);
-        throw new TooBroad();
-      }
-      const lists = await Promise.all(keys.map(groupRecords));
-      const unique = new Map();
-      for (const r of lists.flat()) unique.set(r.uid, r);   // a record can be in several files
-      return [...unique.values()];
-    }
-    return cemeteryRecords(q.cemetery);
+    const keys = await surnameKeys(q.last, q.lm);
+    if (keys.length > MAX_GROUPS) throw new TooBroad();
+    const lists = await Promise.all(keys.map(groupRecords));
+    const unique = new Map();
+    for (const r of lists.flat()) unique.set(r.uid, r);   // a record can be in several files
+    return [...unique.values()];
   }
 
   /* ---------- Search ---------- */
@@ -160,9 +152,9 @@
     for (const f of FIELDS) if (q[f] != null && form.elements[f]) form.elements[f].value = q[f];
   }
 
-  // A search needs a last name or a cemetery; anything else would mean
-  // downloading every record in the collection.
-  const hasCriteria = q => Boolean(q.last || q.cemetery);
+  // A last name is required: the search is built around it, and without one
+  // a search could list a whole cemetery.
+  const hasCriteria = q => Boolean(q.last);
 
   function search(q, records) {
     const range = Number(q.range) || 0;
@@ -204,7 +196,7 @@
 
   async function run(q, { updateUrl = true } = {}) {
     if (!hasCriteria(q)) {
-      els.status.textContent = 'Enter a last name, or choose a cemetery.';
+      els.status.textContent = 'Enter a last name to search.';
       form.elements.last.focus();
       return;
     }
@@ -219,7 +211,7 @@
       els.results.removeAttribute('aria-busy');
       if (err instanceof TooBroad) {
         els.status.textContent = 'That last name matches too many names. Type more letters, ' +
-          'use “Starts with” or “Sounds like”, or choose a cemetery.';
+          'or use “Starts with” or “Sounds like”.';
         form.elements.last.focus();
       } else {
         console.error(err);
@@ -425,6 +417,12 @@
     if (!q.range) q.range = '0';
     writeForm(q);
     if (hasCriteria(q)) run(q, { updateUrl: false });
+    else if (q.cemetery) {
+      // From a "Search this cemetery" link: the cemetery is chosen; ask for a name.
+      const c = byCode(q.cemetery);
+      if (c) els.status.textContent = `Enter a last name to search ${c.name} Cemetery.`;
+      form.elements.last.focus();
+    }
 
     // A shared link to an open quick view (#r=CANTON-104-0).
     const m = location.hash.match(/^#r=(.+)$/);
