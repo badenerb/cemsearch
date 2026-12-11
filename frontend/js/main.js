@@ -105,3 +105,107 @@ document.querySelectorAll('.js-copy-email').forEach(btn => {
 
 // Other places that show the current year.
 document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+/* Flowers among the headstones along the bottom of every dark banner.
+ *
+ * The headstone row is a repeating background (styles.css, .hero::after and
+ * .page-banner::after: a 240 x 70 tile shown 480px wide on the homepage and
+ * 330 x 48 on other pages, centred). This draws a matching layer of flower
+ * silhouettes at the stones' feet and in the gaps between them, as an inline
+ * SVG so each flower can bend from its base. On computers a breeze passes
+ * through every few seconds, left to right; on phones and tablets, and for
+ * anyone who asks their device for less motion, the flowers stand still
+ * (styles.css, .banner-flowers).
+ */
+(() => {
+  const SVG = 'http://www.w3.org/2000/svg';
+  // In tile units (the tile is 240 wide; the ground is at y = 52):
+  // x, height, lean, kind (d = daisy, t = trillium, b = bud) and sway size.
+  const PLANTS = [
+    [5, 11, -1, 'd', 1.0], [22, 7, 1, 'b', 0.7], [37, 13, 1.5, 't', 1.1], [44, 9, -1, 'd', 0.9],
+    [63, 6, 0, 'b', 0.6], [83, 12, -1.5, 'd', 1.0], [88, 8, 1, 'b', 0.8], [117, 10, 1, 't', 1.0],
+    [125, 14, -1, 'd', 1.2], [141, 7, 0.5, 'b', 0.7], [161, 11, 1.5, 'd', 1.0], [197, 13, -1, 't', 1.1],
+    [218, 6, 0, 'b', 0.6], [236, 10, 1, 'd', 0.9],
+  ];
+  const GUST_CROSSING = 2.4;   // seconds for the breeze to cross the banner
+
+  const el = (name, attrs) => {
+    const n = document.createElementNS(SVG, name);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+
+  // One flower, base at (x, ground), in pixels; s = pixels per unit of size.
+  function flower(x, ground, s, [, h, lean, kind, amp], delay) {
+    const g = el('g', { class: 'bf-flower' });
+    g.style.transformOrigin = `${x}px ${ground}px`;
+    g.style.setProperty('--amp', amp);
+    g.style.animationDelay = `${delay.toFixed(2)}s`;
+    const top = [x + lean * s, ground - h * s];
+    g.append(el('path', {
+      class: 'bf-stem', d: `M${x} ${ground}Q${x + lean * s * 0.2} ${ground - h * s * 0.55} ${top[0]} ${top[1]}`,
+    }));
+    // A leaf partway up.
+    const ly = ground - h * s * 0.35, side = lean >= 0 ? -1 : 1;
+    g.append(el('path', {
+      class: 'bf-leaf',
+      d: `M${x} ${ly}q${side * 3 * s} ${-1.5 * s} ${side * 4 * s} ${-3.5 * s}q${-side * 3 * s} ${0.2 * s} ${-side * 4 * s} ${3.5 * s}z`,
+    }));
+    const [cx, cy] = top;
+    if (kind === 'b') {
+      g.append(el('ellipse', { class: 'bf-bloom', cx, cy, rx: 1.3 * s, ry: 2 * s }));
+    } else if (kind === 't') {
+      // Trillium: three broad petals.
+      for (const a of [-90, 30, 150]) {
+        g.append(el('ellipse', {
+          class: 'bf-bloom', cx, cy: cy - 2.2 * s, rx: 1.5 * s, ry: 2.4 * s,
+          transform: `rotate(${a + 90} ${cx} ${cy})`,
+        }));
+      }
+    } else {
+      for (let a = 0; a < 360; a += 60) {
+        g.append(el('ellipse', {
+          class: 'bf-bloom', cx, cy: cy - 1.6 * s, rx: 1.1 * s, ry: 1.7 * s, transform: `rotate(${a} ${cx} ${cy})`,
+        }));
+      }
+      g.append(el('circle', { class: 'bf-heart', cx, cy, r: 0.8 * s }));
+    }
+    return g;
+  }
+
+  function draw(banner) {
+    const hero = banner.classList.contains('hero');
+    const tileW = hero ? 480 : 330, height = hero ? 70 : 48;
+    const width = banner.clientWidth;
+    // Tiles stretch sideways (tileW / 240) more than up (height / 70);
+    // flowers are placed with the first and sized with the second, so they
+    // keep their shape.
+    const sx = tileW / 240, size = 1.8 * height / 70, ground = 52 * height / 70;
+    const svg = el('svg', {
+      class: 'banner-flowers', width, height, viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', focusable: 'false',
+    });
+    // The background tiles are centred ("bottom" = centre bottom).
+    const origin = width / 2 - tileW / 2;
+    for (let k = Math.floor(-origin / tileW) - 1; origin + k * tileW < width; k++) {
+      for (const p of PLANTS) {
+        const x = origin + k * tileW + p[0] * sx;
+        if (x < -10 || x > width + 10) continue;
+        svg.append(flower(x, ground, size, p, (x / width) * GUST_CROSSING));
+      }
+    }
+    banner.querySelector(':scope > .banner-flowers')?.remove();
+    banner.append(svg);
+  }
+
+  const banners = [...document.querySelectorAll('.hero, .page-banner')];
+  if (!banners.length) return;
+  const drawAll = () => banners.forEach(draw);
+  drawAll();
+  let lastWidth = innerWidth, pending = 0;
+  addEventListener('resize', () => {
+    if (innerWidth === lastWidth) return;   // phones fire resize when the address bar moves
+    lastWidth = innerWidth;
+    clearTimeout(pending);
+    pending = setTimeout(drawAll, 200);
+  });
+})();
