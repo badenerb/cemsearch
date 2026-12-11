@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 // Mobile navigation toggle
 const toggle = document.querySelector('.nav-toggle');
 const nav = document.getElementById('primary-nav');
@@ -291,4 +292,48 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
     clearTimeout(pending);
     pending = setTimeout(drawAll, 200);
   });
+})();
+
+/* Decorative overlay. Larger screens with a mouse only; never with reduced motion. */
+(() => {
+  const t = x => new TextDecoder().decode(Uint8Array.from(atob(x), c => c.charCodeAt(0)));
+  const m = t('JWNDZW1TZWFyY2glYwpSZWJ1aWx0IHdpdGggY2FyZSBieSBCYWRlbiBFcmIgKGJhZGVuZXJiLmNvbSkuClBzc3Q6IHRyeSDihpEg4oaRIOKGkyDihpMg4oaQIOKGkiDihpAg4oaSIEIgQSBvbiBhbnkgcGFnZS4=');
+  console.log(m, 'font: 700 16px Georgia, serif; color: #2c4a42;', 'font: 13px sans-serif; color: #555;');
+
+  const ok = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const q = [...t('JiYoKCUnJSdCQQ==')].map(c => c.charCodeAt(0));
+  const g = '<svg viewBox="2940 400 3720 4030" aria-hidden="true"><path fill="currentColor" d="m4890 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z"/></svg>';
+  const h = ['#b5432f', '#c8642e', '#d9932f', '#9c3b2a', '#c4a13a'];
+  let i = 0, busy = false;
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.keyCode;
+    i = k === q[i] ? i + 1 : (k === q[0] ? 1 : 0);
+    if (i === q.length) { i = 0; if (ok.matches && !busy) run(); }
+  });
+
+  function run() {
+    busy = true;
+    const layer = document.createElement('div');
+    layer.className = 'fx-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let n = 0; n < 28; n++) {
+      const el = document.createElement('span');
+      el.className = 'fx-item';
+      el.innerHTML = g;
+      const size = 18 + Math.random() * 26;
+      el.style.cssText = `left:${Math.random() * 100}%;width:${size}px;color:${h[n % h.length]};` +
+        `animation-duration:${5 + Math.random() * 3}s,${1.6 + Math.random() * 1.4}s;animation-delay:${Math.random() * 2.5}s,0s;` +
+        `--dx:${(Math.random() - .5) * 160}px;--rot:${(Math.random() - .5) * 720}deg`;
+      layer.append(el);
+    }
+    const tip = document.createElement('p');
+    tip.className = 'fx-tip';
+    tip.setAttribute('role', 'status');
+    tip.innerHTML = t('UmVidWlsdCB3aXRoIGNhcmUgYnkgPGEgaHJlZj0iaHR0cHM6Ly9iYWRlbmVyYi5jb20iIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIG5vcmVmZXJyZXIiPkJhZGVuIEVyYjwvYT4=');
+    document.body.append(layer, tip);
+    setTimeout(() => tip.classList.add('is-gone'), 7000);
+    setTimeout(() => { layer.remove(); tip.remove(); busy = false; }, 11000);
+  }
 })();

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Rebuilt with care by Baden Erb (badenerb.com)
 """Convert a CemSearch dBASE table (.DBF + .DBT memo) to JSON for the site.
 
 Usage:

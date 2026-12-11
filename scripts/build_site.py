@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Rebuilt with care by Baden Erb (badenerb.com)
 """Build the published site: copy frontend/ to _site/ and add everything
 search engines and AI tools need to find and understand it.
 
@@ -34,7 +35,7 @@ import re
 import shutil
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "frontend"
@@ -159,6 +160,16 @@ def is_recent(r):
 
 def page_url(path):
     return f"{BASE}/" if path in ("", "index.html") else f"{BASE}/{path}"
+
+
+FB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>'
+
+
+def facebook_share(url):
+    """A plain link to Facebook's share page: no Facebook script on our pages,
+    so visitors aren't tracked. The post's text and picture come from the
+    page's og: tags."""
+    return f"https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}"
 
 
 def json_ld(data):
@@ -497,6 +508,7 @@ def record_main(r, others):
         <div class="record-actions-right">
           <button type="button" class="btn btn-outline btn-sm" id="rec-print"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</button>
           <a href="../contact.html?record={esc(r['uid'])}#report" class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Suggest a correction</a>
+          <a href="{esc(facebook_share(page_url(f"records/{r['uid']}.html")))}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">{FB_ICON}Share</a>
         </div>
       </div>
 
@@ -716,6 +728,7 @@ def cemetery_main(c, count):
           <dl class="glance">{glance_html}</dl>
           <a href="../search.html?cemetery={code}" class="btn btn-primary btn-block">Search this cemetery</a>
           <a href="../contact.html?type=missing&amp;cemetery={code}#report" class="btn btn-outline btn-block">Report a missing burial</a>
+          <a href="{esc(facebook_share(page_url(f"cemeteries/{c['code']}.html")))}" class="btn btn-outline btn-block" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">{FB_ICON}Share on Facebook</a>
           <a href="../cemeteries.html" class="btn btn-text btn-block">All cemeteries</a>
         </div>
       </aside>

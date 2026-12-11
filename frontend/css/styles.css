@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* ==========================================================================
    CemSearch stylesheet
 
@@ -1129,6 +1130,28 @@ kbd {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* Decorative overlay (js/main.js). */
+.fx-layer { position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; }
+.fx-item {
+  position: absolute; top: -60px; display: block; opacity: .8;
+  animation-name: fx-fall, fx-sway; animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: 1, infinite; animation-direction: normal, alternate; animation-fill-mode: forwards, none;
+}
+.fx-item svg { display: block; width: 100%; height: auto; }
+@keyframes fx-fall {
+  to { top: 105vh; transform: translateX(var(--dx)) rotate(var(--rot)); }
+}
+@keyframes fx-sway { from { margin-left: -14px; } to { margin-left: 14px; } }
+.fx-tip {
+  position: fixed; left: 50%; bottom: var(--space-4); z-index: 1001; transform: translateX(-50%);
+  margin: 0; padding: var(--space-1-5) var(--space-3);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .12); font-size: var(--text-sm); color: var(--color-text);
+  animation: fx-in .4s ease-out; transition: opacity .8s;
+}
+.fx-tip.is-gone { opacity: 0; }
+@keyframes fx-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+
 @media print {
   /* Last in the file so it outranks the narrow-screen rules.
      A record (or cemetery page) on one sheet of paper: no site navigation,
@@ -1144,7 +1167,7 @@ kbd {
   }
   .site-header, .site-footer, .record-actions, .breadcrumb, .skip-link,
   .record-side .btn, .cite-card .btn, .aside-card .btn, .aside-card .btn-text,
-  .page-banner::after, .hero::after, .banner-flowers, iframe, .map-frame, .map-links { display: none !important; }
+  .page-banner::after, .hero::after, .banner-flowers, .fx-layer, .fx-tip, iframe, .map-frame, .map-links { display: none !important; }
   a { color: #000 !important; text-decoration: none !important; }
 
   .page-banner, .record-banner { background: none; color: #000; padding: 0 0 8pt; }

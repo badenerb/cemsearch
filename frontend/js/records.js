@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* CemSearch — shared record helpers, used by the search page (quick view)
  * and the full record page, so both always show a record the same way.
  *

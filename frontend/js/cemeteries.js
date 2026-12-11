@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* CemSearch — Cemeteries page: map controls and the list of searchable cemeteries. */
 (() => {
   const card = document.getElementById('map-card');

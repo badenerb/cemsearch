@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* CemSearch — quotations for the homepage volunteers band.
  * One is chosen at random on each visit (see js/home.js). Line breaks ("\n")
  * are used only in verse, where they are the poet's own. Verse keeps its

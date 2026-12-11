@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* CemSearch — homepage search form.
  * The form submits to search.html, which reads the search from the URL.
  * This script fills the cemetery list and keeps blank fields out of the URL.

@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* CemSearch — client-side burial record search.
  *
  * The page never downloads the whole collection. A search with a last name

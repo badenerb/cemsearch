@@ -1,3 +1,4 @@
+/* Rebuilt with care by Baden Erb (badenerb.com) */
 /* CemSearch — full record page.
  *
  * Two modes:
@@ -71,6 +72,9 @@
     document.title = `${name} | CemSearch`;
     $('crumb-name').textContent = name;
     $('rec-correct').href = `contact.html?record=${encodeURIComponent(r.uid)}#report`;
+    // Share the record's own page, which has the og: tags Facebook reads.
+    $('rec-share').href = 'https://www.facebook.com/sharer/sharer.php?u=' +
+      encodeURIComponent(new URL(`records/${r.uid}.html`, location.href).href);
     $('rec-cemetery').textContent = r.cemetery;
     $('rec-name').textContent = name;
     $('rec-dates').textContent = lifeSpan(r);
