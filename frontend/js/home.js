@@ -113,7 +113,7 @@
   // wide ("e.g. Maracle|"), so they fit the field at every desktop width.
   const NAMES = ['Henwood', 'McRae', 'Hawkins', 'Seguin', 'Fraser', 'Brant', 'Peters', 'Stewart',
                  'Leroux', 'McLeod', 'Moore', 'Maracle', 'Poirier', 'Grant', 'Harris', 'Munro',
-                 'Snider', 'Murray', 'Mason', 'Dewar', 'Moon'];
+                 'Snider', 'Erb', 'Murray', 'Mason', 'Dewar', 'Moon'];
   const PREFIX = 'e.g. ';
   const CARET = '|';
 
