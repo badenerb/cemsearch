@@ -82,3 +82,73 @@
     cite.append(', ', title);
   }
 })();
+
+/* Typing hint in the homepage "Last name" field: the placeholder types out a
+ * surname, the cursor blinks, the name is erased and the next one typed, to
+ * draw the eye to where a search starts.
+ *
+ * Computers only: it doesn't run on phones or tablets (small screens or no
+ * mouse), for people who ask their device for less motion, while the field is
+ * scrolled out of view or the tab is in the background. It stops for good
+ * once the visitor clicks or tabs into the field. Changing the placeholder
+ * costs next to nothing: no layout, and one small timer.
+ */
+(() => {
+  const input = document.getElementById('last-name');
+  if (!input) return;
+  const wanted = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) ' +
+                            'and (prefers-reduced-motion: no-preference)');
+  const resting = input.placeholder;          // "e.g. Henwood"
+  const NAMES = ['Henwood', 'Hawkins', 'Peters', 'Moore', 'Harris', 'Mason', 'Moon'];   // all in Canton; short enough for the field
+  const PREFIX = 'e.g. ';
+  const CARET = '|';
+
+  let timer = null;
+  let onScreen = true;
+  let done = false;                           // the visitor has used the field
+  // Start from the name already showing ("Henwood"): blink, erase, type the next.
+  let name, shown, phase, blinks;
+  const reset = () => { name = 0; shown = NAMES[0].length; phase = 'blink'; blinks = 0; };
+  reset();
+
+  const active = () => !done && wanted.matches && onScreen && !document.hidden;
+
+  function step() {
+    timer = null;
+    if (!active()) { input.placeholder = resting; reset(); return; }
+    const word = NAMES[name];
+    let delay;
+    if (phase === 'type') {
+      shown += 1;
+      input.placeholder = PREFIX + word.slice(0, shown) + CARET;
+      delay = 90 + Math.random() * 90;        // uneven, like a person typing
+      if (shown === word.length) { phase = 'blink'; blinks = 0; delay = 500; }
+    } else if (phase === 'blink') {           // cursor blinks on the finished name
+      blinks += 1;
+      input.placeholder = PREFIX + word + (blinks % 2 ? '' : CARET);
+      delay = 500;
+      if (blinks === 5) { phase = 'erase'; delay = 400; }
+    } else {
+      shown -= 1;
+      input.placeholder = PREFIX + word.slice(0, shown) + CARET;
+      delay = 45;
+      if (shown === 0) { phase = 'type'; name = (name + 1) % NAMES.length; delay = 450; }
+    }
+    timer = setTimeout(step, delay);
+  }
+
+  function update() {
+    if (active()) { if (!timer) timer = setTimeout(step, 600); }
+    else { clearTimeout(timer); timer = null; input.placeholder = resting; reset(); }
+  }
+
+  const stop = () => { done = true; update(); };
+  input.addEventListener('focus', stop);
+  input.addEventListener('input', stop);
+  if (input.value) done = true;               // returned with the field filled in
+
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(input);
+  document.addEventListener('visibilitychange', update);
+  wanted.addEventListener('change', update);
+  update();
+})();
