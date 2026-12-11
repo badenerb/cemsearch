@@ -169,6 +169,9 @@ def main():
     manifest = (json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists()
                 else {"cemeteries": []})
     known = {c["code"]: c for c in manifest["cemeteries"]}
+    # The date the table was last updated, from its header: shown on the site
+    # as when each cemetery's data was last updated.
+    data_date = DBF(src, load=False, ignore_missing_memofile=True).date
     added = []
     for code in sorted(cemeteries):
         cem = cemeteries[code]
@@ -183,6 +186,8 @@ def main():
             manifest["cemeteries"].append(entry)
             known[code] = entry
             added.append(code)
+        if data_date:
+            known[code]["data_date"] = data_date.isoformat()
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     records = [r for cem in cemeteries.values() for r in cem["records"]]

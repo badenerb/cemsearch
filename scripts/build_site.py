@@ -337,6 +337,8 @@ def build_search_index(cemeteries, records):
         c["title"], c["place"] = cemetery_title(c), cemetery_place(c)
         c["label"] = (f'{c["title"]} ({c["place"].split(",")[0]})' if titles.count(c["title"]) > 1
                       else c["title"])
+    # The newest export date of any cemetery, for "last updated" on the site.
+    manifest["dataUpdated"] = max((c["data_date"] for c in manifest["cemeteries"] if c.get("data_date")), default=None)
     manifest["searchVersion"] = sha.hexdigest()[:10]
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sizes = sorted(f.stat().st_size for f in out_dir.glob("*.json") if f.name != "surnames.json")
@@ -645,7 +647,8 @@ def cemetery_main(c, count):
 
     glance = [(f"{count:,}", "Burial records online"), (status, "Status"),
               (c.get("compiled_by"), "Compiled by"), (c.get("record_keeper"), "Record keeper"),
-              (c.get("up_to_date") and long_date(c["up_to_date"]), "Records up to date as of")]
+              (c.get("up_to_date") and long_date(c["up_to_date"]), "Records up to date as of"),
+              (c.get("data_date") and long_date(c["data_date"]), "Data last updated")]
     glance_html = "".join(f"<div><dt>{esc(v)}</dt><dd>{esc(k)}</dd></div>" for v, k in glance if v)
 
     history = ""

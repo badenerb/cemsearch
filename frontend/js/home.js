@@ -9,7 +9,7 @@
 
   fetch('data/cemeteries.json')
     .then(r => r.json())
-    .then(({ cemeteries }) => {
+    .then(({ cemeteries, dataUpdated }) => {
       for (const c of cemeteries.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA'))) {
         select.append(Object.assign(document.createElement('option'), { value: c.code, textContent: c.label }));
       }
@@ -20,7 +20,10 @@
       const list = names.length > 4
         ? `${total.toLocaleString('en-CA')} records from ${names.length} cemeteries`
         : names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-      scope.textContent = `Now searchable: ${list}, with more on the way. `;
+      const updated = dataUpdated
+        ? ` Last updated ${new Date(`${dataUpdated}T12:00`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}.`
+        : '';
+      scope.textContent = `Now searchable: ${list}, with more on the way.${updated} `;
     })
     .catch(() => {
       // The search form still works without the list; replace the spinner with a link.
