@@ -108,7 +108,12 @@
   const wanted = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) ' +
                             'and (prefers-reduced-motion: no-preference)');
   const resting = input.placeholder;          // "e.g. Henwood"
-  const NAMES = ['Henwood', 'Hawkins', 'Peters', 'Moore', 'Harris', 'Mason', 'Moon'];   // all in Canton; short enough for the field
+  // Common surnames in the records, mixing the collection's Scottish,
+  // French-Canadian and Mohawk families. Added names are at most about 90 px
+  // wide ("e.g. Maracle|"), so they fit the field at every desktop width.
+  const NAMES = ['Henwood', 'McRae', 'Hawkins', 'Seguin', 'Fraser', 'Brant', 'Peters', 'Stewart',
+                 'Leroux', 'McLeod', 'Moore', 'Maracle', 'Poirier', 'Grant', 'Harris', 'Munro',
+                 'Snider', 'Murray', 'Mason', 'Dewar', 'Moon'];
   const PREFIX = 'e.g. ';
   const CARET = '|';
 
