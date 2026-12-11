@@ -28,23 +28,28 @@
   const $ = id => document.getElementById(id);
   const body = $('online-cemeteries'), q = $('cem-q'), county = $('cem-county');
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'");
-  let rows = [];
+  const LIMIT = 20;       // rows shown until "Show all" is pressed
+  let rows = [], showAll = false;
 
   function apply({ updateUrl = true } = {}) {
     const words = norm(q.value).split(/\s+/).filter(Boolean);
     const want = county.value;
-    let shown = 0;
+    let matched = 0;
     for (const r of rows) {
       const ok = (!want || r.county === want) && words.every(w => r.text.includes(w));
-      r.tr.hidden = !ok;
-      if (ok) shown++;
+      if (ok) matched++;
+      r.tr.hidden = !ok || (!showAll && matched > LIMIT);
     }
+    const shown = showAll ? matched : Math.min(matched, LIMIT);
     const total = rows.length;
-    $('cem-count').textContent = shown === total
-      ? `${total} cemeteries`
-      : `Showing ${shown} of ${total} cemeteries`;
-    $('cem-table-wrap').hidden = shown === 0;
-    $('cem-none').hidden = shown > 0;
+    const filtered = matched < total;
+    $('cem-count').textContent = shown === matched
+      ? (filtered ? `${matched} of ${total} cemeteries match` : `${total} cemeteries`)
+      : `Showing ${shown} of ${matched} ${filtered ? 'matching ' : ''}cemeteries`;
+    $('cem-more').hidden = shown === matched;
+    $('cem-show-all').textContent = `Show all ${matched}`;
+    $('cem-table-wrap').hidden = matched === 0;
+    $('cem-none').hidden = matched > 0;
     if (updateUrl) {
       const params = new URLSearchParams(location.search);
       q.value.trim() ? params.set('q', q.value.trim()) : params.delete('q');
@@ -83,12 +88,14 @@
       $('cem-count').textContent = 'The cemetery list could not be loaded. Please try again later.';
     });
 
-  q.addEventListener('input', () => apply());
-  county.addEventListener('change', () => apply());
+  // A new search goes back to the first 20.
+  q.addEventListener('input', () => { showAll = false; apply(); });
+  county.addEventListener('change', () => { showAll = false; apply(); });
+  $('cem-show-all').addEventListener('click', () => { showAll = true; apply({ updateUrl: false }); });
   $('cem-filter').addEventListener('submit', e => e.preventDefault());
   $('cem-clear').addEventListener('click', e => {
     e.preventDefault();
-    q.value = ''; county.value = '';
+    q.value = ''; county.value = ''; showAll = false;
     apply();
     q.focus();
   });
