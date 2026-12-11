@@ -590,7 +590,13 @@ def dms(value, pos, neg):
 
 
 def long_date(iso):
-    y, m, d = (int(x) for x in iso.split("-"))
+    """"2000-12-01" -> "December 1, 2000"; "1985-06" -> "June 1985"; "1978" stays."""
+    parts = [int(x) for x in iso.split("-")]
+    if len(parts) == 1:
+        return str(parts[0])
+    if len(parts) == 2:
+        return f"{MONTHS_LONG[parts[1] - 1]} {parts[0]}"
+    y, m, d = parts
     return f"{MONTHS_LONG[m - 1]} {d}, {y}"
 
 

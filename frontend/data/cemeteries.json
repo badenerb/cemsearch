@@ -30,7 +30,14 @@
       "file": "aplhil.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh Township"
+      "township": "Charlottenburgh Township",
+      "active": true,
+      "lot": "Main St. in Apple Hill",
+      "county": "Glengarry County",
+      "up_to_date": "1986",
+      "history": [
+        "Cemetery is in two sections behind St. Anthony's Church on Main Street in Apple Hill."
+      ]
     },
     {
       "code": "APSLEY",
@@ -38,7 +45,13 @@
       "file": "apsley.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Anstruther"
+      "township": "Anstruther",
+      "active": true,
+      "lot": "Concession 1, Lot 34",
+      "county": "Peterborough County",
+      "history": [
+        "This cemetery is located in what is now North Kawartha. Information supplied by Betty Sager."
+      ]
     },
     {
       "code": "ASPA",
@@ -51,25 +64,35 @@
       "file": "auldkk.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Ramsay"
+      "township": "Ramsay",
+      "active": true,
+      "county": "Lanark County",
+      "history": [
+        "This cemetery dates from 1834 when the congregation of St Andrews with the established Church of Scotland acquired land for a church and cemetery. Andrew Cannon a four year old drowning victim was the first burial here."
+      ]
     },
     {
       "code": "BALDWN",
       "name": "Baldwin",
       "file": "baldwn.json",
       "township": "North Stonington",
-      "county": "New London",
+      "county": "New London County",
       "province": "CT",
       "country": "USA",
       "lat": 41.508889,
-      "lon": -71.905278
+      "lon": -71.905278,
+      "active": false,
+      "lot": "33-71 Miller Road",
+      "history": [
+        "This Pioneer Cemetery dating back to the early 1700s and is located at 33-71 Miller Road, in North Stonington, New London Connecticut.T"
+      ]
     },
     {
       "code": "BARB",
       "name": "Barb Anglican",
       "file": "barb.json",
       "township": "East Hawkesbury Township",
-      "county": "Prescott",
+      "county": "Prescott County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.50009,
@@ -80,11 +103,16 @@
       "name": "Beechwood",
       "file": "bchwd.json",
       "township": "Ottawa",
-      "county": "Rideau",
+      "county": "Rideau County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.446262,
-      "lon": -75.666054
+      "lon": -75.666054,
+      "active": true,
+      "lot": "Beechwood Drive",
+      "history": [
+        "This is an incomplete record of this cemetery in Ottawa formerly Vanier. It began as a Protestant Cemetery about 1873 but was used by Chinese and Muslims for burials. In the 1990s it became a National Military Cemetery for the Canadian Forces and RCMP. This is not a complete record of the cemetery. It is located at Lat 45 26 45 Long 75 40 05."
+      ]
     },
     {
       "code": "BCOLMP",
@@ -92,7 +120,12 @@
       "file": "bcolmp.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Faraday"
+      "township": "Faraday",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "Located 27663-27943 Mill Street, Bancroft ON K0L1C0."
+      ]
     },
     {
       "code": "BCTSJA",
@@ -100,18 +133,28 @@
       "file": "bctsja.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Faraday"
+      "township": "Faraday",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "This cemetery is located on Hastings Street North. Info supplied by Betty Sager."
+      ]
     },
     {
       "code": "BECKET",
       "name": "Becketts Landing",
       "file": "becket.json",
       "township": "Marlborough",
-      "county": "Carleton",
+      "county": "Carleton County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.050494,
-      "lon": -75.68836
+      "lon": -75.68836,
+      "active": false,
+      "lot": "Cty Rd 2 and Donnelly Drive",
+      "history": [
+        "This cemetery is located west of Becketts Landing and east of Burritts Rapids. There were 14 gravestones in a fenced area. Copied by Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "BLOOD",
@@ -119,7 +162,14 @@
       "file": "blood.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh"
+      "township": "Charlottenburgh",
+      "active": true,
+      "lot": "18314 Hwy #2 in Glen Walter",
+      "county": "Glengarry County",
+      "up_to_date": "1978",
+      "history": [
+        "This Catholic Cemetery is located in the community of Glen Walter in Charlottenburgh Townahip. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "BNMTPL",
@@ -127,27 +177,42 @@
       "file": "bnmtpl.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Faraday"
+      "township": "Faraday",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "This cemetery is located at 79 Hastings St. north on Hwy 62. Information supplied by Betty Sager."
+      ]
     },
     {
       "code": "BREABN",
       "name": "Breadalbane Community",
       "file": "breabn.json",
       "township": "Lochiel Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
-      "country": "Canada"
+      "country": "Canada",
+      "active": false,
+      "lot": "Concession 8, Lot 6",
+      "history": [
+        "This cemetery is connected to the Breadalbane Baptist Church. There are many fallen and broken stones. I nformation from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "BRODFM",
       "name": "Brodie Family",
       "file": "brodfm.json",
       "township": "Lochiel Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.38339,
-      "lon": -74.61596
+      "lon": -74.61596,
+      "active": false,
+      "lot": "Concession 8, Lot 7",
+      "history": [
+        "This private family cemetery is on a farm owned by an Allaire east of Brodie. It is not visible from the road. It has an iron fence around it. It is full of brush and weeds and has one main stone and four footstones. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "BRODPR",
@@ -155,7 +220,13 @@
       "file": "brodpr.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": false,
+      "lot": "Concession 5, Lot 8",
+      "county": "Glengarry County",
+      "history": [
+        "Brodie Church is located « mile east on the side road, 5th concesssion of Lochiel. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "BUCK",
@@ -167,11 +238,16 @@
       "name": "Campbell",
       "file": "cambel.json",
       "township": "Drummond",
-      "county": "Lanark",
+      "county": "Lanark County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.924149,
-      "lon": -76.195018
+      "lon": -76.195018,
+      "active": false,
+      "lot": "Concession 7, Lot 6",
+      "history": [
+        "Lot is appx 55 yds by 59 yds. Data collected by Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "CAMPS",
@@ -179,25 +255,36 @@
       "file": "camps.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Hinchinbrooke"
+      "township": "Hinchinbrooke",
+      "active": true,
+      "lot": "Concession 2, Lot 4",
+      "county": "Frontenac County",
+      "history": [
+        "This cemetery is called either Bethel or Campsall and is located at 137 Westport Road in the community of Godfrey."
+      ]
     },
     {
       "code": "CATRAQ",
       "name": "Cataraqui",
       "file": "catraq.json",
       "township": "Kingston",
-      "county": "Frontenac",
+      "county": "Frontenac County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.266468,
-      "lon": -76.541061
+      "lon": -76.541061,
+      "active": true,
+      "lot": "927 Purdys |Mill Road",
+      "history": [
+        "This cemetery was incorporated Aug 10 1850 in Cataraqui Village and consists of 91 acres. After the effects of cholera and typhus, it was necessary to have burials made outside of the city leading to the creation of this cemetery."
+      ]
     },
     {
       "code": "CCAC",
       "name": "Christ Church Anglican",
       "file": "ccac.json",
       "township": "Cornwall Township",
-      "county": "Stormont",
+      "county": "Stormont County",
       "province": "ON",
       "country": "Canada"
     },
@@ -206,7 +293,7 @@
       "name": "Casselman Farm Lutheran",
       "file": "ccwt.json",
       "township": "Matilda",
-      "county": "Stormont",
+      "county": "Stormont County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.9668,
@@ -217,22 +304,35 @@
       "name": "Clarence",
       "file": "clarnc.json",
       "township": "Clarence Township",
-      "county": "Rideau",
+      "county": "Rideau County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.574397,
-      "lon": -75.229861
+      "lon": -75.229861,
+      "active": true,
+      "lot": "CRF L13",
+      "record_keeper": "Ottawa OGS",
+      "up_to_date": "1978",
+      "history": [
+        "This cemetery overlooks the Ottawa River near the ferry to Thurso QC. The history of this cemetery is bound to the Clarence Baptist Church. John Edwards, an itinerant preacher held the first service in James Fox's kitchen in 1822. Three years later, the church was established with seven persons and John Edwards as pastor. It is a safe assumption that the burial ground was established shortly thereafter. There is a large vacant area in the northerly half of the cemetery with 50 or more graves of a few of the raftsmen and loggers that the river claimed. This record came from a transcription by Darell and Fern Small in August of 1978."
+      ]
     },
     {
       "code": "COHILL",
       "name": "Church on the Hill",
       "file": "cohill.json",
       "township": "Lochiel Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.305811,
-      "lon": -74.632777
+      "lon": -74.632777,
+      "active": true,
+      "lot": "Hwy #34",
+      "up_to_date": "2005-08",
+      "history": [
+        "Located weswt side Hwy #34, Main St Alexandria between Peel and Lochiel Streets. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "COLUMB",
@@ -240,18 +340,30 @@
       "file": "columb.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Cornwall"
+      "township": "Cornwall",
+      "active": false,
+      "lot": "4th St. Cornwall",
+      "county": "Stormont County",
+      "history": [
+        "The stonme indicating the first burial here was for James Daley on July 31 1831 but the first recorded burial was for Mrs. James McCormick, who died Feb. 19 1835. The burying ground was used until 1879. The monuments were collected and formed into a memorial cross. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "CORNMG",
       "name": "Maple Grove",
       "file": "cornmg.json",
       "township": "Cornwall",
-      "county": "Stormont",
+      "county": "Stormont County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.017714,
-      "lon": -74.732502
+      "lon": -74.732502,
+      "active": true,
+      "lot": "Vincent Massey Dr. Cornwall",
+      "up_to_date": "1980",
+      "history": [
+        "Opened in 1876 as the Trinity Anglican Cemetery was full; the land was willed by Jeremiah French and dedicated September 2 1876. In 1957 the entire cemetery was moved due to the seaway project to its current location. The first burial here was for William Miller on Jan 16 1820. Information from the files of Alex raser and Rhoda Ross."
+      ]
     },
     {
       "code": "CORNSJ",
@@ -259,7 +371,13 @@
       "file": "cornsj.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Cornwall"
+      "township": "Cornwall",
+      "active": false,
+      "lot": "Sydney & Sixth St. Cornwall",
+      "county": "Stormont County",
+      "history": [
+        "The first burial here was for Warner Bush on Jan 31 1827. It ceased to be used as a cemetery in 1889 and the present memorial was erected in 1932. It was strictly used by the congregation of St. John's Presbyterian Church. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "CRAGST",
@@ -267,7 +385,12 @@
       "file": "cragst.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Drummond"
+      "township": "Drummond",
+      "active": false,
+      "county": "Lanark County",
+      "history": [
+        "Also known as the Craig St Cemetery or the Pioneer Cemetery. Located at 21 Brock St in Perth. The government granted permission for a non denominational burial ground on July 4 1819. The deed was formalized in 1821 but was used as early as 1817. The earliest death recorded was for George Gray who died March 10 1817. It was officially closed in the 1870s but burials continued into the 1990s."
+      ]
     },
     {
       "code": "DEMPSY",
@@ -275,40 +398,62 @@
       "file": "dempsy.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Barrie"
+      "township": "Barrie",
+      "active": true,
+      "lot": "Concession 0, Lot 29",
+      "history": [
+        "This cemetery dates from the 1840s. It is located at 1542 Marble Lake Road. It is not church affiliated."
+      ]
     },
     {
       "code": "DESERT",
       "name": "Desert Lake",
       "file": "desert.json",
       "township": "Loughborough",
-      "county": "Frontenac",
+      "county": "Frontenac County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.515871,
-      "lon": -76.600267
+      "lon": -76.600267,
+      "active": true,
+      "lot": "Concession 14, Lot 7",
+      "up_to_date": "1982",
+      "history": [
+        "This cemetery is located northeast of Harrowsmith. There is a section that was used for native burials in the early days of the cemetery but no information is available."
+      ]
     },
     {
       "code": "DIXON",
       "name": "Dixon Baptist",
       "file": "dixon.json",
       "township": "Osnabrook",
-      "county": "Stormont",
+      "county": "Stormont County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.084264,
-      "lon": -74.984078
+      "lon": -74.984078,
+      "active": false,
+      "lot": "Cty Rd 12 at Monk Rd.",
+      "history": [
+        "This cemetery at the corner of Cty Rds 12 and Monk Rd in Osnabrook Twp was copied by Alex Fraser and Rhoda Ross in July 1999."
+      ]
     },
     {
       "code": "EASTHK",
       "name": "East Hawkesbury United",
       "file": "easthk.json",
       "township": "East Hawkesbury Township",
-      "county": "Prescott",
+      "county": "Prescott County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.443603,
-      "lon": -74.47782
+      "lon": -74.47782,
+      "active": true,
+      "lot": "Concession 8, Lot 8",
+      "up_to_date": "1992",
+      "history": [
+        "This cemetery is located in the village of Ste. Anne de Prescott at the west end and on the north side of the road. The earliest record found was for a Donald McKenzie in 1869. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "ECHOLK",
@@ -316,7 +461,13 @@
       "file": "echolk.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Hinchinbrooke"
+      "township": "Hinchinbrooke",
+      "active": false,
+      "lot": "Concession 8, Lot 15",
+      "county": "Frontenac County",
+      "history": [
+        "There are only two granite stones and some fieldstones in this old cemetery,"
+      ]
     },
     {
       "code": "EVANG",
@@ -324,7 +475,14 @@
       "file": "evang.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster"
+      "township": "Lancaster",
+      "active": true,
+      "lot": "Concession 1, Lot 30",
+      "county": "Glengarry County",
+      "up_to_date": "1978",
+      "history": [
+        "Also call the Church in the Wildwood. In Lancaster west of Glengarry Park on South Service Road. Oldest date is 1905."
+      ]
     },
     {
       "code": "FAGLAK",
@@ -332,14 +490,19 @@
       "file": "faglak.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Maberley"
+      "township": "Maberley",
+      "active": false,
+      "county": "Lanark County",
+      "history": [
+        "Located on the north-east side of the junction of Fagan Lake Road, Greer Road, and Daran Road. Data collected by Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "FVUM",
       "name": "Fairview United Church",
       "file": "fvum.json",
       "township": "South Dundas Township",
-      "county": "Dundas",
+      "county": "Dundas County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.884694,
@@ -351,38 +514,62 @@
       "file": "glstmy.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh Township"
+      "township": "Charlottenburgh Township",
+      "active": true,
+      "lot": "Concession 1, Lot 6",
+      "county": "Glengarry County",
+      "up_to_date": "1973",
+      "history": [
+        "Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "GNWVKH",
       "name": "Greenwood Protestant",
       "file": "gnwvkh.json",
       "township": "Van Kleek Hill",
-      "county": "Prescott",
+      "county": "Prescott County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.525101,
-      "lon": -74.667
+      "lon": -74.667,
+      "active": true,
+      "lot": "Concession 5, Lot 13",
+      "up_to_date": "1995",
+      "history": [
+        "Located on the NW corner of County rds 10 and 11."
+      ]
     },
     {
       "code": "GORDON",
       "name": "Gordon Church",
       "file": "gordon.json",
       "township": "Kenyon",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
-      "country": "Canada"
+      "country": "Canada",
+      "active": false,
+      "lot": "St. Elmo",
+      "history": [
+        "Also known as St. Elmo's Presbyterian Cemetery."
+      ]
     },
     {
       "code": "GRAVEL",
       "name": "Gravel Hill",
       "file": "gravel.json",
       "township": "Roxborough",
-      "county": "Stormont",
+      "county": "Stormont County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.212291,
-      "lon": -74.890559
+      "lon": -74.890559,
+      "active": true,
+      "lot": "Gravel Hill",
+      "up_to_date": "1996",
+      "history": [
+        "Also known as St. James Prebyterian. On the north side of Gravel Hill Road. First opened in 1862. Info from Rhoda Ross and the files of Alex Fraser."
+      ]
     },
     {
       "code": "GRINLY",
@@ -390,18 +577,28 @@
       "file": "grinly.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburg"
+      "township": "Charlottenburg",
+      "active": false,
+      "lot": "Concession 3, Lot 10",
+      "history": [
+        "This cemetery is located about three miles west of Hwy 34 in Charlottenburg Township. It is on a farm once owned by the Grinley family and came into existence in the 1860s when the Free Church was formed after the group separated from the Presbyterian Church and was first used for the burial of people from the former Hephzibah Presbyterian Church in Williamstown. The cemetery is approximately 53 by 45 yards."
+      ]
     },
     {
       "code": "GROVFM",
       "name": "Groves",
       "file": "grovfm.json",
       "township": "Cornwall",
-      "county": "Stormont",
+      "county": "Stormont County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.01809,
-      "lon": -74.72815
+      "lon": -74.72815,
+      "active": false,
+      "lot": "Concession 3, Lot 17",
+      "history": [
+        "Located 1.9 km west of Brookdale Avenue on Corwall Center Road and covers an area of 21ft by 48ft."
+      ]
     },
     {
       "code": "GSALEM",
@@ -409,7 +606,14 @@
       "file": "gsalem.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh"
+      "township": "Charlottenburgh",
+      "active": true,
+      "lot": "19041 Cty Rd #2 in Summerstown",
+      "county": "Glengarry County",
+      "up_to_date": "1994",
+      "history": [
+        "Located in the community of Summerstown in Charlottenburgh Township and is registered to the Salem United Church. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "HAMBG",
@@ -417,7 +621,13 @@
       "file": "hambg.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Hinchinbrooke"
+      "township": "Hinchinbrooke",
+      "active": false,
+      "lot": "Concession 2, Lots 7 & 8",
+      "county": "Frontenac County",
+      "history": [
+        "Located a few miles north of Verona on Hwy 38. There are only two stones located 500 feet back from the highway."
+      ]
     },
     {
       "code": "HARLOW",
@@ -425,18 +635,28 @@
       "file": "harlow.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Barrie"
+      "township": "Barrie",
+      "active": true,
+      "lot": "2372 Harlowe Road",
+      "county": "Frontenac County",
+      "history": [
+        "The church and cemetery are located a mile west of Harlowe."
+      ]
     },
     {
       "code": "HARROW",
       "name": "Harrowsmith",
       "file": "harrow.json",
       "township": "Portland",
-      "county": "Frontenac",
+      "county": "Frontenac County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.402411,
-      "lon": -76.679142
+      "lon": -76.679142,
+      "active": true,
+      "history": [
+        "Located at 4195 Colebrooke Rd in Harrowsmith Ontario, This file was photographed and updated May 2020 by Ron Smith."
+      ]
     },
     {
       "code": "HLCRST",
@@ -444,36 +664,52 @@
       "file": "hlcrst.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Faraday"
+      "township": "Faraday",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "This cemetery is located at 28 York River Drive just north of Bancroft downtown. Information supplied by Betty Sager."
+      ]
     },
     {
       "code": "ISLSKY",
       "name": "Isle of Skye",
       "file": "islsky.json",
       "township": "Dundee",
-      "county": "Huntington",
+      "county": "Huntington County",
       "province": "QC",
       "country": "Canada",
       "lat": 45.053819,
-      "lon": -74.445503
+      "lon": -74.445503,
+      "active": true,
+      "lot": "Murchison Sideroad",
+      "up_to_date": "2002",
+      "history": [
+        "Isle of Skye is a district in Dundee Township with boundaries drawn by Fraser Point Road, Rte 132, Murchison Sideroad, and the shore of Lake St. Francis. Information from the files of Alex Fraser."
+      ]
     },
     {
       "code": "KENYON",
       "name": "Kenyon Presbyterian",
       "file": "kenyon.json",
       "township": "Kenyon",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.3621,
-      "lon": -74.8193
+      "lon": -74.8193,
+      "active": false,
+      "lot": "C9 L25 Dunvegan ON",
+      "history": [
+        "This cemetery is located on County Road 24 behind the Kenyon Presbyterian Church. The information was supplied from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "KHPN",
       "name": "Kirk Hill Pioneer",
       "file": "khpn.json",
       "township": "Lochiel Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.410987,
@@ -484,7 +720,7 @@
       "name": "Kirk Hill United Church",
       "file": "khuc.json",
       "township": "Lochiel Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.410118,
@@ -496,7 +732,13 @@
       "file": "kingsj.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Pittsburgh"
+      "township": "Pittsburgh",
+      "active": false,
+      "lot": "Concession 5, Lot 16",
+      "county": "Frontenac County",
+      "history": [
+        "This old cemetery which is also known as the Birmingham Cemetery is located across from the Joyceville Institution. Info collected and photographed by Dana Parslow."
+      ]
     },
     {
       "code": "LAMABL",
@@ -504,7 +746,12 @@
       "file": "lamabl.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Faraday"
+      "township": "Faraday",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "Thia cemetery is located south of Bancroft on Hwy 62 at 184 Old L'amable Road. Information supplied by Betty Sager."
+      ]
     },
     {
       "code": "LATMER",
@@ -512,18 +759,29 @@
       "file": "latmer.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Storrington"
+      "township": "Storrington",
+      "active": true,
+      "county": "Frontenac County",
+      "history": [
+        "This cemetery dates from the 1830s and is located on the north side of the concession road east of Latimer. Records information gathered primarily from Ancestry.ca and familysearch.org."
+      ]
     },
     {
       "code": "LAUGH",
       "name": "McLaughlin",
       "file": "laugh.json",
       "township": "West Hawkesbury Township",
-      "county": "Prescott",
+      "county": "Prescott County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.48853,
-      "lon": -74.670991
+      "lon": -74.670991,
+      "active": true,
+      "lot": "Concession 7, Lot 10",
+      "up_to_date": "1985",
+      "history": [
+        "Situated on Highway 34 about 12 miles north of Highway 417 on the west side. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "LGRC",
@@ -535,11 +793,16 @@
       "name": "Lochaber Bay",
       "file": "lochab.json",
       "township": "Papineau Township",
-      "county": "Outaouais",
+      "county": "Outaouais County",
       "province": "QC",
       "country": "Canada",
       "lat": 45.575865,
-      "lon": -75.309563
+      "lon": -75.309563,
+      "active": true,
+      "up_to_date": "1985",
+      "history": [
+        "This cemetery was originally populated primarily from immigrants from Argyleshire Scotland. The cemetery dates back to at least 1839 when Alexander MacCallum was buried. The transcription was created in May of 1985 by Marion MacLachlan."
+      ]
     },
     {
       "code": "LODI",
@@ -552,18 +815,29 @@
       "file": "mathsn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Perth"
+      "township": "Perth",
+      "active": false,
+      "county": "Lanark County",
+      "history": [
+        "Also known as the Old Burying Ground and has 9 markers when copied by Alex Fraser and Rhoda Ross in the mid 1980s. It is surrounded by a wrought iron fence."
+      ]
     },
     {
       "code": "MAXVIL",
       "name": "Maxville Presbyterian",
       "file": "maxvil.json",
       "township": "Kenyon",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.28269,
-      "lon": -74.85
+      "lon": -74.85,
+      "active": true,
+      "lot": "C17 Pt L 8",
+      "up_to_date": "1992",
+      "history": [
+        "Located on the east side of Cty Rd 20 & 22 at the south end of the village of Maxville. Information supplied from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "MCCONN",
@@ -571,7 +845,13 @@
       "file": "mcconn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Kingston"
+      "township": "Kingston",
+      "active": false,
+      "lot": "Concession 4, Lot 30",
+      "county": "Frontenac County",
+      "history": [
+        "This small plot is located on private property about a quarter mile from McAdoo's Lane. Info from Kingston OGS."
+      ]
     },
     {
       "code": "MCDERM",
@@ -579,40 +859,62 @@
       "file": "mcderm.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh Township"
+      "township": "Charlottenburgh Township",
+      "active": false,
+      "lot": "Martintown",
+      "county": "Glengarry County",
+      "history": [
+        "Located 1.2km west of Martintown on the island on farmland owned by John McMartin Family. There are members of three families in this private cemetery. Four of the stones contain names of the family long known locally as the Hachelor or Hakler McDermids."
+      ]
     },
     {
       "code": "MCMILN",
       "name": "MacMillan Pioneer Burying Ground",
       "file": "mcmiln.json",
       "township": "Lancaster Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.25009,
-      "lon": -74.49926
+      "lon": -74.49926,
+      "active": false,
+      "lot": "Concession 7, Lot 8",
+      "history": [
+        "This Pioneer Cemetery east of 2nd line road about 3/10 of a km on the north side. Its area is #1 x 27 yds. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "MCTOSH",
       "name": "McIntosh Family",
       "file": "mctosh.json",
       "township": "Lochiel Township",
-      "county": "Glengarry",
+      "county": "Glengarry County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.38339,
-      "lon": -74.61596
+      "lon": -74.61596,
+      "active": true,
+      "lot": "Concession 8, Lot 12",
+      "up_to_date": "1992-09",
+      "history": [
+        "This cemetery is located a few hundred feet from the east end of Lochinvsr road. It is enclosed on two sides on the north and west by cedar trees. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "MCVEGH",
       "name": "McVeigh",
       "file": "mcvegh.json",
       "township": "Bathurst",
-      "county": "Lanark",
+      "county": "Lanark County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.896858,
-      "lon": -76.413404
+      "lon": -76.413404,
+      "active": false,
+      "lot": "Concession 8, Lots 11 & 12",
+      "history": [
+        "This cemetery is appx 40 ft by 40 ft and contained 11 markers when copied by Alex Fraser and Rhoda Ross in the mid 1980s."
+      ]
     },
     {
       "code": "MEEKS",
@@ -620,7 +922,13 @@
       "file": "meeks.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Portland"
+      "township": "Portland",
+      "active": false,
+      "lot": "Concession 11, Lot 20",
+      "county": "Frontenac County",
+      "history": [
+        "This cemetery is located a half mile north of the village of Bell Rock on Earl Meeks farm."
+      ]
     },
     {
       "code": "MGAC",
@@ -643,7 +951,13 @@
       "file": "murval.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Portland"
+      "township": "Portland",
+      "active": false,
+      "lot": "Concession 1, Lot 4",
+      "county": "Frontenac County",
+      "history": [
+        "This cemetery is located on Hwy 38, 10 miles northweat of Kingston. In 1976, there was a Methodist Church active on this site. Land was donated by a Murton, probably James, who came from Newcastle-on-Tyne."
+      ]
     },
     {
       "code": "NAUC",
@@ -656,7 +970,11 @@
       "file": "nesltn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Cartwright"
+      "township": "Cartwright",
+      "active": true,
+      "history": [
+        "This cemetery is now located in Scugog Township, Region of Durham. This was the former Township of Cartwright, Durham County. The church is on Proutt Road at Nestletton Road. The church is closed and is now merged with nearby Blackstock United Church. The cemetery is divided into three sections, South (next to the church and parallel to Prout Road), Centre (facing Nestleton road) and North including Columbariums 1 and 2. Each section is bordered by a laneway inside the cemetery."
+      ]
     },
     {
       "code": "NLBPST",
@@ -664,7 +982,13 @@
       "file": "nlbpst.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster Township"
+      "township": "Lancaster Township",
+      "active": false,
+      "lot": "Concession 6, Lot 29",
+      "county": "Glengarry County",
+      "history": [
+        "Loated in the village of North Lancaster on Concession Road 5. It is abandoned and there was a Baptist Church on or near this lot in the early 1900s. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "NORBCH",
@@ -672,7 +996,14 @@
       "file": "norbch.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh Township"
+      "township": "Charlottenburgh Township",
+      "active": true,
+      "lot": "C8 L7/8",
+      "county": "Glengarry County",
+      "up_to_date": "1985",
+      "history": [
+        "Located in Martintown."
+      ]
     },
     {
       "code": "OLDCEM",
@@ -680,7 +1011,12 @@
       "file": "oldcem.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster"
+      "township": "Lancaster",
+      "active": false,
+      "county": "Glengarry County",
+      "history": [
+        "Located in the town of South Lancaster, also called Kirk Town, and The Lower Village almost on the waterfront of Lake Francis Lots 4 and 5. Earliest burial date 1785 but people remember dates from the 1750s. Many UELs are buried here. Restored in 1977, A quarter mile to the west was a cemetery for mass burials from epidemics but nothing remains."
+      ]
     },
     {
       "code": "OLDDAL",
@@ -688,7 +1024,13 @@
       "file": "olddal.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster Township"
+      "township": "Lancaster Township",
+      "active": false,
+      "lot": "Concession 8, Lot 9",
+      "county": "Glengarry County",
+      "history": [
+        "Located Round Church Drive, Lancaster Township, Glengarry County. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "OLDFRT",
@@ -696,7 +1038,13 @@
       "file": "oldfrt.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Monteregie"
+      "township": "Monteregie",
+      "active": false,
+      "lot": "Coteau du Lac QC",
+      "county": "Vaudreuil County",
+      "history": [
+        "This abandoned Anglican cemetery opposite Fort Coteau du Lac in Vaudreuil-SolangesQC. It covers 150Ft by 159Ft."
+      ]
     },
     {
       "code": "OPINCN",
@@ -704,7 +1052,14 @@
       "file": "opincn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Storrington"
+      "township": "Storrington",
+      "active": true,
+      "lot": "C14 L12/13",
+      "county": "Frontenac County",
+      "up_to_date": "1982",
+      "history": [
+        "This cemetery is located at 3604 Opinicon Rd in the village of Perth Road."
+      ]
     },
     {
       "code": "PBMONA",
@@ -712,7 +1067,13 @@
       "file": "pbmona.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": false,
+      "lot": "McCormick Road",
+      "county": "Glengarry County",
+      "history": [
+        "On McCormick Road in Alexandria inside the Monastery grounds. Information from the files of alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "PCDILY",
@@ -720,18 +1081,29 @@
       "file": "pcdily.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Hinchinbrooke"
+      "township": "Hinchinbrooke",
+      "active": true,
+      "lot": "Concession 4, Lot 1",
+      "county": "Frontenac County",
+      "history": [
+        "This cemetery is located at 4280 Arena Boundary Road near the community of Godfrey Ontario on the west side of Hwy 38. It was connected to a Prsbyterian Church which became the Uuited Church in 1925."
+      ]
     },
     {
       "code": "PRESTN",
       "name": "Preston City",
       "file": "prestn.json",
       "township": "Preston",
-      "county": "New London",
+      "county": "New London County",
       "province": "CT",
       "country": "USA",
       "lat": 41.531111,
-      "lon": -71.969167
+      "lon": -71.969167,
+      "active": true,
+      "lot": "Shetucket Turnpike",
+      "history": [
+        "This cemetery is located in Preston, New London Connecticut."
+      ]
     },
     {
       "code": "QUIGLY",
@@ -739,29 +1111,47 @@
       "file": "quigly.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": false,
+      "lot": "Concession 5, Lot 24",
+      "county": "Glengarry County",
+      "history": [
+        "This abandoned Roman Catholic cemetery is located in Quigley's Corners on the north side of Cty Rd #21. It was erected by the Lochiel Centennial Committee 1815 - 1967. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "REBR01",
       "name": "Christian",
       "file": "rebr01.json",
       "township": "Brudenell Township",
-      "county": "Renfrew",
+      "county": "Renfrew County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.383681,
-      "lon": -77.429523
+      "lon": -77.429523,
+      "active": true,
+      "lot": "C5 L25 Letterkenny",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1936 to present."
+      ]
     },
     {
       "code": "REBR02",
       "name": "Letterkenny Evangelical United Brethren",
       "file": "rebr02.json",
       "township": "Brudenell Township",
-      "county": "Renfrew",
+      "county": "Renfrew County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.38302,
-      "lon": -77.43093
+      "lon": -77.43093,
+      "active": false,
+      "lot": "C5 in Letterkenny",
+      "history": [
+        "In use from 1800s to approximately 1970s."
+      ]
     },
     {
       "code": "REBR03",
@@ -769,7 +1159,13 @@
       "file": "rebr03.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Brudenell Township"
+      "township": "Brudenell Township",
+      "active": false,
+      "lot": "C1 L28 Quadeville",
+      "county": "Renfrew County",
+      "history": [
+        "In use from 1900 to 1960."
+      ]
     },
     {
       "code": "REBR04",
@@ -777,7 +1173,13 @@
       "file": "rebr04.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Brudenell Township"
+      "township": "Brudenell Township",
+      "active": false,
+      "lot": "Range B S L283 Brudenelle",
+      "county": "Renfrew County",
+      "history": [
+        "In use from 1858 to 1900s."
+      ]
     },
     {
       "code": "REBR05",
@@ -785,7 +1187,15 @@
       "file": "rebr05.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Brudenell Township"
+      "township": "Brudenell Township",
+      "active": true,
+      "lot": "Range B N L283 Brudenelle",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1930 to present."
+      ]
     },
     {
       "code": "REBR06",
@@ -793,7 +1203,14 @@
       "file": "rebr06.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Brudenell Township"
+      "township": "Brudenell Township",
+      "active": true,
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "Also known as Zion Evangelical United Brethren Cemetery."
+      ]
     },
     {
       "code": "REBR07",
@@ -801,7 +1218,13 @@
       "file": "rebr07.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Brudenell Township"
+      "township": "Brudenell Township",
+      "active": false,
+      "lot": "C9 L31 Rockingham",
+      "county": "Renfrew County",
+      "history": [
+        "In use from 1866 to 1941."
+      ]
     },
     {
       "code": "RELY01",
@@ -809,7 +1232,15 @@
       "file": "rely01.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lyndoch Township"
+      "township": "Lyndoch Township",
+      "active": true,
+      "lot": "C9 L25 Quadville",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "Also known as Mariarity Memorial Cemetery."
+      ]
     },
     {
       "code": "RELY02",
@@ -817,18 +1248,31 @@
       "file": "rely02.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lyndoch Township"
+      "township": "Lyndoch Township",
+      "active": true,
+      "lot": "C14 L9 Wolfe",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1894 to present."
+      ]
     },
     {
       "code": "RELY03",
       "name": "Lyndoch Evang. United Brethren",
       "file": "rely03.json",
       "township": "Lyndoch Township",
-      "county": "Renfrew",
+      "county": "Renfrew County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.3475,
-      "lon": -77.313951
+      "lon": -77.313951,
+      "active": false,
+      "lot": "C15 L3 Wolfe",
+      "history": [
+        "In use from 1880s to the 1920s."
+      ]
     },
     {
       "code": "RELY04",
@@ -836,7 +1280,13 @@
       "file": "rely04.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lyndoch Township"
+      "township": "Lyndoch Township",
+      "active": false,
+      "lot": "C13 L23 Quadeville",
+      "county": "Renfrew County",
+      "history": [
+        "In use from 1910 to the 1940s."
+      ]
     },
     {
       "code": "RELY05",
@@ -844,7 +1294,15 @@
       "file": "rely05.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lyndoch Township"
+      "township": "Lyndoch Township",
+      "active": true,
+      "lot": "C13 L22 Quadeville",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1940s to present."
+      ]
     },
     {
       "code": "REPRVT",
@@ -852,7 +1310,12 @@
       "file": "reprvt.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Renfrew Township"
+      "township": "Renfrew Township",
+      "active": false,
+      "county": "Renfrew County",
+      "history": [
+        "These are private burials in various locations around the County of Renfrew."
+      ]
     },
     {
       "code": "RERD01",
@@ -860,7 +1323,15 @@
       "file": "rerd01.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Radcliffe Township"
+      "township": "Radcliffe Township",
+      "active": true,
+      "lot": "C4 L7 Combermere",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1906 - 1985. Further information from Bangor Historical Society."
+      ]
     },
     {
       "code": "RERD02",
@@ -868,18 +1339,31 @@
       "file": "rerd02.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Radcliffe Township"
+      "township": "Radcliffe Township",
+      "active": true,
+      "lot": "C8 L7 Combermere",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1975 to present."
+      ]
     },
     {
       "code": "RERD03",
       "name": "Combermere Methodist",
       "file": "rerd03.json",
       "township": "Radcliffe Township",
-      "county": "Renfrew",
+      "county": "Renfrew County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.40012,
-      "lon": -77.58279
+      "lon": -77.58279,
+      "active": false,
+      "lot": "C5 L4 Combermere",
+      "history": [
+        "In use from 1880 - 1970."
+      ]
     },
     {
       "code": "RERD04",
@@ -887,7 +1371,15 @@
       "file": "rerd04.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Radcliffe Township"
+      "township": "Radcliffe Township",
+      "active": true,
+      "lot": "C1 L20 Combermere",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1996 to present."
+      ]
     },
     {
       "code": "RERD05",
@@ -895,29 +1387,51 @@
       "file": "rerd05.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Radcliffe Township"
+      "township": "Radcliffe Township",
+      "active": true,
+      "lot": "C5 L8 Combermere",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1884 to present."
+      ]
     },
     {
       "code": "RERG01",
       "name": "Emmanuel United",
       "file": "rerg01.json",
       "township": "Raglan Township",
-      "county": "Renfrew",
+      "county": "Renfrew County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.249811,
-      "lon": -77.86505
+      "lon": -77.86505,
+      "active": true,
+      "lot": "C8 L26 Schutt",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1890 to present."
+      ]
     },
     {
       "code": "RERG02",
       "name": "First Lutheran",
       "file": "rerg02.json",
       "township": "Raglan Township",
-      "county": "Renfrew",
+      "county": "Renfrew County",
       "province": "ON",
       "country": "Canada",
       "lat": 45.3176,
-      "lon": -77.51109
+      "lon": -77.51109,
+      "active": true,
+      "lot": "C17 L23 Palmer Rapids",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1889 to present."
+      ]
     },
     {
       "code": "RERG03",
@@ -925,7 +1439,15 @@
       "file": "rerg03.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Raglan Township"
+      "township": "Raglan Township",
+      "active": true,
+      "lot": "C4 L34 Palmer Rapids",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use since the 1800s."
+      ]
     },
     {
       "code": "RERG04",
@@ -933,7 +1455,15 @@
       "file": "rerg04.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Raglan Township"
+      "township": "Raglan Township",
+      "active": true,
+      "lot": "C14 L31 Latchford Bridge",
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from 1903 to present."
+      ]
     },
     {
       "code": "RERG05",
@@ -941,7 +1471,14 @@
       "file": "rerg05.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Raglan Township"
+      "township": "Raglan Township",
+      "active": true,
+      "county": "Renfrew County",
+      "record_keeper": "Bangor Hist. Soc.",
+      "up_to_date": "2001",
+      "history": [
+        "In use from early 1900s to present."
+      ]
     },
     {
       "code": "RNDCH",
@@ -949,7 +1486,14 @@
       "file": "rndch.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster"
+      "township": "Lancaster",
+      "active": true,
+      "lot": "21873 Round Church Dr. Dalhousie Mills",
+      "county": "Glengarry County",
+      "up_to_date": "2004",
+      "history": [
+        "This is also known as St Andrew's United Cemetery. The church is actually an octagon and not round. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "SANDHL",
@@ -957,7 +1501,12 @@
       "file": "sandhl.json",
       "province": "ON",
       "country": "Canada",
-      "township": "West Hawkesbury"
+      "township": "West Hawkesbury",
+      "active": false,
+      "county": "Prescott County",
+      "history": [
+        "This cemetery is just west of Levac Municipal Park in a grove of trees at the corner of Sandy Hill Road and Fauteux Street. The stones are lying on a mound about four feet in height."
+      ]
     },
     {
       "code": "SCOEUR",
@@ -965,7 +1514,14 @@
       "file": "scoeur.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": true,
+      "lot": "Concession 2, Lot 35",
+      "county": "Glengarry County",
+      "up_to_date": "1994",
+      "history": [
+        "Located east of Alexandria on Lochiel Street. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "SCOTCH",
@@ -973,7 +1529,13 @@
       "file": "scotch.json",
       "province": "QC",
       "country": "Canada",
-      "township": "Grenville"
+      "township": "Grenville",
+      "active": false,
+      "lot": "Range VII LOT 8A",
+      "county": "Argenteuil County",
+      "history": [
+        "Also known as Scotch River Cemetery. Located six minutes south of Grenville QC. It was started as a family plot for Archibald McPhee's family. Earliest burial was in 1818, and was restored in 1975."
+      ]
     },
     {
       "code": "SDAC",
@@ -986,7 +1548,13 @@
       "file": "shibly.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Portland"
+      "township": "Portland",
+      "active": false,
+      "lot": "Concession 2, Lot 9",
+      "county": "Frontenac County",
+      "history": [
+        "In this small abandoned family cemetery are two white marble stones both broken in two pieces and off of their base."
+      ]
     },
     {
       "code": "SIENNA",
@@ -994,7 +1562,14 @@
       "file": "sienna.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Kenyon"
+      "township": "Kenyon",
+      "active": true,
+      "lot": "C4 Pt L5",
+      "county": "Glengarry County",
+      "up_to_date": "1994",
+      "history": [
+        "This cemetery is loated in Greenfield Ontario. The burial information came from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "SJAC",
@@ -1012,7 +1587,14 @@
       "file": "smdlas.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster Township"
+      "township": "Lancaster Township",
+      "active": true,
+      "lot": "4225 Lancaster St in Green Valley",
+      "county": "Glengarry County",
+      "up_to_date": "1988",
+      "history": [
+        "Located in the village of Green Valley Ontario. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "SMSCOT",
@@ -1020,7 +1602,13 @@
       "file": "smscot.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster Township"
+      "township": "Lancaster Township",
+      "active": false,
+      "lot": "Concession 7, Lot 7",
+      "county": "Glengarry County",
+      "history": [
+        "Located 21505 Butternut Lane. North Lancaster, South Glengarry. Information supplied from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "SMUW",
@@ -1033,7 +1621,13 @@
       "file": "snook.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Storrington"
+      "township": "Storrington",
+      "active": false,
+      "lot": "C7 s« L 19",
+      "county": "Frontenac County",
+      "history": [
+        "Three old white marble stones from this old cemetery on Latimer Road were removed from the field they were in to a barn nearby by the farmer as the stones were sinking into the ground."
+      ]
     },
     {
       "code": "SPOON",
@@ -1041,7 +1635,13 @@
       "file": "spoon.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Storrington"
+      "township": "Storrington",
+      "active": false,
+      "lot": "Concession 1, Lot 25",
+      "county": "Frontenac County",
+      "history": [
+        "This abandoned cemetery in Sunbury has no standing stones but rather marble fragments. The information is from Spooner family history and contains the best estimate of those buried there."
+      ]
     },
     {
       "code": "STALRC",
@@ -1049,7 +1649,14 @@
       "file": "stalrc.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": true,
+      "lot": "Concession 5, Lot 18",
+      "county": "Glengarry County",
+      "up_to_date": "1974",
+      "history": [
+        "Information from St. Alexander's Church Register 1863 - 1908 supplied from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STAN2N",
@@ -1057,7 +1664,14 @@
       "file": "stan2n.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster"
+      "township": "Lancaster",
+      "active": true,
+      "lot": "Concession 1, Lot 23",
+      "county": "Glengarry County",
+      "up_to_date": "1978",
+      "history": [
+        "Also known as 2nd Concession Cemetery located on the south end of lot 23 in the second concession of Lancaster roughly 2 miles north of Westley's Point on the St. Lawrence River. Oldest date is 1787."
+      ]
     },
     {
       "code": "STANCH",
@@ -1065,7 +1679,12 @@
       "file": "stanch.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Wollaston"
+      "township": "Wollaston",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "Located on Highway 629 one mile east of Coe Hill. Information supplied by Betty Sager."
+      ]
     },
     {
       "code": "STANDL",
@@ -1073,7 +1692,13 @@
       "file": "standl.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster"
+      "township": "Lancaster",
+      "active": true,
+      "county": "Glengarry County",
+      "up_to_date": "1978",
+      "history": [
+        "Located on the north side of Church Street. Oldest date is 1838. First service in 1787 by Rev. John Bethne and in use since the church was built."
+      ]
     },
     {
       "code": "STANNE",
@@ -1081,7 +1706,14 @@
       "file": "stanne.json",
       "province": "ON",
       "country": "Canada",
-      "township": "East Hawkesbury Township"
+      "township": "East Hawkesbury Township",
+      "active": true,
+      "lot": "Concession 7, Lot 7",
+      "county": "Prescott County",
+      "up_to_date": "1992",
+      "history": [
+        "It is situated in the village of Ste. Anne de Prescott at the east end on the north side of the road. The earliest record found in this cemetery is for Virginie Vachon in 1877. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STANPS",
@@ -1089,7 +1721,13 @@
       "file": "stanps.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburg"
+      "township": "Charlottenburg",
+      "active": true,
+      "county": "Glengarry County",
+      "up_to_date": "1974",
+      "history": [
+        "St. Andrew's Presbyterian became St. Andrew's United on June 10 1925. This cemetery has been in continuous use since the Empire Loyalists arrived in 1784 and the oldest stone now standing is from 1791. it is now in South Glengarry Township, the former Charlottenburg Township. Data supplied by Rhoda Ross from the book by Alex fraser."
+      ]
     },
     {
       "code": "STANUC",
@@ -1097,7 +1735,14 @@
       "file": "stanuc.json",
       "province": "ON",
       "country": "Canada",
-      "township": "North Lancaster Township"
+      "township": "North Lancaster Township",
+      "active": true,
+      "lot": "Concession 1, Lot 23",
+      "county": "Glengarry County",
+      "up_to_date": "1994",
+      "history": [
+        "On River Road in Martintown."
+      ]
     },
     {
       "code": "STANWT",
@@ -1105,7 +1750,13 @@
       "file": "stanwt.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Cornwall Township"
+      "township": "Cornwall Township",
+      "active": false,
+      "lot": "Concession 5, Lot 12",
+      "county": "Stormont County",
+      "history": [
+        "Located on Hwy 138 at the Fifth Concession. Information supplied by Rhoda Ross."
+      ]
     },
     {
       "code": "STCLAR",
@@ -1113,7 +1764,13 @@
       "file": "stclar.json",
       "province": "QC",
       "country": "Canada",
-      "township": "Riviere Beaudette"
+      "township": "Riviere Beaudette",
+      "active": true,
+      "county": "Vaudreuil County",
+      "up_to_date": "2002",
+      "history": [
+        "Riviere Beaudette is a municipality in the southwest corner of Vaudreuil-Soulanges County along the St Lawrence River on the Ontario border. Information from the files of Alex Fraser."
+      ]
     },
     {
       "code": "STCLMB",
@@ -1121,7 +1778,14 @@
       "file": "stclmb.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": true,
+      "lot": "Concession 6, Lot 26",
+      "county": "Glengarry County",
+      "up_to_date": "1980",
+      "history": [
+        "This Presbyterian cemetery has had burials since the early 1800s. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STFINN",
@@ -1129,7 +1793,14 @@
       "file": "stfinn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": true,
+      "lot": "Bishop St.",
+      "county": "Glengarry County",
+      "up_to_date": "1975",
+      "history": [
+        "Located on Bishop Street in Alexandria. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STHMTN",
@@ -1137,7 +1808,13 @@
       "file": "sthmtn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Mountain Township"
+      "township": "Mountain Township",
+      "active": true,
+      "lot": "Concession 1, Lot 5",
+      "county": "Dundas County",
+      "history": [
+        "Located southwest of South Mountain on Nation Road near the Nation River. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STJAME",
@@ -1145,7 +1822,13 @@
       "file": "stjame.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Kenyon"
+      "township": "Kenyon",
+      "active": false,
+      "lot": "C1 Pt Lot 8",
+      "county": "Glengarry County",
+      "history": [
+        "This cemetery is in Maxville ON about one mile south of Dominionville. It is appx 48 yds by 64 yds. It was copied by Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STJOS",
@@ -1153,7 +1836,13 @@
       "file": "stjos.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lancaster"
+      "township": "Lancaster",
+      "active": true,
+      "county": "Glengarry County",
+      "up_to_date": "1978",
+      "history": [
+        "Loated in Bainsville east of Village of Lancaster on south side of old Hwy 2 on C2 L23. Started about 1904. There are/were some wooden markers and wrought iron pipe."
+      ]
     },
     {
       "code": "STMTTR",
@@ -1161,7 +1850,14 @@
       "file": "stmttr.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": true,
+      "lot": "C1 FtL7",
+      "county": "Glengarry County",
+      "up_to_date": "1970",
+      "history": [
+        "This Roman Catholic Cemetery is located in Glen Robertson Ontario. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STPLDL",
@@ -1169,7 +1865,14 @@
       "file": "stpldl.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Lochiel Township"
+      "township": "Lochiel Township",
+      "active": true,
+      "lot": "C6 W« L9",
+      "county": "Glengarry County",
+      "up_to_date": "1970",
+      "history": [
+        "This cemetery is located in Dalkeith Ontario facing north to the 7th concession road #24, just west of the village on the south side. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STPMTN",
@@ -1177,7 +1880,13 @@
       "file": "stpmtn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Mountain Township"
+      "township": "Mountain Township",
+      "active": false,
+      "lot": "Concession 1, Lot 13",
+      "county": "Dundas County",
+      "history": [
+        "East of the village of South Mountain along the South Nation River. Tombstones have been placed in a semi-circular cairn. First burial in 1848 and last burial in 1942. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STRAPH",
@@ -1185,7 +1894,13 @@
       "file": "straph.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh Township"
+      "township": "Charlottenburgh Township",
+      "active": true,
+      "lot": "South « of C6 L8",
+      "county": "Glengarry County",
+      "history": [
+        "St. Raphael's was started in 1786 as the Blue Chapel. The earliest death date listed is for 1811 for a John McDonald but the earliest remembered but not recorded was for a Colin Fraser in 1803. This is the second or third oldest cemetery in the area and served a large congregation. Several old stones may have been buried in a corner of the cemetery. Information from the files of Alex Fraser and Rhoda Ross."
+      ]
     },
     {
       "code": "STWLRC",
@@ -1193,7 +1908,14 @@
       "file": "stwlrc.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Charlottenburgh Township"
+      "township": "Charlottenburgh Township",
+      "active": true,
+      "lot": "Concession 7, Lot 36",
+      "county": "Glengarry County",
+      "up_to_date": "1994",
+      "history": [
+        "Located on Apple Hill Road one mile north of Martintown."
+      ]
     },
     {
       "code": "SYDNHM",
@@ -1201,7 +1923,14 @@
       "file": "sydnhm.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Loughborough"
+      "township": "Loughborough",
+      "active": true,
+      "lot": "Concession 5, Lots 2 & 3",
+      "county": "Frontenac County",
+      "up_to_date": "1980",
+      "history": [
+        "This cemetery is located in the village of Sydenham at 4371 Church Street, originally called Purdy's Mills. It was established around 1850 and is still open to all denominations."
+      ]
     },
     {
       "code": "TACR",
@@ -1214,18 +1943,28 @@
       "file": "taysid.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Roxborough"
+      "township": "Roxborough",
+      "active": false,
+      "county": "Stormont County",
+      "history": [
+        "This cemetery on Sandringham Rd was copied by Alex Fraser and Rhoda Ross on June 22 1998."
+      ]
     },
     {
       "code": "TGWONK",
       "name": "Old Taugwonk",
       "file": "tgwonk.json",
       "township": "Stonington",
-      "county": "New London",
+      "county": "New London County",
       "province": "CT",
       "country": "USA",
       "lat": 41.340556,
-      "lon": -71.939167
+      "lon": -71.939167,
+      "active": false,
+      "lot": "Pequot Trail Road",
+      "history": [
+        "Also known as Old Tangwank Cemetery. It is located in a farmer's field between Farnholme Road and S. Anguilla Road north of Rte.234. Information from rays-place.com and several CT family histories."
+      ]
     },
     {
       "code": "THFC",
@@ -1238,7 +1977,12 @@
       "file": "tyalls.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Tyendinaga"
+      "township": "Tyendinaga",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "This cemetery is located at 1295 Ridge Road in Tyendinaga Mohawk Territory and is under their jurisdiction."
+      ]
     },
     {
       "code": "TYRYLC",
@@ -1246,7 +1990,12 @@
       "file": "tyrylc.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Tyendinaga"
+      "township": "Tyendinaga",
+      "active": true,
+      "county": "Hastings County",
+      "history": [
+        "This cemetery is located at 52 S Church St Deseronto in Tyendinaga Mohawk Territory and is under their jurisdiction. The church was first built in 1843."
+      ]
     },
     {
       "code": "UCCA",
@@ -1264,18 +2013,29 @@
       "file": "vanluv.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Storrington"
+      "township": "Storrington",
+      "active": false,
+      "county": "Frontenac County",
+      "history": [
+        "This cemetery is located on the west side of Battersea village."
+      ]
     },
     {
       "code": "VERONA",
       "name": "Verona",
       "file": "verona.json",
       "township": "Portland",
-      "county": "Frontenac",
+      "county": "Frontenac County",
       "province": "ON",
       "country": "Canada",
       "lat": 44.482905,
-      "lon": -76.691004
+      "lon": -76.691004,
+      "active": true,
+      "lot": "Concession 11, Lot 9",
+      "up_to_date": "1978",
+      "history": [
+        "This cemetery is located at the north end of the town of Verona. It was established around 1851 and the first burials were of the Spike family on their property."
+      ]
     },
     {
       "code": "WECO",
@@ -1288,7 +2048,13 @@
       "file": "wellbn.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Kingston"
+      "township": "Kingston",
+      "active": false,
+      "lot": "CBF L9",
+      "county": "Frontenac County",
+      "history": [
+        "Located on the broken front of Kingston Township on Park Crescent. The Wellborn Family had been in the area in 1823. Info from Kingston OGS."
+      ]
     },
     {
       "code": "WELSTD",
@@ -1296,18 +2062,28 @@
       "file": "welstd.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Kingston"
+      "township": "Kingston",
+      "active": false,
+      "county": "Frontenac County",
+      "history": [
+        "There are two children's graves here on private property on Elginburg Road between the village and Highway 38. Info from Kingston OGS."
+      ]
     },
     {
       "code": "WHTHAL",
       "name": "Old Whitehall Burying Ground",
       "file": "whthal.json",
       "township": "Mystic",
-      "county": "New London",
+      "county": "New London County",
       "province": "CT",
       "country": "USA",
       "lat": 41.377222,
-      "lon": -71.96
+      "lon": -71.96,
+      "active": false,
+      "lot": "Hendel Drive",
+      "history": [
+        "This cemetery dates back to the 1600s with graves from many old pioneer families such as Wheeler and Parke."
+      ]
     },
     {
       "code": "WILMER",
@@ -1315,7 +2091,14 @@
       "file": "wilmer.json",
       "province": "ON",
       "country": "Canada",
-      "township": "Loughborough"
+      "township": "Loughborough",
+      "active": true,
+      "lot": "Concession 7, Lot 14",
+      "county": "Frontenac County",
+      "up_to_date": "1976",
+      "history": [
+        "This cemetery is located in Frontenac County, Loughborough Township."
+      ]
     },
     {
       "code": "WWPC",
