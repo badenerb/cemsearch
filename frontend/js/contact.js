@@ -120,7 +120,7 @@
   async function prefill() {
     if (!loadManifest) return;
     const cemeteries = await loadManifest();
-    $('r-cemetery-list').replaceChildren(...cemeteries.map(c =>
+    $('r-cemetery-list').replaceChildren(...cemeteries.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA')).map(c =>
       Object.assign(document.createElement('option'), { value: `${c.name} Cemetery` })));
 
     const uid = params.get('record') || '';

@@ -10,12 +10,16 @@
   fetch('data/cemeteries.json')
     .then(r => r.json())
     .then(({ cemeteries }) => {
-      for (const c of cemeteries) {
+      for (const c of cemeteries.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA'))) {
         select.append(Object.assign(document.createElement('option'), { value: c.code, textContent: c.name }));
       }
       renderRecent(cemeteries);
+      // Name a handful of cemeteries; past that, give the totals.
       const names = cemeteries.map(c => `${c.name} Cemetery`);
-      const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+      const total = cemeteries.reduce((n, c) => n + (c.count || 0), 0);
+      const list = names.length > 4
+        ? `${total.toLocaleString('en-CA')} records from ${names.length} cemeteries`
+        : names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
       scope.textContent = `Now searchable: ${list}, with more on the way. `;
     })
     .catch(() => {

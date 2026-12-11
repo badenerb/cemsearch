@@ -351,7 +351,7 @@ OLD_LINK = """<!DOCTYPE html>
       const pid = (new URLSearchParams(location.search).get('pid') || '').trim().replace(/;$/, '');
       const m = pid.match(/^(.+)\\^(\\d+)$/);
       const code = m && codes.filter(c => m[1].toUpperCase().startsWith(c)).sort((a, b) => b.length - a.length)[0];
-      const stone = code && m[1].slice(code.length).replace(/[^A-Za-z0-9@]/g, '_');
+      const stone = code && m[1].slice(code.length).replace(/[^A-Za-z0-9@]/g, ch => '_' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));  // as convert_dbf.py's url_safe
       location.replace(stone ? `../records/${code}-${stone}-${m[2]}.html` : '../search.html');
     })();
   </script>
@@ -532,9 +532,11 @@ def page_shell(template_name, prefix):
 
 
 def set_title(page, title, desc):
-    page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1)
+    # Replacements are functions so text from the records is inserted as is:
+    # a note containing a backslash (\u, \1) would otherwise be read as an escape.
+    page = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(title)}</title>", page, count=1)
     return re.sub(r'<meta name="description" content="[^"]*">',
-                  f'<meta name="description" content="{esc(desc)}">', page, count=1)
+                  lambda m: f'<meta name="description" content="{esc(desc)}">', page, count=1)
 
 
 def build_record_pages(records):
@@ -585,13 +587,13 @@ def long_date(iso):
 
 def cemetery_place(c):
     parts = [c.get("township"), c.get("county")] if c.get("township") else [c.get("location")]
-    return ", ".join(p for p in parts if p) + ", Ontario"
+    return ", ".join([p for p in parts if p] + ["Ontario"])
 
 
 def cemetery_data(c, url, count):
     data = {"@context": "https://schema.org", "@type": "Cemetery", "@id": f"{url}#cemetery",
             "name": f"{c['name']} Cemetery", "url": url,
-            "address": {"@type": "PostalAddress", "addressLocality": c["location"].split(",")[0].strip(),
+            "address": {"@type": "PostalAddress", "addressLocality": (c.get("location") or c["name"]).split(",")[0].strip(),
                         "addressRegion": "ON", "addressCountry": "CA"},
             "containedInPlace": {"@type": "AdministrativeArea",
                                  "name": cemetery_place(c).replace(", Ontario", "") + ", Ontario, Canada"}}
@@ -609,7 +611,7 @@ def cemetery_main(c, count):
     lede_bits = [f"{'An active' if c.get('active') else 'A'} cemetery"]
     if c.get("lot"):
         lede_bits.append(f"on {c['lot']}")
-    lede = esc(" ".join(lede_bits) + f", {cemetery_place(c)}.")
+    lede = esc(" ".join(lede_bits) + (", " if c.get("lot") else " in ") + f"{cemetery_place(c)}.")
 
     glance = [(f"{count:,}", "Burial records online"), (status, "Status"),
               (c.get("compiled_by"), "Compiled by"), (c.get("record_keeper"), "Record keeper"),

@@ -89,7 +89,7 @@
 
   async function load() {
     cemeteries = await loadManifest();
-    for (const c of cemeteries) {
+    for (const c of cemeteries.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA'))) {
       els.cemetery.append(el('option', { value: c.code, textContent: c.name }));
     }
     const n = cemeteries.reduce((sum, c) => sum + (c.count || 0), 0).toLocaleString('en-CA');

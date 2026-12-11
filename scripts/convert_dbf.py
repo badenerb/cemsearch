@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Convert a CemSearch dBASE cemetery table (.DBF + .DBT memo) to JSON for the site.
+"""Convert a CemSearch dBASE table (.DBF + .DBT memo) to JSON for the site.
 
 Usage:
-    python scripts/convert_dbf.py data/raw/CANTON.DBF frontend/data/canton.json
+    python scripts/convert_dbf.py data/raw/CANTON.DBF frontend/data
+
+A table holds one cemetery (CANTON.DBF) or many (RNFRWREC.DBF has 154); each
+row's FILE_NO is its cemetery's code. One file per cemetery is written,
+frontend/data/<code>.json, and any cemetery not yet in
+frontend/data/cemeteries.json is added to it, named by its code until its
+real name and details are filled in. Entries already there are left alone.
 
 The original .DBF/.DBT/.MDX files are private and git-ignored. This script
 writes the public copy, and leaves out:
@@ -57,9 +63,11 @@ def redact(memo):
 
 
 def url_safe(stone):
-    """A stone number as it appears in a page address: letters, digits and @
-    (e.g. 113A, RS1, @1019) are kept; anything else becomes _."""
-    return re.sub(r"[^A-Za-z0-9@]", "_", stone) or "_"
+    """A stone number as it appears in a page address. Letters, digits and @
+    (113A, RS1, @1019) are kept; any other character becomes _ and its hex
+    code (12.5 -> 12_2E5, `82 -> _6082), so different stone numbers never
+    share an address. build_site.py's old-link page does the same."""
+    return re.sub(r"[^A-Za-z0-9@]", lambda m: "_%02X" % ord(m.group()), stone) or "_"
 
 
 def clean_date(value):
@@ -96,25 +104,29 @@ def soundex(name):
 
 
 def convert(dbf_path):
+    """Return {code: {"name", "records", "skipped"}} for every cemetery in the table."""
     table = DBF(dbf_path, encoding="cp1252", char_decode_errors="replace")
-    records, skipped_living, meta = [], 0, {}
+    cemeteries = {}
 
     # A record's id matches the old cemsearch.ca person ID: the stone number
-    # and the person's position on that stone, counting from 0 in file order
-    # (CANTON163^1 is the second person on stone 163). Everyone counts,
-    # including people left out below, so the numbers match the old site and
-    # old links can be forwarded. Stored as "163-1"; the page is CANTON-163-1.
+    # and the person's position on that stone in its cemetery, counting from 0
+    # in file order (CANTON163^1 is the second person on stone 163). Everyone
+    # counts, including people left out below, so the numbers match the old
+    # site and old links can be forwarded. Stored as "163-1"; the page is
+    # CANTON-163-1.
     on_stone = {}
     for row in table:
+        code = clean(row["FILE_NO"]).upper() or Path(dbf_path).stem.upper()
+        cem = cemeteries.setdefault(code, {"name": "", "records": [], "skipped": 0})
         if clean(row["STONE_NO"]) == "_INFO_":
-            meta = {"name": clean(row["GIVEN"]), "code": clean(row["FILE_NO"])}
+            cem["name"] = clean(row["GIVEN"])
             continue
         stone_no = clean(row["STONE_NO"])
-        position = on_stone.get(stone_no, 0)
-        on_stone[stone_no] = position + 1
+        position = on_stone.get((code, stone_no), 0)
+        on_stone[(code, stone_no)] = position + 1
         died = clean_date(row["DIED"])
         if not died and clean(row["BURIED"]) != "Y":
-            skipped_living += 1
+            cem["skipped"] += 1
             continue
 
         surname, given = clean(row["SURNAME"]), clean(row["GIVEN"])
@@ -139,33 +151,55 @@ def convert(dbf_path):
             "memo": redact(clean(row["MEMO"])),
         }
         # Drop empty values to keep the file small; the site treats missing as blank.
-        records.append({k: v for k, v in rec.items() if v not in ("", None) and v != [None, None, None]})
+        cem["records"].append({k: v for k, v in rec.items() if v not in ("", None) and v != [None, None, None]})
 
-    return meta, records, skipped_living
+    return cemeteries
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 3 or not Path(sys.argv[2]).is_dir():
         sys.exit(__doc__)
-    src, dest = Path(sys.argv[1]), Path(sys.argv[2])
-    meta, records, skipped = convert(src)
+    src, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    cemeteries = convert(src)
 
+    # Check every cemetery before writing any: no two records may share a page.
+    for code, cem in cemeteries.items():
+        ids = [r["id"] for r in cem["records"]]
+        if len(ids) != len(set(ids)):
+            dupes = sorted({i for i in ids if ids.count(i) > 1})
+            sys.exit(f"{src.name}: two {code} records would share a page address: {', '.join(dupes[:10])}")
+
+    manifest_path = out_dir / "cemeteries.json"
+    manifest = (json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists()
+                else {"cemeteries": []})
+    known = {c["code"]: c for c in manifest["cemeteries"]}
+    added = []
+    for code in sorted(cemeteries):
+        cem = cemeteries[code]
+        file = known[code]["file"] if code in known else f"{code.lower()}.json"
+        payload = {"cemetery": cem["name"] or code, "code": code,
+                   "count": len(cem["records"]), "records": cem["records"]}
+        (out_dir / file).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+                                    encoding="utf-8")
+        if code not in known:
+            # Named by its code until the real name and details are filled in.
+            entry = {"code": code, "name": cem["name"] or code, "file": file}
+            manifest["cemeteries"].append(entry)
+            known[code] = entry
+            added.append(code)
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    records = [r for cem in cemeteries.values() for r in cem["records"]]
+    skipped = sum(cem["skipped"] for cem in cemeteries.values())
     # Report how often the stored codes differ from standard Soundex.
     mismatches = [r for r in records if r.get("surname") and r.get("sdx") != soundex(r["surname"])]
-
-    ids = [r["id"] for r in records]
-    if len(ids) != len(set(ids)):
-        dupes = sorted({i for i in ids if ids.count(i) > 1})
-        sys.exit(f"{src.name}: two records would share a page address: {', '.join(dupes)}")
-
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"cemetery": meta.get("name") or src.stem.title(), "code": meta.get("code", src.stem),
-               "count": len(records), "records": records}
-    dest.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    print(f"{src.name}: wrote {len(records)} records to {dest}")
-    print(f"  left out {skipped} record(s) with no death date and not buried here (possibly living)")
-    print(f"  stored surname Soundex differs from standard for {len(mismatches)} record(s)")
+    print(f"{src.name}: wrote {len(records):,} records for {len(cemeteries)} cemeter"
+          f"{'y' if len(cemeteries) == 1 else 'ies'} to {out_dir}/")
+    if added:
+        print(f"  added {len(added)} cemeter{'y' if len(added) == 1 else 'ies'} to {manifest_path}, "
+              f"named by code until their details are filled in")
+    print(f"  left out {skipped:,} record(s) with no death date and not buried here (possibly living)")
+    print(f"  stored surname Soundex differs from standard for {len(mismatches):,} record(s)")
 
 
 if __name__ == "__main__":
