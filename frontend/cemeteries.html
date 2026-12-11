@@ -106,12 +106,34 @@
           <h2>Cemeteries on the new site</h2>
           <p class="section-sub">
             We are moving the CemSearch collection to this new site one cemetery
-            at a time. These cemeteries can be searched here now.
+            at a time. These cemeteries can be searched here now. Find one by
+            name, township or county.
           </p>
         </header>
-        <ul class="cemetery-list" id="online-cemeteries">
-          <li class="cemetery-item is-loading"><p class="meta">Loading cemeteries…</p></li>
-        </ul>
+        <form class="cem-filter" id="cem-filter" role="search" aria-label="Cemeteries">
+          <div class="field">
+            <label for="cem-q">Find a cemetery</label>
+            <input id="cem-q" name="q" type="search" autocomplete="off" placeholder="e.g. St. Andrew’s, Lochiel, Glengarry">
+          </div>
+          <div class="field">
+            <label for="cem-county">County</label>
+            <select id="cem-county" name="county"><option value="">All counties</option></select>
+          </div>
+        </form>
+        <p class="cem-count" id="cem-count" role="status" aria-live="polite">Loading cemeteries…</p>
+        <div class="table-wrap cem-table-wrap" id="cem-table-wrap" hidden>
+          <table class="data-table cem-table">
+            <caption class="sr-only">Cemeteries searchable on this site</caption>
+            <thead>
+              <tr><th scope="col">Cemetery</th><th scope="col">Location</th><th scope="col" class="num">Records</th><th scope="col"><span class="sr-only">Search</span></th></tr>
+            </thead>
+            <tbody id="online-cemeteries"></tbody>
+          </table>
+        </div>
+        <p class="cem-none" id="cem-none" hidden>
+          No cemeteries match. Check the spelling, try part of the name, or
+          <a href="#" id="cem-clear">show them all</a>.
+        </p>
       </div>
     </section>
   </main>

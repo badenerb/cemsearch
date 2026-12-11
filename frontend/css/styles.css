@@ -381,6 +381,21 @@ strong, b { font-weight: var(--weight-semibold); }
 
 /* ---------- Cemetery list ---------- */
 .cemetery-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+
+/* Cemeteries page: filter and compact table (js/cemeteries.js). */
+.cem-filter { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-2); max-width: 760px; }
+.cem-count { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-text-subtle); }
+.cem-table-wrap { margin-top: var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.cem-table { font-size: var(--text-base); }
+.cem-table tbody tr:last-child > * { border-bottom: 0; }
+.cem-table tbody th { white-space: normal; }
+.cem-table tbody th a { color: var(--color-text); text-decoration: none; }
+.cem-table tbody th a:hover { color: var(--color-accent); text-decoration: underline; }
+.cem-table tbody tr:hover { background: var(--color-surface-hover); }
+.cem-table .num { text-align: right; white-space: nowrap; }
+.cem-table .cem-go { text-align: right; white-space: nowrap; }
+.cem-table .cem-go a { font-weight: var(--weight-semibold); }
+.cem-none { margin: var(--space-2) 0 0; }
 .cemetery-item {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
   background: var(--color-surface);
@@ -1033,6 +1048,18 @@ kbd {
   .split, .cta-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .start-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .cemetery-list { grid-template-columns: minmax(0, 1fr); }
+  .cem-filter { grid-template-columns: minmax(0, 1fr); }
+  /* Phones: each cemetery becomes a small block. */
+  .cem-table thead { display: none; }
+  .cem-table, .cem-table tbody, .cem-table tr, .cem-table th, .cem-table td { display: block; }
+  .cem-table tr { position: relative; padding: var(--space-1-5) var(--space-2); border-bottom: 1px solid var(--color-border); }
+  .cem-table tr[hidden] { display: none; }
+  .cem-table tbody tr:last-child { border-bottom: 0; }
+  .cem-table th, .cem-table td { padding: 0; border: 0; text-align: left; }
+  .cem-table td.num { text-align: left; color: var(--color-text-subtle); font-size: var(--text-sm); }
+  .cem-table td.num::after { content: " records"; }
+  .cem-table .cem-go { position: absolute; right: var(--space-2); top: var(--space-1-5); }
+  .cem-table tbody th { padding-right: 4.5rem; }
   .map-frame { height: 480px; }
   .prose-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding-top: var(--space-5); }
   .prose-aside { position: static; }

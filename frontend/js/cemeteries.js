@@ -20,25 +20,76 @@
     map.src = map.src;
   });
 
-  // List the cemeteries that are searchable on this site.
-  const list = document.getElementById('online-cemeteries');
+  /* List the cemeteries that are searchable on this site, with a filter.
+   * The box matches name, township, county or code, ignoring case and
+   * accents; the dropdown narrows to one county. The filter is kept in the
+   * address (?q=…&county=…) so a filtered list can be shared. */
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const $ = id => document.getElementById(id);
+  const body = $('online-cemeteries'), q = $('cem-q'), county = $('cem-county');
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'");
+  let rows = [];
+
+  function apply({ updateUrl = true } = {}) {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    const want = county.value;
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (!want || r.county === want) && words.every(w => r.text.includes(w));
+      r.tr.hidden = !ok;
+      if (ok) shown++;
+    }
+    const total = rows.length;
+    $('cem-count').textContent = shown === total
+      ? `${total} cemeteries`
+      : `Showing ${shown} of ${total} cemeteries`;
+    $('cem-table-wrap').hidden = shown === 0;
+    $('cem-none').hidden = shown > 0;
+    if (updateUrl) {
+      const params = new URLSearchParams(location.search);
+      q.value.trim() ? params.set('q', q.value.trim()) : params.delete('q');
+      want ? params.set('county', want) : params.delete('county');
+      const qs = params.toString();
+      history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+    }
+  }
 
   fetch('data/cemeteries.json')
     .then(r => r.json())
-    .then(m => m.cemeteries)   // record counts are in the manifest (scripts/build_site.py)
+    .then(m => m.cemeteries)   // record counts, titles and places are in the manifest (scripts/build_site.py)
     .then(cems => {
-      list.replaceChildren(...cems.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA')).map(c => el('li', { className: 'cemetery-item' },
-        el('div', {},
-          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: c.title })),
-          el('p', { className: 'meta', textContent: c.place }),
-          el('p', { className: 'meta' }, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`,
-                                                   textContent: 'History, map and details →' }))),
-        el('a', { className: 'badge badge-link', href: `search.html?cemetery=${encodeURIComponent(c.code)}`,
-                  textContent: `Search ${c.count.toLocaleString('en-CA')} records` }))));
+      cems = cems.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA'));
+      rows = cems.map(c => {
+        const page = `cemeteries/${encodeURIComponent(c.code)}.html`;
+        const tr = el('tr', {},
+          el('th', { scope: 'row' }, el('a', { href: page, textContent: c.label })),
+          el('td', { textContent: c.place }),
+          el('td', { className: 'num', textContent: c.count.toLocaleString('en-CA') }),
+          el('td', { className: 'cem-go' }, el('a', {
+            href: `search.html?cemetery=${encodeURIComponent(c.code)}`, textContent: 'Search',
+            ariaLabel: `Search ${c.label}`,
+          })));
+        return { tr, county: c.county || '', text: norm([c.label, c.place, c.county, c.code].join(' ')) };
+      });
+      body.replaceChildren(...rows.map(r => r.tr));
+      const counties = [...new Set(cems.map(c => c.county).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en-CA'));
+      county.append(...counties.map(n => el('option', { value: n, textContent: n })));
+      const params = new URLSearchParams(location.search);
+      q.value = params.get('q') || '';
+      if (counties.includes(params.get('county'))) county.value = params.get('county');
+      apply({ updateUrl: false });
     })
     .catch(() => {
-      list.replaceChildren(el('li', { className: 'cemetery-item' },
-        el('p', { className: 'meta', textContent: 'The cemetery list could not be loaded. Please try again later.' })));
+      $('cem-count').textContent = 'The cemetery list could not be loaded. Please try again later.';
     });
+
+  q.addEventListener('input', () => apply());
+  county.addEventListener('change', () => apply());
+  $('cem-filter').addEventListener('submit', e => e.preventDefault());
+  $('cem-clear').addEventListener('click', e => {
+    e.preventDefault();
+    q.value = ''; county.value = '';
+    apply();
+    q.focus();
+  });
 })();
