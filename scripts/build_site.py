@@ -762,12 +762,31 @@ ASSET_REF = re.compile(r'((?:href|src)="[^"]*?)((?:css|js)/[\w.-]+\.(?:css|js))"
 
 
 def version_assets():
-    """Add ?v=<content hash> to stylesheet and script links in every page, so
+    """Add ?v=<content hash> to data files, stylesheets and scripts, so
     browsers fetch a changed file at once instead of mixing a new page with
-    an old cached stylesheet."""
+    an old cached stylesheet or old records."""
+    digest = lambda b: hashlib.sha256(b).hexdigest()[:10]
+
+    # Data first: each cemetery's file gets ?v= in the manifest, then the
+    # manifest's own ?v= goes into the scripts that fetch it. The scripts'
+    # hashes (below) then change whenever any data changes, so a data update
+    # reaches every browser at once instead of after the cache expires.
+    manifest_path = OUT / "data" / "cemeteries.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for c in manifest["cemeteries"]:
+        f = OUT / "data" / c["file"]
+        c["file"] = f'{c["file"]}?v={digest(f.read_bytes())}'
+    manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+    manifest_path.write_text(manifest_text, encoding="utf-8")
+    manifest_ref = f"data/cemeteries.json?v={digest(manifest_text.encode('utf-8'))}"
+    for js in OUT.glob("js/*.js"):
+        text = js.read_text(encoding="utf-8")
+        if "'data/cemeteries.json'" in text:
+            js.write_text(text.replace("'data/cemeteries.json'", f"'{manifest_ref}'"), encoding="utf-8")
+
     hashes = {}
     for f in list(OUT.glob("css/*.css")) + list(OUT.glob("js/*.js")):
-        hashes[f.relative_to(OUT).as_posix()] = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+        hashes[f.relative_to(OUT).as_posix()] = digest(f.read_bytes())
 
     def tag(m):
         h = hashes.get(m.group(2))
