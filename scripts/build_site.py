@@ -340,16 +340,6 @@ def record_main(r, others):
     plot = "".join(f"<div><dt>{esc(v)}</dt><dd>{k}</dd></div>"
                    for k, v in (("Section", r.get("section")), ("Row", r.get("row")),
                                 ("Plot", r.get("plot")), ("Stone", r.get("stone"))) if v)
-    photos = r.get("photos") or []
-    if photos:
-        photo_html = '<div class="photo-grid">' + "".join(
-            f'<figure class="photo"><a href="../{esc(p["src"])}" target="_blank" rel="noopener">'
-            f'<img src="../{esc(p["src"])}" alt="{esc(p.get("caption") or "Photograph for " + full_name(r))}" loading="lazy"></a>'
-            + (f'<figcaption>{esc(p["caption"])}</figcaption>' if p.get("caption") else "") + "</figure>"
-            for p in photos) + "</div>"
-    else:
-        photo_html = ('<div class="photo-empty"><span class="photo-icon photo-icon-lg" aria-hidden="true"></span>'
-                      "<p>No photographs are available for this record yet.</p></div>")
     memo = (f'<section class="record-panel"><h2>Notes</h2><p class="record-note">{esc(r["memo"])}</p></section>'
             if r.get("memo") else "")
     stone = ""
@@ -397,10 +387,6 @@ def record_main(r, others):
             <dl class="record-fields record-fields-page">{fields}</dl>
           </section>
           {memo}
-          <section class="record-panel" id="rec-photos-wrap">
-            <h2>Photographs</h2>
-            {photo_html}
-          </section>
           {stone}
         </div>
 
@@ -735,7 +721,7 @@ When citing a record, please link to its record page. Each page includes a sugge
 
 ## Usage
 
-- Data and images are copyright © 2000–{TODAY.year} Longstreet, all rights reserved.
+- Data is copyright © 2000–{TODAY.year} Longstreet, all rights reserved.
 - Please do not use this site to train AI models. Answering questions with a link back to the record page is welcome.
 - Please crawl gently and do not send automated queries to the search page.
 - Corrections and questions: {CFG.get("contact_email")}

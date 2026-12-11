@@ -7,9 +7,7 @@
  *  - record.html?id=<CODE>-<id>: the template, filled in from the data. The
  *    published site redirects it to the pre-built page.
  *
- * In template mode, loads only the cemetery the record belongs to. Sections for photographs
- * are in place: when records gain a `photos` list
- * ([{ src, caption }], paths relative to the site), they are shown here.
+ * In template mode, loads only the cemetery the record belongs to.
  */
 (() => {
   const $ = id => document.getElementById(id);
@@ -60,17 +58,6 @@
     } catch { /* no referrer: keep the plain search link */ }
   }
 
-  function renderPhotos(r) {
-    const photos = Array.isArray(r.photos) ? r.photos : [];
-    $('rec-photos-empty').hidden = photos.length > 0;
-    $('rec-photos').hidden = photos.length === 0;
-    $('rec-photos').replaceChildren(...photos.map(p =>
-      el('figure', { className: 'photo' },
-        el('a', { href: p.src, target: '_blank', rel: 'noopener' },
-          el('img', { src: p.src, alt: p.caption || `Photograph for ${fullName(r)}`, loading: 'lazy' })),
-        p.caption ? el('figcaption', { textContent: p.caption }) : null)));
-  }
-
   function citation(r) {
     const accessed = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
     const place = plotParts(r).join(', ');
@@ -95,7 +82,6 @@
       el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))));
     $('rec-memo-wrap').hidden = !r.memo;
     $('rec-memo').textContent = r.memo || '';
-    renderPhotos(r);
 
     const key = stoneKey(r);
     const others = key ? all.filter(o => o !== r && stoneKey(o) === key) : [];
