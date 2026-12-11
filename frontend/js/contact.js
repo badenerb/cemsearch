@@ -120,8 +120,8 @@
   async function prefill() {
     if (!loadManifest) return;
     const cemeteries = await loadManifest();
-    $('r-cemetery-list').replaceChildren(...cemeteries.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA')).map(c =>
-      Object.assign(document.createElement('option'), { value: `${c.name} Cemetery` })));
+    $('r-cemetery-list').replaceChildren(...cemeteries.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA')).map(c =>
+      Object.assign(document.createElement('option'), { value: c.label })));
 
     const uid = params.get('record') || '';
     if (/^[A-Z0-9_]+-[A-Z0-9@_]+-\d+$/i.test(uid)) {
@@ -130,12 +130,12 @@
       if (!r) return;
       recordUid = uid;
       set('surname', r.surname); set('given', r.given); set('maiden', r.maiden);
-      set('cemetery', `${cemetery.name} Cemetery, ${cemetery.location || ''}`.replace(/, $/, ''));
+      set('cemetery', `${cemetery.title}, ${cemetery.place}`);
       set('location', plotParts(r).join(', '));
       set('born', formatDate(r.born)); set('died', formatDate(r.died));
       const note = $('report-record');
       const link = Object.assign(document.createElement('a'), { href: `records/${uid}.html`, textContent: fullName(r) });
-      note.replaceChildren('Reporting a correction to the record for ', link, ` in ${cemetery.name} Cemetery. Check the details below and change anything that is wrong.`);
+      note.replaceChildren('Reporting a correction to the record for ', link, ` in ${cemetery.title}. Check the details below and change anything that is wrong.`);
       note.hidden = false;
       $('r-details').focus({ preventScroll: true });
       return;
@@ -145,7 +145,7 @@
       f.type.value = 'missing';
       applyType();
       const c = cemeteries.find(x => x.code === params.get('cemetery'));
-      if (c) set('cemetery', `${c.name} Cemetery, ${c.location || ''}`.replace(/, $/, ''));
+      if (c) set('cemetery', `${c.title}, ${c.place}`);
     }
   }
 

@@ -10,12 +10,12 @@
   fetch('data/cemeteries.json')
     .then(r => r.json())
     .then(({ cemeteries }) => {
-      for (const c of cemeteries.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA'))) {
-        select.append(Object.assign(document.createElement('option'), { value: c.code, textContent: c.name }));
+      for (const c of cemeteries.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA'))) {
+        select.append(Object.assign(document.createElement('option'), { value: c.code, textContent: c.label }));
       }
       renderRecent(cemeteries);
       // Name a handful of cemeteries; past that, give the totals.
-      const names = cemeteries.map(c => `${c.name} Cemetery`);
+      const names = cemeteries.map(c => c.title);
       const total = cemeteries.reduce((n, c) => n + (c.count || 0), 0);
       const list = names.length > 4
         ? `${total.toLocaleString('en-CA')} records from ${names.length} cemeteries`
@@ -41,8 +41,8 @@
       const href = `search.html?cemetery=${encodeURIComponent(c.code)}`;
       return el('li', { className: 'cemetery-item' },
         el('div', {},
-          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: `${c.name} Cemetery` })),
-          el('p', { className: 'meta', textContent: c.location ? `${c.location}, Ontario` : 'Ontario' })),
+          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: c.title })),
+          el('p', { className: 'meta', textContent: c.place })),
         el('a', { className: 'badge badge-link', href, textContent: 'Search records' }));
     }));
   }

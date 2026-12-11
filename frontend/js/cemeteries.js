@@ -28,10 +28,10 @@
     .then(r => r.json())
     .then(m => m.cemeteries)   // record counts are in the manifest (scripts/build_site.py)
     .then(cems => {
-      list.replaceChildren(...cems.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA')).map(c => el('li', { className: 'cemetery-item' },
+      list.replaceChildren(...cems.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA')).map(c => el('li', { className: 'cemetery-item' },
         el('div', {},
-          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: `${c.name} Cemetery` })),
-          el('p', { className: 'meta', textContent: c.location ? `${c.location}, Ontario` : 'Ontario' }),
+          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: c.title })),
+          el('p', { className: 'meta', textContent: c.place }),
           el('p', { className: 'meta' }, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`,
                                                    textContent: 'History, map and details →' }))),
         el('a', { className: 'badge badge-link', href: `search.html?cemetery=${encodeURIComponent(c.code)}`,

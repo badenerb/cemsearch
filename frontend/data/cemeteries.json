@@ -21,17 +21,24 @@
         "On October 31, 1931, the cemetery deed was transferred from the United Church of Canada to the Canton Cemetery Trust for one dollar. On November 12, 1989, a parcel of approximately 1¼ acres was purchased on the east side of the cemetery to allow for expansion, with the first two sections ready in late 1995.",
         "There are many burials with records gone, some broken stones, and some effaced, so inscriptions are not complete. Perpetuity money is invested with a trust company and pays for caretaking. Each year some work is done raising stones and improving the grounds.",
         "The cemetery was recorded and checked on July 21, 1976, by Mrs. E. Barrowclough, Mrs. Evelyn Wilson, Mr. Cecil Moore and his wife, Jean Hawkins Moore, and on July 26, 1976, by Mrs. E. Barrowclough, Mrs. M. Langdon, and Mr. and Mrs. Cecil Moore. Records were updated and checked in July 1996 by John Smith and Ron Smith, and revised November 22, 1996, by John Smith. The cemetery was updated in May 2020 by Ron Smith."
-      ]
+      ],
+      "province": "ON"
     },
     {
       "code": "APLHIL",
-      "name": "APLHIL",
-      "file": "aplhil.json"
+      "name": "St. Anthony's Apple Hill",
+      "file": "aplhil.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh Township"
     },
     {
       "code": "APSLEY",
-      "name": "APSLEY",
-      "file": "apsley.json"
+      "name": "Apsley Union",
+      "file": "apsley.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Anstruther"
     },
     {
       "code": "ASPA",
@@ -40,63 +47,115 @@
     },
     {
       "code": "AULDKK",
-      "name": "AULDKK",
-      "file": "auldkk.json"
+      "name": "Auld Kirk",
+      "file": "auldkk.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Ramsay"
     },
     {
       "code": "BALDWN",
-      "name": "BALDWN",
-      "file": "baldwn.json"
+      "name": "Baldwin",
+      "file": "baldwn.json",
+      "township": "North Stonington",
+      "county": "New London",
+      "province": "CT",
+      "country": "USA",
+      "lat": 41.508889,
+      "lon": -71.905278
     },
     {
       "code": "BARB",
-      "name": "BARB",
-      "file": "barb.json"
+      "name": "Barb Anglican",
+      "file": "barb.json",
+      "township": "East Hawkesbury Township",
+      "county": "Prescott",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.50009,
+      "lon": -74.49925
     },
     {
       "code": "BCHWD",
-      "name": "BCHWD",
-      "file": "bchwd.json"
+      "name": "Beechwood",
+      "file": "bchwd.json",
+      "township": "Ottawa",
+      "county": "Rideau",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.446262,
+      "lon": -75.666054
     },
     {
       "code": "BCOLMP",
-      "name": "BCOLMP",
-      "file": "bcolmp.json"
+      "name": "Our Lady of Mercy Parish",
+      "file": "bcolmp.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Faraday"
     },
     {
       "code": "BCTSJA",
-      "name": "BCTSJA",
-      "file": "bctsja.json"
+      "name": "St. John's Anglican",
+      "file": "bctsja.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Faraday"
     },
     {
       "code": "BECKET",
-      "name": "BECKET",
-      "file": "becket.json"
+      "name": "Becketts Landing",
+      "file": "becket.json",
+      "township": "Marlborough",
+      "county": "Carleton",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.050494,
+      "lon": -75.68836
     },
     {
       "code": "BLOOD",
-      "name": "BLOOD",
-      "file": "blood.json"
+      "name": "Precious Blood R.C.",
+      "file": "blood.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh"
     },
     {
       "code": "BNMTPL",
-      "name": "BNMTPL",
-      "file": "bnmtpl.json"
+      "name": "Mount Pleasant",
+      "file": "bnmtpl.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Faraday"
     },
     {
       "code": "BREABN",
-      "name": "BREABN",
-      "file": "breabn.json"
+      "name": "Breadalbane Community",
+      "file": "breabn.json",
+      "township": "Lochiel Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada"
     },
     {
       "code": "BRODFM",
-      "name": "BRODFM",
-      "file": "brodfm.json"
+      "name": "Brodie Family",
+      "file": "brodfm.json",
+      "township": "Lochiel Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.38339,
+      "lon": -74.61596
     },
     {
       "code": "BRODPR",
-      "name": "BRODPR",
-      "file": "brodpr.json"
+      "name": "Brodie Presbyterian Reformed",
+      "file": "brodpr.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "BUCK",
@@ -105,193 +164,366 @@
     },
     {
       "code": "CAMBEL",
-      "name": "CAMBEL",
-      "file": "cambel.json"
+      "name": "Campbell",
+      "file": "cambel.json",
+      "township": "Drummond",
+      "county": "Lanark",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.924149,
+      "lon": -76.195018
     },
     {
       "code": "CAMPS",
-      "name": "CAMPS",
-      "file": "camps.json"
+      "name": "Campsall-Bethel",
+      "file": "camps.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Hinchinbrooke"
     },
     {
       "code": "CATRAQ",
-      "name": "CATRAQ",
-      "file": "catraq.json"
+      "name": "Cataraqui",
+      "file": "catraq.json",
+      "township": "Kingston",
+      "county": "Frontenac",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.266468,
+      "lon": -76.541061
     },
     {
       "code": "CCAC",
-      "name": "CCAC",
-      "file": "ccac.json"
+      "name": "Christ Church Anglican",
+      "file": "ccac.json",
+      "township": "Cornwall Township",
+      "county": "Stormont",
+      "province": "ON",
+      "country": "Canada"
     },
     {
       "code": "CCWT",
-      "name": "CCWT",
-      "file": "ccwt.json"
+      "name": "Casselman Farm Lutheran",
+      "file": "ccwt.json",
+      "township": "Matilda",
+      "county": "Stormont",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.9668,
+      "lon": -75.24932
     },
     {
       "code": "CLARNC",
-      "name": "CLARNC",
-      "file": "clarnc.json"
+      "name": "Clarence",
+      "file": "clarnc.json",
+      "township": "Clarence Township",
+      "county": "Rideau",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.574397,
+      "lon": -75.229861
     },
     {
       "code": "COHILL",
-      "name": "COHILL",
-      "file": "cohill.json"
+      "name": "Church on the Hill",
+      "file": "cohill.json",
+      "township": "Lochiel Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.305811,
+      "lon": -74.632777
     },
     {
       "code": "COLUMB",
-      "name": "COLUMB",
-      "file": "columb.json"
+      "name": "Old St.Columbans",
+      "file": "columb.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Cornwall"
     },
     {
       "code": "CORNMG",
-      "name": "CORNMG",
-      "file": "cornmg.json"
+      "name": "Maple Grove",
+      "file": "cornmg.json",
+      "township": "Cornwall",
+      "county": "Stormont",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.017714,
+      "lon": -74.732502
     },
     {
       "code": "CORNSJ",
-      "name": "CORNSJ",
-      "file": "cornsj.json"
+      "name": "St. Johns Presbyterian",
+      "file": "cornsj.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Cornwall"
     },
     {
       "code": "CRAGST",
-      "name": "CRAGST",
-      "file": "cragst.json"
+      "name": "Old Burying Ground",
+      "file": "cragst.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Drummond"
     },
     {
       "code": "DEMPSY",
-      "name": "DEMPSY",
-      "file": "dempsy.json"
+      "name": "Dempsey",
+      "file": "dempsy.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Barrie"
     },
     {
       "code": "DESERT",
-      "name": "DESERT",
-      "file": "desert.json"
+      "name": "Desert Lake",
+      "file": "desert.json",
+      "township": "Loughborough",
+      "county": "Frontenac",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.515871,
+      "lon": -76.600267
     },
     {
       "code": "DIXON",
-      "name": "DIXON",
-      "file": "dixon.json"
+      "name": "Dixon Baptist",
+      "file": "dixon.json",
+      "township": "Osnabrook",
+      "county": "Stormont",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.084264,
+      "lon": -74.984078
     },
     {
       "code": "EASTHK",
-      "name": "EASTHK",
-      "file": "easthk.json"
+      "name": "East Hawkesbury United",
+      "file": "easthk.json",
+      "township": "East Hawkesbury Township",
+      "county": "Prescott",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.443603,
+      "lon": -74.47782
     },
     {
       "code": "ECHOLK",
-      "name": "ECHOLK",
-      "file": "echolk.json"
+      "name": "Echo Lake",
+      "file": "echolk.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Hinchinbrooke"
     },
     {
       "code": "EVANG",
-      "name": "EVANG",
-      "file": "evang.json"
+      "name": "St. John The Evangelist",
+      "file": "evang.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster"
     },
     {
       "code": "FAGLAK",
-      "name": "FAGLAK",
-      "file": "faglak.json"
+      "name": "Fagan Lake",
+      "file": "faglak.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Maberley"
     },
     {
       "code": "FVUM",
-      "name": "FVUM",
-      "file": "fvum.json"
+      "name": "Fairview United Church",
+      "file": "fvum.json",
+      "township": "South Dundas Township",
+      "county": "Dundas",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.884694,
+      "lon": -75.199089
     },
     {
       "code": "GLSTMY",
-      "name": "GLSTMY",
-      "file": "glstmy.json"
+      "name": "St. Mary's Roman Catholic",
+      "file": "glstmy.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh Township"
     },
     {
       "code": "GNWVKH",
-      "name": "GNWVKH",
-      "file": "gnwvkh.json"
+      "name": "Greenwood Protestant",
+      "file": "gnwvkh.json",
+      "township": "Van Kleek Hill",
+      "county": "Prescott",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.525101,
+      "lon": -74.667
     },
     {
       "code": "GORDON",
-      "name": "GORDON",
-      "file": "gordon.json"
+      "name": "Gordon Church",
+      "file": "gordon.json",
+      "township": "Kenyon",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada"
     },
     {
       "code": "GRAVEL",
-      "name": "GRAVEL",
-      "file": "gravel.json"
+      "name": "Gravel Hill",
+      "file": "gravel.json",
+      "township": "Roxborough",
+      "county": "Stormont",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.212291,
+      "lon": -74.890559
     },
     {
       "code": "GRINLY",
-      "name": "GRINLY",
-      "file": "grinly.json"
+      "name": "Free Church or Grinley's",
+      "file": "grinly.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburg"
     },
     {
       "code": "GROVFM",
-      "name": "GROVFM",
-      "file": "grovfm.json"
+      "name": "Groves",
+      "file": "grovfm.json",
+      "township": "Cornwall",
+      "county": "Stormont",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.01809,
+      "lon": -74.72815
     },
     {
       "code": "GSALEM",
-      "name": "GSALEM",
-      "file": "gsalem.json"
+      "name": "Salem United",
+      "file": "gsalem.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh"
     },
     {
       "code": "HAMBG",
-      "name": "HAMBG",
-      "file": "hambg.json"
+      "name": "Hamilton Burying Ground",
+      "file": "hambg.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Hinchinbrooke"
     },
     {
       "code": "HARLOW",
-      "name": "HARLOW",
-      "file": "harlow.json"
+      "name": "Harlowe United Church",
+      "file": "harlow.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Barrie"
     },
     {
       "code": "HARROW",
-      "name": "HARROW",
-      "file": "harrow.json"
+      "name": "Harrowsmith",
+      "file": "harrow.json",
+      "township": "Portland",
+      "county": "Frontenac",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.402411,
+      "lon": -76.679142
     },
     {
       "code": "HLCRST",
-      "name": "HLCRST",
-      "file": "hlcrst.json"
+      "name": "Hillcrest",
+      "file": "hlcrst.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Faraday"
     },
     {
       "code": "ISLSKY",
-      "name": "ISLSKY",
-      "file": "islsky.json"
+      "name": "Isle of Skye",
+      "file": "islsky.json",
+      "township": "Dundee",
+      "county": "Huntington",
+      "province": "QC",
+      "country": "Canada",
+      "lat": 45.053819,
+      "lon": -74.445503
     },
     {
       "code": "KENYON",
-      "name": "KENYON",
-      "file": "kenyon.json"
+      "name": "Kenyon Presbyterian",
+      "file": "kenyon.json",
+      "township": "Kenyon",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.3621,
+      "lon": -74.8193
     },
     {
       "code": "KHPN",
-      "name": "KHPN",
-      "file": "khpn.json"
+      "name": "Kirk Hill Pioneer",
+      "file": "khpn.json",
+      "township": "Lochiel Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.410987,
+      "lon": -74.655496
     },
     {
       "code": "KHUC",
-      "name": "KHUC",
-      "file": "khuc.json"
+      "name": "Kirk Hill United Church",
+      "file": "khuc.json",
+      "township": "Lochiel Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.410118,
+      "lon": -74.657989
     },
     {
       "code": "KINGSJ",
-      "name": "KINGSJ",
-      "file": "kingsj.json"
+      "name": "St. James Anglican",
+      "file": "kingsj.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Pittsburgh"
     },
     {
       "code": "LAMABL",
-      "name": "LAMABL",
-      "file": "lamabl.json"
+      "name": "L'amable United Church",
+      "file": "lamabl.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Faraday"
     },
     {
       "code": "LATMER",
-      "name": "LATMER",
-      "file": "latmer.json"
+      "name": "Latimer",
+      "file": "latmer.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Storrington"
     },
     {
       "code": "LAUGH",
-      "name": "LAUGH",
-      "file": "laugh.json"
+      "name": "McLaughlin",
+      "file": "laugh.json",
+      "township": "West Hawkesbury Township",
+      "county": "Prescott",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.48853,
+      "lon": -74.670991
     },
     {
       "code": "LGRC",
@@ -300,8 +532,14 @@
     },
     {
       "code": "LOCHAB",
-      "name": "LOCHAB",
-      "file": "lochab.json"
+      "name": "Lochaber Bay",
+      "file": "lochab.json",
+      "township": "Papineau Township",
+      "county": "Outaouais",
+      "province": "QC",
+      "country": "Canada",
+      "lat": 45.575865,
+      "lon": -75.309563
     },
     {
       "code": "LODI",
@@ -310,43 +548,79 @@
     },
     {
       "code": "MATHSN",
-      "name": "MATHSN",
-      "file": "mathsn.json"
+      "name": "Matheson Family",
+      "file": "mathsn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Perth"
     },
     {
       "code": "MAXVIL",
-      "name": "MAXVIL",
-      "file": "maxvil.json"
+      "name": "Maxville Presbyterian",
+      "file": "maxvil.json",
+      "township": "Kenyon",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.28269,
+      "lon": -74.85
     },
     {
       "code": "MCCONN",
-      "name": "MCCONN",
-      "file": "mcconn.json"
+      "name": "McConnell Burying Ground",
+      "file": "mcconn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Kingston"
     },
     {
       "code": "MCDERM",
-      "name": "MCDERM",
-      "file": "mcderm.json"
+      "name": "McDermid's",
+      "file": "mcderm.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh Township"
     },
     {
       "code": "MCMILN",
-      "name": "MCMILN",
-      "file": "mcmiln.json"
+      "name": "MacMillan Pioneer Burying Ground",
+      "file": "mcmiln.json",
+      "township": "Lancaster Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.25009,
+      "lon": -74.49926
     },
     {
       "code": "MCTOSH",
-      "name": "MCTOSH",
-      "file": "mctosh.json"
+      "name": "McIntosh Family",
+      "file": "mctosh.json",
+      "township": "Lochiel Township",
+      "county": "Glengarry",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.38339,
+      "lon": -74.61596
     },
     {
       "code": "MCVEGH",
-      "name": "MCVEGH",
-      "file": "mcvegh.json"
+      "name": "McVeigh",
+      "file": "mcvegh.json",
+      "township": "Bathurst",
+      "county": "Lanark",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.896858,
+      "lon": -76.413404
     },
     {
       "code": "MEEKS",
-      "name": "MEEKS",
-      "file": "meeks.json"
+      "name": "Meeks",
+      "file": "meeks.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Portland"
     },
     {
       "code": "MGAC",
@@ -365,8 +639,11 @@
     },
     {
       "code": "MURVAL",
-      "name": "MURVAL",
-      "file": "murval.json"
+      "name": "Murvale",
+      "file": "murval.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Portland"
     },
     {
       "code": "NAUC",
@@ -375,193 +652,328 @@
     },
     {
       "code": "NESLTN",
-      "name": "NESLTN",
-      "file": "nesltn.json"
+      "name": "Nestleton United",
+      "file": "nesltn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Cartwright"
     },
     {
       "code": "NLBPST",
-      "name": "NLBPST",
-      "file": "nlbpst.json"
+      "name": "North Lancaster Baptist",
+      "file": "nlbpst.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster Township"
     },
     {
       "code": "NORBCH",
-      "name": "NORBCH",
-      "file": "norbch.json"
+      "name": "North Branch",
+      "file": "norbch.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh Township"
     },
     {
       "code": "OLDCEM",
-      "name": "OLDCEM",
-      "file": "oldcem.json"
+      "name": "Old Cemetery",
+      "file": "oldcem.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster"
     },
     {
       "code": "OLDDAL",
-      "name": "OLDDAL",
-      "file": "olddal.json"
+      "name": "Old Dalhousie Mills",
+      "file": "olddal.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster Township"
     },
     {
       "code": "OLDFRT",
-      "name": "OLDFRT",
-      "file": "oldfrt.json"
+      "name": "Old Fort",
+      "file": "oldfrt.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Monteregie"
     },
     {
       "code": "OPINCN",
-      "name": "OPINCN",
-      "file": "opincn.json"
+      "name": "Opinicon",
+      "file": "opincn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Storrington"
     },
     {
       "code": "PBMONA",
-      "name": "PBMONA",
-      "file": "pbmona.json"
+      "name": "Precious Blood Monastery",
+      "file": "pbmona.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "PCDILY",
-      "name": "PCDILY",
-      "file": "pcdily.json"
+      "name": "Piccadilly",
+      "file": "pcdily.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Hinchinbrooke"
     },
     {
       "code": "PRESTN",
-      "name": "PRESTN",
-      "file": "prestn.json"
+      "name": "Preston City",
+      "file": "prestn.json",
+      "township": "Preston",
+      "county": "New London",
+      "province": "CT",
+      "country": "USA",
+      "lat": 41.531111,
+      "lon": -71.969167
     },
     {
       "code": "QUIGLY",
-      "name": "QUIGLY",
-      "file": "quigly.json"
+      "name": "Quigley's",
+      "file": "quigly.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "REBR01",
-      "name": "REBR01",
-      "file": "rebr01.json"
+      "name": "Christian",
+      "file": "rebr01.json",
+      "township": "Brudenell Township",
+      "county": "Renfrew",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.383681,
+      "lon": -77.429523
     },
     {
       "code": "REBR02",
-      "name": "REBR02",
-      "file": "rebr02.json"
+      "name": "Letterkenny Evangelical United Brethren",
+      "file": "rebr02.json",
+      "township": "Brudenell Township",
+      "county": "Renfrew",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.38302,
+      "lon": -77.43093
     },
     {
       "code": "REBR03",
-      "name": "REBR03",
-      "file": "rebr03.json"
+      "name": "Lyndoch Evangelical Lutheran",
+      "file": "rebr03.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Brudenell Township"
     },
     {
       "code": "REBR04",
-      "name": "REBR04",
-      "file": "rebr04.json"
+      "name": "Our Lady of Angels Catholic I",
+      "file": "rebr04.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Brudenell Township"
     },
     {
       "code": "REBR05",
-      "name": "REBR05",
-      "file": "rebr05.json"
+      "name": "Our Lady of Angels Catholic II",
+      "file": "rebr05.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Brudenell Township"
     },
     {
       "code": "REBR06",
-      "name": "REBR06",
-      "file": "rebr06.json"
+      "name": "Rosenthal Wesleyan",
+      "file": "rebr06.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Brudenell Township"
     },
     {
       "code": "REBR07",
-      "name": "REBR07",
-      "file": "rebr07.json"
+      "name": "St. Leonard's Anglican",
+      "file": "rebr07.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Brudenell Township"
     },
     {
       "code": "RELY01",
-      "name": "RELY01",
-      "file": "rely01.json"
+      "name": "Heaven's Little Acre",
+      "file": "rely01.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lyndoch Township"
     },
     {
       "code": "RELY02",
-      "name": "RELY02",
-      "file": "rely02.json"
+      "name": "Lyndoch Evangelical Baptist",
+      "file": "rely02.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lyndoch Township"
     },
     {
       "code": "RELY03",
-      "name": "RELY03",
-      "file": "rely03.json"
+      "name": "Lyndoch Evang. United Brethren",
+      "file": "rely03.json",
+      "township": "Lyndoch Township",
+      "county": "Renfrew",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.3475,
+      "lon": -77.313951
     },
     {
       "code": "RELY04",
-      "name": "RELY04",
-      "file": "rely04.json"
+      "name": "Our Saviour Evang. Lutheran",
+      "file": "rely04.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lyndoch Township"
     },
     {
       "code": "RELY05",
-      "name": "RELY05",
-      "file": "rely05.json"
+      "name": "Quadeville Pentecostal",
+      "file": "rely05.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lyndoch Township"
     },
     {
       "code": "REPRVT",
-      "name": "REPRVT",
-      "file": "reprvt.json"
+      "name": "Private Burials",
+      "file": "reprvt.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Renfrew Township"
     },
     {
       "code": "RERD01",
-      "name": "RERD01",
-      "file": "rerd01.json"
+      "name": "Canadian Martyr's I Catholic",
+      "file": "rerd01.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Radcliffe Township"
     },
     {
       "code": "RERD02",
-      "name": "RERD02",
-      "file": "rerd02.json"
+      "name": "Canadian Martyr's II Catholic",
+      "file": "rerd02.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Radcliffe Township"
     },
     {
       "code": "RERD03",
-      "name": "RERD03",
-      "file": "rerd03.json"
+      "name": "Combermere Methodist",
+      "file": "rerd03.json",
+      "township": "Radcliffe Township",
+      "county": "Renfrew",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.40012,
+      "lon": -77.58279
     },
     {
       "code": "RERD04",
-      "name": "RERD04",
-      "file": "rerd04.json"
+      "name": "St. Mary's Catholic",
+      "file": "rerd04.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Radcliffe Township"
     },
     {
       "code": "RERD05",
-      "name": "RERD05",
-      "file": "rerd05.json"
+      "name": "St. Paul's Anglican",
+      "file": "rerd05.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Radcliffe Township"
     },
     {
       "code": "RERG01",
-      "name": "RERG01",
-      "file": "rerg01.json"
+      "name": "Emmanuel United",
+      "file": "rerg01.json",
+      "township": "Raglan Township",
+      "county": "Renfrew",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.249811,
+      "lon": -77.86505
     },
     {
       "code": "RERG02",
-      "name": "RERG02",
-      "file": "rerg02.json"
+      "name": "First Lutheran",
+      "file": "rerg02.json",
+      "township": "Raglan Township",
+      "county": "Renfrew",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 45.3176,
+      "lon": -77.51109
     },
     {
       "code": "RERG03",
-      "name": "RERG03",
-      "file": "rerg03.json"
+      "name": "Palmer Rapids Wesleyan",
+      "file": "rerg03.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Raglan Township"
     },
     {
       "code": "RERG04",
-      "name": "RERG04",
-      "file": "rerg04.json"
+      "name": "St. Francis de Salle",
+      "file": "rerg04.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Raglan Township"
     },
     {
       "code": "RERG05",
-      "name": "RERG05",
-      "file": "rerg05.json"
+      "name": "St. Stephen's Lutheran",
+      "file": "rerg05.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Raglan Township"
     },
     {
       "code": "RNDCH",
-      "name": "RNDCH",
-      "file": "rndch.json"
+      "name": "Round Church",
+      "file": "rndch.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster"
     },
     {
       "code": "SANDHL",
-      "name": "SANDHL",
-      "file": "sandhl.json"
+      "name": "Sandy Hill",
+      "file": "sandhl.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "West Hawkesbury"
     },
     {
       "code": "SCOEUR",
-      "name": "SCOEUR",
-      "file": "scoeur.json"
+      "name": "Sacre Coeur",
+      "file": "scoeur.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "SCOTCH",
-      "name": "SCOTCH",
-      "file": "scotch.json"
+      "name": "Scotch Road",
+      "file": "scotch.json",
+      "province": "QC",
+      "country": "Canada",
+      "township": "Grenville"
     },
     {
       "code": "SDAC",
@@ -570,13 +982,19 @@
     },
     {
       "code": "SHIBLY",
-      "name": "SHIBLY",
-      "file": "shibly.json"
+      "name": "Shibley",
+      "file": "shibly.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Portland"
     },
     {
       "code": "SIENNA",
-      "name": "SIENNA",
-      "file": "sienna.json"
+      "name": "St. Catherine of Sienna R.C.",
+      "file": "sienna.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Kenyon"
     },
     {
       "code": "SJAC",
@@ -590,13 +1008,19 @@
     },
     {
       "code": "SMDLAS",
-      "name": "SMDLAS",
-      "file": "smdlas.json"
+      "name": "Ste. Marie de L'Assomption",
+      "file": "smdlas.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster Township"
     },
     {
       "code": "SMSCOT",
-      "name": "SMSCOT",
-      "file": "smscot.json"
+      "name": "St Margarets of Scotland R.C.",
+      "file": "smscot.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster Township"
     },
     {
       "code": "SMUW",
@@ -605,113 +1029,179 @@
     },
     {
       "code": "SNOOK",
-      "name": "SNOOK",
-      "file": "snook.json"
+      "name": "Snook Burying Ground",
+      "file": "snook.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Storrington"
     },
     {
       "code": "SPOON",
-      "name": "SPOON",
-      "file": "spoon.json"
+      "name": "Spooner",
+      "file": "spoon.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Storrington"
     },
     {
       "code": "STALRC",
-      "name": "STALRC",
-      "file": "stalrc.json"
+      "name": "St. Alexander's R.C.",
+      "file": "stalrc.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "STAN2N",
-      "name": "STAN2N",
-      "file": "stan2n.json"
+      "name": "St. Andrew's United",
+      "file": "stan2n.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster"
     },
     {
       "code": "STANCH",
-      "name": "STANCH",
-      "file": "stanch.json"
+      "name": "St. Andrew's United",
+      "file": "stanch.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Wollaston"
     },
     {
       "code": "STANDL",
-      "name": "STANDL",
-      "file": "standl.json"
+      "name": "St. Andrew's Presbyterian",
+      "file": "standl.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster"
     },
     {
       "code": "STANNE",
-      "name": "STANNE",
-      "file": "stanne.json"
+      "name": "Ste. Anne de Prescott R.C.",
+      "file": "stanne.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "East Hawkesbury Township"
     },
     {
       "code": "STANPS",
-      "name": "STANPS",
-      "file": "stanps.json"
+      "name": "St. Andrew's Presbyterian",
+      "file": "stanps.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburg"
     },
     {
       "code": "STANUC",
-      "name": "STANUC",
-      "file": "stanuc.json"
+      "name": "St. Andrew's United",
+      "file": "stanuc.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "North Lancaster Township"
     },
     {
       "code": "STANWT",
-      "name": "STANWT",
-      "file": "stanwt.json"
+      "name": "St. Andrew's West",
+      "file": "stanwt.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Cornwall Township"
     },
     {
       "code": "STCLAR",
-      "name": "STCLAR",
-      "file": "stclar.json"
+      "name": "Ste Claire d'Assise R.C.",
+      "file": "stclar.json",
+      "province": "QC",
+      "country": "Canada",
+      "township": "Riviere Beaudette"
     },
     {
       "code": "STCLMB",
-      "name": "STCLMB",
-      "file": "stclmb.json"
+      "name": "St. Columba Presbyterian",
+      "file": "stclmb.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "STFINN",
-      "name": "STFINN",
-      "file": "stfinn.json"
+      "name": "St. Finnan's R.C.",
+      "file": "stfinn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "STHMTN",
-      "name": "STHMTN",
-      "file": "sthmtn.json"
+      "name": "South Mountain Union",
+      "file": "sthmtn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Mountain Township"
     },
     {
       "code": "STJAME",
-      "name": "STJAME",
-      "file": "stjame.json"
+      "name": "St. James R.C.",
+      "file": "stjame.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Kenyon"
     },
     {
       "code": "STJOS",
-      "name": "STJOS",
-      "file": "stjos.json"
+      "name": "St. Joseph's R.C.",
+      "file": "stjos.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lancaster"
     },
     {
       "code": "STMTTR",
-      "name": "STMTTR",
-      "file": "stmttr.json"
+      "name": "St. Martin of Tours",
+      "file": "stmttr.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "STPLDL",
-      "name": "STPLDL",
-      "file": "stpldl.json"
+      "name": "St. Paul's R.C.",
+      "file": "stpldl.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Lochiel Township"
     },
     {
       "code": "STPMTN",
-      "name": "STPMTN",
-      "file": "stpmtn.json"
+      "name": "St.Peter's Anglican",
+      "file": "stpmtn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Mountain Township"
     },
     {
       "code": "STRAPH",
-      "name": "STRAPH",
-      "file": "straph.json"
+      "name": "St. Raphael's",
+      "file": "straph.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh Township"
     },
     {
       "code": "STWLRC",
-      "name": "STWLRC",
-      "file": "stwlrc.json"
+      "name": "St. William's R.C.",
+      "file": "stwlrc.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Charlottenburgh Township"
     },
     {
       "code": "SYDNHM",
-      "name": "SYDNHM",
-      "file": "sydnhm.json"
+      "name": "Sydenham",
+      "file": "sydnhm.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Loughborough"
     },
     {
       "code": "TACR",
@@ -720,13 +1210,22 @@
     },
     {
       "code": "TAYSID",
-      "name": "TAYSID",
-      "file": "taysid.json"
+      "name": "Tayside",
+      "file": "taysid.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Roxborough"
     },
     {
       "code": "TGWONK",
-      "name": "TGWONK",
-      "file": "tgwonk.json"
+      "name": "Old Taugwonk",
+      "file": "tgwonk.json",
+      "township": "Stonington",
+      "county": "New London",
+      "province": "CT",
+      "country": "USA",
+      "lat": 41.340556,
+      "lon": -71.939167
     },
     {
       "code": "THFC",
@@ -735,13 +1234,19 @@
     },
     {
       "code": "TYALLS",
-      "name": "TYALLS",
-      "file": "tyalls.json"
+      "name": "All Saints Anglican",
+      "file": "tyalls.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Tyendinaga"
     },
     {
       "code": "TYRYLC",
-      "name": "TYRYLC",
-      "file": "tyrylc.json"
+      "name": "Christ Church Royal Chapel",
+      "file": "tyrylc.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Tyendinaga"
     },
     {
       "code": "UCCA",
@@ -755,13 +1260,22 @@
     },
     {
       "code": "VANLUV",
-      "name": "VANLUV",
-      "file": "vanluv.json"
+      "name": "Van Luven",
+      "file": "vanluv.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Storrington"
     },
     {
       "code": "VERONA",
-      "name": "VERONA",
-      "file": "verona.json"
+      "name": "Verona",
+      "file": "verona.json",
+      "township": "Portland",
+      "county": "Frontenac",
+      "province": "ON",
+      "country": "Canada",
+      "lat": 44.482905,
+      "lon": -76.691004
     },
     {
       "code": "WECO",
@@ -770,23 +1284,38 @@
     },
     {
       "code": "WELLBN",
-      "name": "WELLBN",
-      "file": "wellbn.json"
+      "name": "Wellborn Burial Ground",
+      "file": "wellbn.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Kingston"
     },
     {
       "code": "WELSTD",
-      "name": "WELSTD",
-      "file": "welstd.json"
+      "name": "Wellstead",
+      "file": "welstd.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Kingston"
     },
     {
       "code": "WHTHAL",
-      "name": "WHTHAL",
-      "file": "whthal.json"
+      "name": "Old Whitehall Burying Ground",
+      "file": "whthal.json",
+      "township": "Mystic",
+      "county": "New London",
+      "province": "CT",
+      "country": "USA",
+      "lat": 41.377222,
+      "lon": -71.96
     },
     {
       "code": "WILMER",
-      "name": "WILMER",
-      "file": "wilmer.json"
+      "name": "Wilmer",
+      "file": "wilmer.json",
+      "province": "ON",
+      "country": "Canada",
+      "township": "Loughborough"
     },
     {
       "code": "WWPC",

@@ -329,8 +329,14 @@ def build_search_index(cemeteries, records):
     counts = {}
     for r in records:
         counts[r["code"]] = counts.get(r["code"], 0) + 1
+    titles = [cemetery_title(c) for c in manifest["cemeteries"]]
     for c in manifest["cemeteries"]:
         c["count"] = counts.get(c["code"], 0)
+        # Display forms, so the scripts don't each rebuild them. "label" is for
+        # lists and dropdowns: a name used twice gets its township added.
+        c["title"], c["place"] = cemetery_title(c), cemetery_place(c)
+        c["label"] = (f'{c["title"]} ({c["place"].split(",")[0]})' if titles.count(c["title"]) > 1
+                      else c["title"])
     manifest["searchVersion"] = sha.hexdigest()[:10]
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sizes = sorted(f.stat().st_size for f in out_dir.glob("*.json") if f.name != "surnames.json")
@@ -394,13 +400,15 @@ def load_records():
     for c in cemeteries:
         data = json.loads((SRC / "data" / c["file"]).read_text(encoding="utf-8"))
         for r in data["records"]:
-            records.append({**r, "code": c["code"], "cemetery": c["name"],
-                            "location": c.get("location", ""), "uid": f"{c['code']}-{r['id']}"})
+            records.append({**r, "code": c["code"], "cemetery": cemetery_title(c),
+                            "place": cemetery_place(c), "region": c.get("province") or "ON",
+                            "country_code": "US" if c.get("country") == "USA" else "CA",
+                            "uid": f"{c['code']}-{r['id']}"})
     return cemeteries, records
 
 
 def record_description(r, recent):
-    place = f"{r['cemetery']} Cemetery, {r['location'] + ', ' if r['location'] else ''}Ontario"
+    place = f"{r['cemetery']}, {r['place']}"
     text = f"Burial record for {full_name(r)} ({life_span(r)}), {place}."
     if r.get("memo") and not recent:
         text += f" {r['memo']}"
@@ -424,11 +432,11 @@ def record_data(r, url, title, recent):
     if r.get("memo") and not recent:
         person["description"] = r["memo"]
 
-    locality = (r["location"] or r["cemetery"]).split(",")[0].strip()
+    locality = r["place"].split(",")[0].strip()
     cemetery = {"@type": "Cemetery", "@id": f"{BASE}/cemeteries/{r['code']}.html#cemetery",
-                "name": f"{r['cemetery']} Cemetery", "url": f"{BASE}/cemeteries/{r['code']}.html",
+                "name": r["cemetery"], "url": f"{BASE}/cemeteries/{r['code']}.html",
                 "address": {"@type": "PostalAddress", "addressLocality": locality,
-                            "addressRegion": "ON", "addressCountry": "CA"}}
+                            "addressRegion": r["region"], "addressCountry": r["country_code"]}}
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -457,10 +465,10 @@ def record_main(r, others):
         items = "".join(f'<li><a href="{esc(o["uid"])}.html">{esc(full_name(o))}</a>'
                         f'<span class="muted">{esc(short_span(o))}</span></li>' for o in others)
         stone = f'<section class="record-panel"><h2>On the same stone or plot</h2><ul class="stone-list">{items}</ul></section>'
-    place = f"{r['location']}, Ontario" if r["location"] else "Ontario"
+    place = r["place"]
     url = page_url(f"records/{r['uid']}.html")
     plot_text = ", ".join(plot_parts(r))
-    cite = (f"CemSearch, {r['cemetery']} Cemetery ({place}), burial record for {full_name(r)} "
+    cite = (f"CemSearch, {r['cemetery']} ({place}), burial record for {full_name(r)} "
             f"({life_span(r)}){', ' + plot_text if plot_text else ''}. {url}.")
     accessed = f"{MONTHS_LONG[TODAY.month - 1]} {TODAY.day}, {TODAY.year}"
     maiden = f'<p class="record-banner-sub">Née {esc(r["maiden"])}</p>' if r.get("maiden") else ""
@@ -474,7 +482,7 @@ def record_main(r, others):
           <a href="../search.html" id="crumb-search">Search Records</a> <span aria-hidden="true">/</span>
           <span>{name}</span>
         </nav>
-        <p class="eyebrow">{esc(r["cemetery"])} Cemetery</p>
+        <p class="eyebrow">{esc(r["cemetery"])}</p>
         <h1>{name}</h1>
         <p class="record-banner-dates">{esc(life_span(r))}</p>
         {maiden}
@@ -503,7 +511,7 @@ def record_main(r, others):
         <aside class="record-side">
           <section class="aside-card">
             <p class="eyebrow">Burial Location</p>
-            <h2 class="side-title">{esc(r["cemetery"])} Cemetery</h2>
+            <h2 class="side-title">{esc(r["cemetery"])}</h2>
             <p class="muted">{esc(place)}</p>
             <dl class="glance glance-compact">{plot}</dl>
             <a class="btn btn-primary btn-block" href="../search.html?cemetery={code}">Search this cemetery</a>
@@ -555,7 +563,7 @@ def build_record_pages(records):
     for r in records:
         recent = is_recent(r)
         path = f"records/{r['uid']}.html"
-        title = f"{full_name(r)} ({life_span(r)}) | {r['cemetery']} Cemetery | CemSearch"
+        title = f"{full_name(r)} ({life_span(r)}) | {r['cemetery']} | CemSearch"
         desc = record_description(r, recent)
         others = [o for o in by_stone.get(stone_key(r), []) if o is not r]
 
@@ -586,18 +594,33 @@ def long_date(iso):
     return f"{MONTHS_LONG[m - 1]} {d}, {y}"
 
 
+REGIONS = {"ON": "Ontario", "QC": "Quebec", "CT": "Connecticut"}
+NOT_CEMETERY = re.compile(r"\b(cemetery|burying ground|burial ground|burials)\b", re.I)
+
+
+def cemetery_title(c):
+    """"Canton Cemetery"; names that already say what they are stay as they are
+    ("Old Whitehall Burying Ground")."""
+    return c["name"] if NOT_CEMETERY.search(c["name"]) else f"{c['name']} Cemetery"
+
+
 def cemetery_place(c):
+    """"Hope Township, Northumberland County, Ontario"; outside Canada the
+    country is added ("Mystic, New London, Connecticut, USA")."""
     parts = [c.get("township"), c.get("county")] if c.get("township") else [c.get("location")]
-    return ", ".join([p for p in parts if p] + ["Ontario"])
+    region = REGIONS.get(c.get("province") or "ON", c.get("province"))
+    country = c.get("country") if c.get("country") not in (None, "Canada") else None
+    return ", ".join(p for p in parts + [region, country] if p)
 
 
 def cemetery_data(c, url, count):
     data = {"@context": "https://schema.org", "@type": "Cemetery", "@id": f"{url}#cemetery",
-            "name": f"{c['name']} Cemetery", "url": url,
-            "address": {"@type": "PostalAddress", "addressLocality": (c.get("location") or c["name"]).split(",")[0].strip(),
-                        "addressRegion": "ON", "addressCountry": "CA"},
+            "name": cemetery_title(c), "url": url,
+            "address": {"@type": "PostalAddress", "addressLocality": cemetery_place(c).split(",")[0].strip(),
+                        "addressRegion": c.get("province") or "ON",
+                        "addressCountry": "US" if c.get("country") == "USA" else "CA"},
             "containedInPlace": {"@type": "AdministrativeArea",
-                                 "name": cemetery_place(c).replace(", Ontario", "") + ", Ontario, Canada"}}
+                                 "name": cemetery_place(c) + ("" if c.get("country") == "USA" else ", Canada")}}
     if c.get("lat") is not None:
         data["geo"] = {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}
     if c.get("history"):
@@ -606,7 +629,7 @@ def cemetery_data(c, url, count):
 
 
 def cemetery_main(c, count):
-    name = esc(f"{c['name']} Cemetery")
+    name = esc(cemetery_title(c))
     code = esc(c["code"])
     status = "Active" if c.get("active") else ("Inactive" if c.get("active") is False else "")
     lede_bits = [f"{'An active' if c.get('active') else 'A'} cemetery"]
@@ -659,7 +682,7 @@ def cemetery_main(c, count):
           <a href="../cemeteries.html">Cemeteries</a> <span aria-hidden="true">/</span>
           <span>{name}</span>
         </nav>
-        <p class="eyebrow">{esc(c.get("township") or c.get("location") or "Ontario")}</p>
+        <p class="eyebrow">{esc(c.get("township") or c.get("location") or cemetery_place(c))}</p>
         <h1>{name}</h1>
         <p class="page-lede">{lede}</p>
       </div>
@@ -704,8 +727,8 @@ def build_cemetery_pages(cemeteries, records):
     for c in cemeteries:
         path = f"cemeteries/{c['code']}.html"
         count = counts.get(c["code"], 0)
-        title = f"{c['name']} Cemetery, {cemetery_place(c)} | CemSearch"
-        desc = (f"{c['name']} Cemetery in {cemetery_place(c)}: location, map, history, and "
+        title = f"{cemetery_title(c)}, {cemetery_place(c)} | CemSearch"
+        desc = (f"{cemetery_title(c)} in {cemetery_place(c)}: location, map, history, and "
                 f"{count:,} searchable burial records.")
         page = set_title(head, title, desc)
         page = add_head(page, seo_tags(title, desc, path, data=cemetery_data(c, page_url(path), count)))
@@ -802,16 +825,16 @@ Sitemap: {BASE}/sitemap.xml
 
 
 def build_llms(cemeteries, total, indexed):
-    cem_links = "\n".join(f"  - [{c['name']} Cemetery]({BASE}/cemeteries/{c['code']}.html): location, "
+    cem_links = "\n".join(f"  - [{cemetery_title(c)}]({BASE}/cemeteries/{c['code']}.html): location, "
                           f"map, history and who compiled the records" for c in cemeteries)
-    names = ", ".join(f"{c['name']} Cemetery ({c.get('location', 'Ontario')})" for c in cemeteries)
+    names = ", ".join(f"{cemetery_title(c)} ({cemetery_place(c)})" for c in cemeteries)
     text = f"""# CemSearch
 
 > CemSearch ("In Search of our Roots") is a free, volunteer-built genealogy database of cemetery and burial records for south-central Ontario, Canada: north to Haliburton, east to the Quebec border, and west to Bowmanville. The project began in the late 1990s and documents 960 cemeteries in 27 counties.
 
 The collection is being moved to this site one cemetery at a time. Searchable here now: {names}, with {total:,} burial records.
 
-Each burial record has its own page at `{BASE}/records/<CEMETERY>-<id>.html`, for example {BASE}/records/CANTON-94.html. A record page gives the person's name, maiden name, birth and death dates, age, burial location (section, row, plot, stone), notes, and others on the same stone, with schema.org Person data. All indexable records are listed in the sitemap, so there is no need to crawl or query the search page.
+Each burial record has its own page at `{BASE}/records/<CEMETERY>-<id>.html`, for example {BASE}/records/CANTON-104-0.html. Old cemsearch.ca links (`/burial/?pid=CANTON104^0`) forward to these pages. A record page gives the person's name, maiden name, birth and death dates, age, burial location (section, row, plot, stone), notes, and others on the same stone, with schema.org Person data. All indexable records are listed in the sitemap, so there is no need to crawl or query the search page.
 
 Records of recent deaths (the last {CFG.get("recent_years", 25)} years) are not listed for search engines or AI tools, out of respect for living family members. Neither are records with no recorded death date.
 

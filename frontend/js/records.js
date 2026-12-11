@@ -122,7 +122,7 @@ window.CemRecords = (() => {
   // One cemetery's records, each tagged with its cemetery and site-wide uid.
   function loadCemetery(c) {
     return getJson(`data/${c.file}`).then(d => d.records.map(r =>
-      ({ ...r, code: c.code, cemetery: c.name, location: c.location, uid: `${c.code}-${r.id}` })));
+      ({ ...r, code: c.code, cemetery: c.title, place: c.place, uid: `${c.code}-${r.id}` })));
   }
 
   // Just the records of the cemetery a uid belongs to.

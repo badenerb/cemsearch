@@ -89,8 +89,8 @@
 
   async function load() {
     cemeteries = await loadManifest();
-    for (const c of cemeteries.slice().sort((a, b) => a.name.localeCompare(b.name, 'en-CA'))) {
-      els.cemetery.append(el('option', { value: c.code, textContent: c.name }));
+    for (const c of cemeteries.slice().sort((a, b) => a.label.localeCompare(b.label, 'en-CA'))) {
+      els.cemetery.append(el('option', { value: c.code, textContent: c.label }));
     }
     const n = cemeteries.reduce((sum, c) => sum + (c.count || 0), 0).toLocaleString('en-CA');
     const k = cemeteries.length;
@@ -106,7 +106,7 @@
   const byCode = code => cemeteries.find(c => c.code === code);
   const tag = r => {
     const c = byCode(r.code) || {};
-    return { ...r, cemetery: c.name || r.code, location: c.location || '', uid: `${r.code}-${r.id}` };
+    return { ...r, cemetery: c.title || r.code, place: c.place || '', uid: `${r.code}-${r.id}` };
   };
   const groupRecords = key => once(`g:${key}`, () =>
     loadSearchFile(key).then(d => (d ? d.records.map(tag) : [])));
@@ -310,7 +310,7 @@
   /* ---------- Quick view ---------- */
 
   function openRecord(r) {
-    $('record-cemetery').textContent = `${r.cemetery} Cemetery`;
+    $('record-cemetery').textContent = r.cemetery;
     $('record-name').textContent = fullName(r);
     $('record-name').dataset.uid = r.uid;
     $('record-dates').textContent = lifeSpan(r);
@@ -420,7 +420,7 @@
     else if (q.cemetery) {
       // From a "Search this cemetery" link: the cemetery is chosen; ask for a name.
       const c = byCode(q.cemetery);
-      if (c) els.status.textContent = `Enter a last name to search ${c.name} Cemetery.`;
+      if (c) els.status.textContent = `Enter a last name to search ${c.label}.`;
       form.elements.last.focus();
     }
 

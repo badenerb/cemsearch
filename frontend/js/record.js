@@ -62,7 +62,7 @@
     const accessed = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
     const place = plotParts(r).join(', ');
     const url = new URL(recordUrl(r), location.href).href;
-    return `CemSearch, ${r.cemetery} Cemetery (${r.location ? `${r.location}, ` : ''}Ontario), ` +
+    return `CemSearch, ${r.cemetery} (${r.place}), ` +
       `burial record for ${fullName(r)} (${lifeSpan(r)})${place ? `, ${place}` : ''}. ${url}. Accessed ${accessed}.`;
   }
 
@@ -71,7 +71,7 @@
     document.title = `${name} | CemSearch`;
     $('crumb-name').textContent = name;
     $('rec-correct').href = `contact.html?record=${encodeURIComponent(r.uid)}#report`;
-    $('rec-cemetery').textContent = `${r.cemetery} Cemetery`;
+    $('rec-cemetery').textContent = r.cemetery;
     $('rec-name').textContent = name;
     $('rec-dates').textContent = lifeSpan(r);
     $('rec-sub').textContent = r.maiden ? `Née ${r.maiden}` : '';
@@ -91,8 +91,8 @@
         el('a', { href: recordUrl(o), textContent: fullName(o) }),
         el('span', { className: 'muted', textContent: shortSpan(o) }))));
 
-    $('rec-cem-name').textContent = `${r.cemetery} Cemetery`;
-    $('rec-cem-place').textContent = r.location ? `${r.location}, Ontario` : 'Ontario';
+    $('rec-cem-name').textContent = r.cemetery;
+    $('rec-cem-place').textContent = r.place;
     const plot = [['Section', r.section], ['Row', r.row], ['Plot', r.plot], ['Stone', r.stone]].filter(([, v]) => v);
     $('rec-plot').replaceChildren(...plot.map(([k, v]) =>
       el('div', {}, el('dt', { textContent: v }), el('dd', { textContent: k }))));
