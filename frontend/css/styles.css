@@ -853,17 +853,6 @@ kbd {
 }
 .record-foot p { margin: 0; font-size: var(--text-sm); }
 
-@media print {
-  .site-header, .site-footer, .record-actions, .breadcrumb, .record-side .btn,
-  .cite-card .btn, .skip-link { display: none !important; }
-  body { background: #fff; }
-  .page-banner { background: none; color: #000; padding: 0 0 var(--space-2); }
-  .page-banner::after, .hero::after, .banner-flowers { display: none; }
-  .page-banner h1, .record-banner-dates, .page-banner .eyebrow { color: #000; }
-  .record-layout { grid-template-columns: 1fr; padding: 0; gap: var(--space-2); }
-  .record-side { position: static; }
-  .record-panel, .aside-card { break-inside: avoid; }
-}
 
 /* ==========================================================================
    Search page
@@ -1138,4 +1127,65 @@ kbd {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  /* Last in the file so it outranks the narrow-screen rules.
+     A record (or cemetery page) on one sheet of paper: no site navigation,
+     no buttons, no boxes or shading, names in plain black, and a small
+     CemSearch line at the top so the page says where it came from. */
+  @page { margin: 14mm 16mm; }
+  html { font-size: 10pt; }
+  body { background: #fff; color: #000; }
+  body::before {
+    content: "CemSearch \2014  Cemetery and burial records for south-central Ontario";
+    display: block; padding-bottom: 4pt; margin-bottom: 10pt;
+    border-bottom: 1px solid #999; font: 600 8.5pt var(--font-sans); letter-spacing: .02em; color: #444;
+  }
+  .site-header, .site-footer, .record-actions, .breadcrumb, .skip-link,
+  .record-side .btn, .cite-card .btn, .aside-card .btn, .aside-card .btn-text,
+  .page-banner::after, .hero::after, .banner-flowers, iframe, .map-frame, .map-links { display: none !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+
+  .page-banner, .record-banner { background: none; color: #000; padding: 0 0 8pt; }
+  .page-banner h1, .record-banner-dates, .page-banner .eyebrow, .page-lede { color: #000; }
+  .page-banner h1 { font-size: 20pt; margin-bottom: 2pt; }
+  .container, .record-layout, .prose-layout { padding-left: 0; padding-right: 0; max-width: none; }
+
+  .record-layout { display: block; }
+  .record-main, .record-side { padding: 0; margin: 0; }
+  .record-panel, .aside-card {
+    border: 0; border-radius: 0; background: none; box-shadow: none;
+    padding: 0 !important; margin: 0 0 10pt; break-inside: avoid;
+  }
+  .record-panel h2, .side-title, .aside-card .eyebrow {
+    font-size: 11pt; margin: 0 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #bbb; color: #000;
+  }
+  .aside-card .eyebrow { font: 700 11pt var(--font-serif); letter-spacing: 0; text-transform: none; }
+  .record-panel .record-fields-page { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12pt; }
+  .record-fields > div, .glance > div, .glance-compact > div:nth-child(2), .stone-list li { border-color: #ddd; padding: 2pt 0; }
+  .record-fields dt { color: #555; }
+  .record-note { background: none; padding: 0; margin: 0 0 3pt; }
+  .stone-list a { font-weight: 600; }
+  .stone-list .muted, .muted { color: #444; }
+  .record-side { position: static; }
+  .side-title { border: 0; padding: 0; }
+  .glance-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12pt; }
+  .glance { margin: 0; }
+  .aside-card .glance > div { padding: 2pt 0; }
+  .glance dt { font-size: 11pt; }
+  .glance dd { margin: 0; }
+  .cite-text { background: none; border: 0; border-left: 2px solid #999; padding: 0 0 0 8pt; color: #000; }
+  /* Cemetery pages: full width, "At a glance" first as a compact row, and
+     no map or Google Maps links. */
+  .prose-layout { display: flex; flex-direction: column; gap: 10pt; padding-top: 0; padding-bottom: 0; }
+  .prose-aside { position: static; order: -1; width: auto; max-width: none; }
+  .prose { max-width: none; }
+  .prose section { padding-bottom: 0; margin-bottom: 10pt; border: 0; break-inside: avoid; }
+  .prose h2 { font-size: 13pt; margin: 0 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #bbb; }
+  .prose p { margin: 0 0 6pt; }
+  .cem-map, .cem-map-links { display: none !important; }
+  .cem-coords { margin: 4pt 0 0; }
+  .prose-aside .glance { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 12pt; }
+  .page-lede { font-size: 11pt; }
 }
