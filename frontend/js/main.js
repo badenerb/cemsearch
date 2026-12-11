@@ -137,7 +137,7 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
   const PUSH = 5.5;         // deg/s of swing per (px/ms)² per ms, at the pointer
   const MAX_SPEED = 2.5;    // px/ms: a flick counts no more than this
   const STIFFNESS = 38;     // spring back toward upright
-  const DAMPING = 4.6;      // how quickly the swaying dies down
+  const DAMPING = 1.2;      // how quickly the swaying dies down (lower = sways longer; ~9 s)
   const MAX_LEAN = 28;      // degrees
   const breezy = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) ' +
                             'and (prefers-reduced-motion: no-preference)');
