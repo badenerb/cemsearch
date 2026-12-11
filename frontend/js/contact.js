@@ -124,7 +124,7 @@
       Object.assign(document.createElement('option'), { value: `${c.name} Cemetery` })));
 
     const uid = params.get('record') || '';
-    if (/^[A-Z0-9_]+-\d+$/i.test(uid)) {
+    if (/^[A-Z0-9_]+-[A-Z0-9@_]+-\d+$/i.test(uid)) {
       const { cemetery, records } = await loadForUid(uid);
       const r = records.find(x => x.uid === uid);
       if (!r) return;

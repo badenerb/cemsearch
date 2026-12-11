@@ -117,9 +117,10 @@ window.CemRecords = (() => {
     return { cemeteries, records: lists.flat() };
   }
 
-  // Just the records of the cemetery a uid belongs to (uid = CODE-id).
+  // Just the records of the cemetery a uid belongs to.
   async function loadForUid(uid) {
-    const code = uid.slice(0, uid.lastIndexOf('-'));
+    // uid = CODE-stone-n (CANTON-163-1); cemetery codes never contain a hyphen.
+    const code = uid.slice(0, uid.indexOf('-'));
     const cemeteries = await loadManifest();
     const cemetery = cemeteries.find(c => c.code === code);
     if (!cemetery) return { cemetery: null, records: [] };

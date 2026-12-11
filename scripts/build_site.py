@@ -240,14 +240,39 @@ REDIRECT = """<!DOCTYPE html>
   <meta name="robots" content="noindex">
   <title>Burial Record | CemSearch</title>
   <script>
-    // Old address (record.html?id=CODE-id): forward to the record's own page.
+    // Old address (record.html?id=CODE-stone-n): forward to the record's own page.
     (() => {
       const id = new URLSearchParams(location.search).get('id') || '';
-      location.replace(/^[A-Za-z0-9_]+-\\d+$/.test(id) ? `records/${id}.html` : 'search.html');
+      location.replace(/^[A-Za-z0-9_]+-[A-Za-z0-9@_]+-\\d+$/.test(id) ? `records/${id}.html` : 'search.html');
     })();
   </script>
 </head>
 <body><p><a href="search.html">Search the records</a></p></body>
+</html>
+"""
+
+
+# Old cemsearch.ca record links (burial/?pid=CANTON163^1) forward to the new
+# record pages (records/CANTON-163-1.html). The old ID runs the cemetery code
+# straight into the stone number, so it is split on the longest known code.
+OLD_LINK = """<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Burial Record | CemSearch</title>
+  <script>
+    (() => {
+      const codes = __CODES__;
+      const pid = (new URLSearchParams(location.search).get('pid') || '').trim().replace(/;$/, '');
+      const m = pid.match(/^(.+)\\^(\\d+)$/);
+      const code = m && codes.filter(c => m[1].toUpperCase().startsWith(c)).sort((a, b) => b.length - a.length)[0];
+      const stone = code && m[1].slice(code.length).replace(/[^A-Za-z0-9@]/g, '_');
+      location.replace(stone ? `../records/${code}-${stone}-${m[2]}.html` : '../search.html');
+    })();
+  </script>
+</head>
+<body><p><a href="../search.html">Search the records</a></p></body>
 </html>
 """
 
@@ -766,6 +791,9 @@ def main():
     cemeteries, records = load_records()
     indexed = build_record_pages(records)
     cem_pages = build_cemetery_pages(cemeteries, records)
+    (OUT / "burial").mkdir(exist_ok=True)
+    (OUT / "burial" / "index.html").write_text(
+        OLD_LINK.replace("__CODES__", json.dumps(sorted(c["code"].upper() for c in cemeteries))), encoding="utf-8")
     build_404()
     n_urls = build_sitemaps(cem_pages + indexed)
     build_robots()

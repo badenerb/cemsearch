@@ -56,6 +56,12 @@ def redact(memo):
     return re.sub(r"\s{2,}", " ", memo).strip()
 
 
+def url_safe(stone):
+    """A stone number as it appears in a page address: letters, digits and @
+    (e.g. 113A, RS1, @1019) are kept; anything else becomes _."""
+    return re.sub(r"[^A-Za-z0-9@]", "_", stone) or "_"
+
+
 def clean_date(value):
     """Return YYYYMMDD with '?' for unknown digits (e.g. '1833????').
 
@@ -93,12 +99,19 @@ def convert(dbf_path):
     table = DBF(dbf_path, encoding="cp1252", char_decode_errors="replace")
     records, skipped_living, meta = [], 0, {}
 
-    # A record's id is its row number in the .DBF, so a record keeps the same
-    # page address even when the rules for leaving records out change.
-    for row_no, row in enumerate(table, start=1):
+    # A record's id matches the old cemsearch.ca person ID: the stone number
+    # and the person's position on that stone, counting from 0 in file order
+    # (CANTON163^1 is the second person on stone 163). Everyone counts,
+    # including people left out below, so the numbers match the old site and
+    # old links can be forwarded. Stored as "163-1"; the page is CANTON-163-1.
+    on_stone = {}
+    for row in table:
         if clean(row["STONE_NO"]) == "_INFO_":
             meta = {"name": clean(row["GIVEN"]), "code": clean(row["FILE_NO"])}
             continue
+        stone_no = clean(row["STONE_NO"])
+        position = on_stone.get(stone_no, 0)
+        on_stone[stone_no] = position + 1
         died = clean_date(row["DIED"])
         if not died and clean(row["BURIED"]) != "Y":
             skipped_living += 1
@@ -106,7 +119,7 @@ def convert(dbf_path):
 
         surname, given = clean(row["SURNAME"]), clean(row["GIVEN"])
         rec = {
-            "id": row_no,
+            "id": f"{url_safe(stone_no)}-{position}",
             "surname": surname,
             "given": given,
             "maiden": clean(row["MAIDEN"]),
@@ -139,6 +152,11 @@ def main():
 
     # Report how often the stored codes differ from standard Soundex.
     mismatches = [r for r in records if r.get("surname") and r.get("sdx") != soundex(r["surname"])]
+
+    ids = [r["id"] for r in records]
+    if len(ids) != len(set(ids)):
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        sys.exit(f"{src.name}: two records would share a page address: {', '.join(dupes)}")
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     payload = {"cemetery": meta.get("name") or src.stem.title(), "code": meta.get("code", src.stem),

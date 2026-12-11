@@ -110,7 +110,7 @@
   $('rec-print').addEventListener('click', () => window.print());
   setBackLink();
 
-  if (!/^.+-\d+$/.test(uid)) { notFound(); return; }
+  if (!/^[A-Za-z0-9_]+-[A-Za-z0-9@_]+-\d+$/.test(uid)) { notFound(); return; }
   loadForUid(uid)
     .then(({ records }) => {
       const r = records.find(x => x.uid === uid);
