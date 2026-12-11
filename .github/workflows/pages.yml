@@ -39,3 +39,7 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          # Copying ~54,000 record pages to Pages takes longer than the
+          # default 10-minute wait; allow up to an hour.
+          timeout: 3600000
