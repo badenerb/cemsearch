@@ -26,6 +26,7 @@ Crawling policy:
 Standard library only, so it runs on any Python 3.9+ (including GitHub Actions).
 """
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -741,6 +742,32 @@ When citing a record, please link to its record page. Each page includes a sugge
 
 
 # ---------------------------------------------------------------------------
+# Cache busting
+# ---------------------------------------------------------------------------
+
+ASSET_REF = re.compile(r'((?:href|src)="[^"]*?)((?:css|js)/[\w.-]+\.(?:css|js))"')
+
+
+def version_assets():
+    """Add ?v=<content hash> to stylesheet and script links in every page, so
+    browsers fetch a changed file at once instead of mixing a new page with
+    an old cached stylesheet."""
+    hashes = {}
+    for f in list(OUT.glob("css/*.css")) + list(OUT.glob("js/*.js")):
+        hashes[f.relative_to(OUT).as_posix()] = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+
+    def tag(m):
+        h = hashes.get(m.group(2))
+        return f'{m.group(1)}{m.group(2)}?v={h}"' if h else m.group(0)
+
+    for page in OUT.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new = ASSET_REF.sub(tag, text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
 
 def main():
     if OUT.exists():
@@ -755,6 +782,7 @@ def main():
     n_urls = build_sitemaps(cem_pages + indexed)
     build_robots()
     build_llms(cemeteries, len(records), indexed)
+    version_assets()
 
     print(f"Built {OUT.relative_to(ROOT)}/ for {BASE} ({'indexable' if INDEXABLE else 'preview: noindex'})")
     print(f"  {len(records)} record pages; {len(records) - len(indexed)} recent (deaths since "

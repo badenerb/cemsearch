@@ -659,9 +659,9 @@ kbd {
 .contact-card p, .contact-help p, .contact-help li { color: var(--c-ink-soft); }
 .contact-email { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .contact-email .btn { font-size: 1.05rem; overflow-wrap: anywhere; }
-.contact-email .js-copy-email { display: inline-flex; align-items: center; gap: .5rem; }
+.contact-email .js-copy-email { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; overflow-wrap: normal; }
 .contact-email .js-copy-email[hidden] { display: none; }
-.btn-icon { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-icon { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .copy-status { flex-basis: 100%; min-height: 1.4em; font-size: .9rem; color: var(--c-muted); }
 .contact-help { padding-top: .5rem; }
 
