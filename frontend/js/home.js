@@ -122,8 +122,21 @@
   let done = false;                           // the visitor has used the field
   // Start from the name already showing ("Henwood") and erase it straight
   // away, so the motion begins as the page loads; then type the next name.
-  let name, shown, phase, blinks;
+  // After that the names come in random order: each round types every name
+  // once, freshly shuffled, never the same name twice in a row.
+  let name, shown, phase, blinks, bag = [];
   const reset = () => { name = 0; shown = NAMES[0].length; phase = 'erase'; blinks = 0; };
+  function nextName(current) {
+    if (!bag.length) {
+      bag = NAMES.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) {   // Fisher-Yates shuffle
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+      if (bag[0] === current) bag.push(bag.shift());   // don't repeat the name just shown
+    }
+    return bag.shift();
+  }
   reset();
 
   const active = () => !done && wanted.matches && onScreen && !document.hidden;
@@ -148,7 +161,7 @@
       shown -= 1;
       input.placeholder = PREFIX + word.slice(0, shown) + CARET;
       delay = 45;
-      if (shown === 0) { phase = 'type'; name = (name + 1) % NAMES.length; delay = 450; }
+      if (shown === 0) { phase = 'type'; name = nextName(name); delay = 450; }
     }
     timer = setTimeout(step, delay);
   }
