@@ -112,10 +112,13 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
  * .page-banner::after: a 240 x 70 tile shown 480px wide on the homepage and
  * 330 x 48 on other pages, centred). This draws a matching layer of flower
  * silhouettes at the stones' feet and in the gaps between them, as an inline
- * SVG so each flower can bend from its base. On computers a breeze passes
- * through every few seconds, left to right; on phones and tablets, and for
- * anyone who asks their device for less motion, the flowers stand still
- * (styles.css, .banner-flowers).
+ * SVG so each flower can bend from its base.
+ *
+ * On computers the mouse is the breeze: moving it over a banner pushes the
+ * flowers near it away from the pointer, harder the faster it moves and the
+ * closer they are, and each springs back and settles like a stem. Nothing
+ * runs while the flowers are still. On phones and tablets, and for anyone
+ * who asks their device for less motion, the flowers stand still.
  */
 (() => {
   const SVG = 'http://www.w3.org/2000/svg';
@@ -127,7 +130,17 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
     [125, 14, -1, 'd', 1.2], [141, 7, 0.5, 'b', 0.7], [161, 11, 1.5, 'd', 1.0], [197, 13, -1, 't', 1.1],
     [218, 6, 0, 'b', 0.6], [236, 10, 1, 'd', 0.9],
   ];
-  const GUST_CROSSING = 2.4;   // seconds for the breeze to cross the banner
+  // Breeze from the mouse.
+  const REACH = 170;        // px: how far from the pointer flowers feel it
+  // Push = PUSH x speed² x time, so a quick sweep blows much harder than a
+  // slow drift, and mice that report movement more often don't blow harder.
+  const PUSH = 5.5;         // deg/s of swing per (px/ms)² per ms, at the pointer
+  const MAX_SPEED = 2.5;    // px/ms: a flick counts no more than this
+  const STIFFNESS = 38;     // spring back toward upright
+  const DAMPING = 4.6;      // how quickly the swaying dies down
+  const MAX_LEAN = 28;      // degrees
+  const breezy = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) ' +
+                            'and (prefers-reduced-motion: no-preference)');
 
   const el = (name, attrs) => {
     const n = document.createElementNS(SVG, name);
@@ -136,11 +149,9 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
   };
 
   // One flower, base at (x, ground), in pixels; s = pixels per unit of size.
-  function flower(x, ground, s, [, h, lean, kind, amp], delay) {
+  function flower(x, ground, s, [, h, lean, kind]) {
     const g = el('g', { class: 'bf-flower' });
     g.style.transformOrigin = `${x}px ${ground}px`;
-    g.style.setProperty('--amp', amp);
-    g.style.animationDelay = `${delay.toFixed(2)}s`;
     const top = [x + lean * s, ground - h * s];
     g.append(el('path', {
       class: 'bf-stem', d: `M${x} ${ground}Q${x + lean * s * 0.2} ${ground - h * s * 0.55} ${top[0]} ${top[1]}`,
@@ -173,6 +184,9 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
     return g;
   }
 
+  // Every flower drawn: its element, base, height, sway size, angle and spin.
+  let plants = [];
+
   function draw(banner) {
     const hero = banner.classList.contains('hero');
     const tileW = hero ? 480 : 330, height = hero ? 70 : 48;
@@ -190,16 +204,85 @@ document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date(
       for (const p of PLANTS) {
         const x = origin + k * tileW + p[0] * sx;
         if (x < -10 || x > width + 10) continue;
-        svg.append(flower(x, ground, size, p, (x / width) * GUST_CROSSING));
+        const g = flower(x, ground, size, p);
+        svg.append(g);
+        plants.push({ g, banner, x, ground, top: ground - p[1] * size, amp: p[4], angle: 0, spin: 0 });
       }
     }
     banner.querySelector(':scope > .banner-flowers')?.remove();
     banner.append(svg);
+    svg.dataset.offset = String(banner.clientHeight - height);   // svg top, from the banner's top
+  }
+
+  /* ---------- The breeze ---------- */
+
+  let frame = 0, lastTime = 0;
+
+  function step(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    let moving = false;
+    for (const p of plants) {
+      if (!p.angle && !p.spin) continue;
+      p.spin += (-STIFFNESS * p.angle - DAMPING * p.spin) * dt;
+      const limit = MAX_LEAN * p.amp;
+      p.angle += p.spin * dt;
+      if (Math.abs(p.angle) > limit) {          // leaning as far as it goes: stop there
+        p.angle = Math.sign(p.angle) * limit;
+        if (Math.sign(p.spin) === Math.sign(p.angle)) p.spin = 0;
+      }
+      if (Math.abs(p.angle) < 0.1 && Math.abs(p.spin) < 1) {
+        p.angle = 0; p.spin = 0; p.g.style.transform = '';
+      } else {
+        moving = true;
+        p.g.style.transform = `rotate(${p.angle.toFixed(2)}deg)`;
+      }
+    }
+    frame = moving ? requestAnimationFrame(step) : 0;
+  }
+
+  function wake() {
+    if (frame) return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+
+  // Pointer position and speed per banner, from mousemove.
+  let last = null;
+  function onMove(e) {
+    if (!breezy.matches) return;
+    const banner = e.currentTarget;
+    const box = banner.getBoundingClientRect();
+    const mx = e.clientX - box.left, my = e.clientY - box.top, t = e.timeStamp;
+    if (last && last.banner === banner && t > last.t) {
+      const dt = Math.min(t - last.t, 100);
+      const speed = Math.min(Math.hypot(mx - last.x, my - last.y) / (t - last.t), MAX_SPEED);
+      if (speed > 0.02) {
+        const offset = Number(banner.querySelector(':scope > .banner-flowers')?.dataset.offset || 0);
+        for (const p of plants) {
+          if (p.banner !== banner) continue;
+          // Distance from the pointer to the middle of the flower.
+          const dx = p.x - mx, dy = offset + (p.ground + p.top) / 2 - my;
+          const dist = Math.hypot(dx, dy * 0.7);
+          if (dist >= REACH) continue;
+          const near = (1 - dist / REACH) ** 2;
+          // Away from the pointer; one right under it goes the way the pointer moves.
+          const away = Math.abs(dx) > 4 ? Math.sign(dx) : Math.sign(mx - last.x) || 1;
+          p.spin += away * near * PUSH * speed * speed * dt * p.amp;
+        }
+        wake();
+      }
+    }
+    last = { banner, x: mx, y: my, t };
   }
 
   const banners = [...document.querySelectorAll('.hero, .page-banner')];
   if (!banners.length) return;
-  const drawAll = () => banners.forEach(draw);
+  const drawAll = () => { plants = []; banners.forEach(draw); };
+  banners.forEach(b => {
+    b.addEventListener('mousemove', onMove);
+    b.addEventListener('mouseleave', () => { last = null; });
+  });
   drawAll();
   let lastWidth = innerWidth, pending = 0;
   addEventListener('resize', () => {
