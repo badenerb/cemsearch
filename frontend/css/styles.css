@@ -760,6 +760,18 @@ kbd {
 }
 .record-missing { text-align: center; padding: 4rem 0 5rem; }
 
+/* ---------- Cemetery detail pages (cemeteries/<CODE>.html) ---------- */
+.cem-map {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--c-border); margin: 1rem 0;
+}
+.cem-map iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.cem-coords { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; margin: 0 0 1rem; }
+.cem-coords dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
+.cem-coords dd { margin: .15rem 0 0; }
+.cem-map-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+@media (max-width: 560px) { .cem-coords { grid-template-columns: 1fr; } }
+
 /* "View full record" footer in the search page's quick view */
 .record-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;

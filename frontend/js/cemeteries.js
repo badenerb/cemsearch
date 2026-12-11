@@ -31,8 +31,10 @@
     .then(cems => {
       list.replaceChildren(...cems.map(c => el('li', { className: 'cemetery-item' },
         el('div', {},
-          el('h3', {}, el('a', { href: `search.html?cemetery=${encodeURIComponent(c.code)}`, textContent: `${c.name} Cemetery` })),
-          el('p', { className: 'meta', textContent: c.location ? `${c.location}, Ontario` : 'Ontario' })),
+          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: `${c.name} Cemetery` })),
+          el('p', { className: 'meta', textContent: c.location ? `${c.location}, Ontario` : 'Ontario' }),
+          el('p', { className: 'meta' }, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`,
+                                                   textContent: 'History, map and details →' }))),
         el('a', { className: 'badge badge-link', href: `search.html?cemetery=${encodeURIComponent(c.code)}`,
                   textContent: `Search ${c.count.toLocaleString('en-CA')} records` }))));
     })

@@ -8,6 +8,8 @@ Usage:
 What it generates (settings come from site.json):
   * records/<CODE>-<id>.html  a static page per burial record, readable
     without JavaScript, with schema.org structured data
+  * cemeteries/<CODE>.html  a page per cemetery: location, map, history and
+    who compiled it, from the details in frontend/data/cemeteries.json
   * search-engine and social-preview tags on every page (canonical URL,
     robots, Open Graph, Twitter card, JSON-LD)
   * sitemap.xml, robots.txt, llms.txt and 404.html
@@ -311,7 +313,8 @@ def record_data(r, url, title, recent):
         person["description"] = r["memo"]
 
     locality = (r["location"] or r["cemetery"]).split(",")[0].strip()
-    cemetery = {"@type": "Cemetery", "name": f"{r['cemetery']} Cemetery",
+    cemetery = {"@type": "Cemetery", "@id": f"{BASE}/cemeteries/{r['code']}.html#cemetery",
+                "name": f"{r['cemetery']} Cemetery", "url": f"{BASE}/cemeteries/{r['code']}.html",
                 "address": {"@type": "PostalAddress", "addressLocality": locality,
                             "addressRegion": "ON", "addressCountry": "CA"}}
     return {
@@ -406,7 +409,7 @@ def record_main(r, others):
             <p class="muted">{esc(place)}</p>
             <dl class="glance glance-compact">{plot}</dl>
             <a class="btn btn-primary btn-block" href="../search.html?cemetery={code}">Search this cemetery</a>
-            <a class="btn btn-text btn-block" href="../cemeteries.html">View the cemetery map</a>
+            <a class="btn btn-text btn-block" href="../cemeteries/{code}.html">About this cemetery</a>
           </section>
 
           <section class="aside-card cite-card">
@@ -422,11 +425,23 @@ def record_main(r, others):
 '''
 
 
-def build_record_pages(records):
-    template = (SRC / "record.html").read_text(encoding="utf-8")
+def page_shell(template_name, prefix):
+    """Header and footer of a hand-written page, with links adjusted for a
+    page served from a subfolder."""
+    template = (SRC / template_name).read_text(encoding="utf-8")
     head = template[:template.index('  <main id="main">')]
     foot = template[template.index("  <!-- ============ Footer ============ -->"):template.index("  <script src=")]
-    head, foot = prefix_urls(head, "../"), prefix_urls(foot, "../")
+    return prefix_urls(head, prefix), prefix_urls(foot, prefix)
+
+
+def set_title(page, title, desc):
+    page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1)
+    return re.sub(r'<meta name="description" content="[^"]*">',
+                  f'<meta name="description" content="{esc(desc)}">', page, count=1)
+
+
+def build_record_pages(records):
+    head, foot = page_shell("record.html", "../")
     head = head.replace("<body>", "<body data-static-record>", 1)
 
     by_stone = {}
@@ -444,10 +459,7 @@ def build_record_pages(records):
         desc = record_description(r, recent)
         others = [o for o in by_stone.get(stone_key(r), []) if o is not r]
 
-        page = head
-        page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1)
-        page = re.sub(r'<meta name="description" content="[^"]*">',
-                      f'<meta name="description" content="{esc(desc)}">', page, count=1)
+        page = set_title(head, title, desc)
         page = add_head(page, seo_tags(title, desc, path, noindex=recent, og_type="profile",
                                        data=record_data(r, page_url(path), title, recent)))
         page += record_main(r, others) + foot
@@ -456,6 +468,151 @@ def build_record_pages(records):
         if not recent:
             indexed.append(path)
     return indexed
+
+
+# ---------------------------------------------------------------------------
+# Cemetery pages
+# ---------------------------------------------------------------------------
+
+def dms(value, pos, neg):
+    """43.99638889 -> N 43° 59′ 47″"""
+    hemi = pos if value >= 0 else neg
+    total = round(abs(value) * 3600)
+    return f"{hemi} {total // 3600}° {total % 3600 // 60}′ {total % 60}″"
+
+
+def long_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{MONTHS_LONG[m - 1]} {d}, {y}"
+
+
+def cemetery_place(c):
+    parts = [c.get("township"), c.get("county")] if c.get("township") else [c.get("location")]
+    return ", ".join(p for p in parts if p) + ", Ontario"
+
+
+def cemetery_data(c, url, count):
+    data = {"@context": "https://schema.org", "@type": "Cemetery", "@id": f"{url}#cemetery",
+            "name": f"{c['name']} Cemetery", "url": url,
+            "address": {"@type": "PostalAddress", "addressLocality": c["location"].split(",")[0].strip(),
+                        "addressRegion": "ON", "addressCountry": "CA"},
+            "containedInPlace": {"@type": "AdministrativeArea",
+                                 "name": cemetery_place(c).replace(", Ontario", "") + ", Ontario, Canada"}}
+    if c.get("lat") is not None:
+        data["geo"] = {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}
+    if c.get("history"):
+        data["description"] = c["history"][0]
+    return data
+
+
+def cemetery_main(c, count):
+    name = esc(f"{c['name']} Cemetery")
+    code = esc(c["code"])
+    status = "Active" if c.get("active") else ("Inactive" if c.get("active") is False else "")
+    lede_bits = [f"{'An active' if c.get('active') else 'A'} cemetery"]
+    if c.get("lot"):
+        lede_bits.append(f"on {c['lot']}")
+    lede = esc(" ".join(lede_bits) + f", {cemetery_place(c)}.")
+
+    glance = [(f"{count:,}", "Burial records online"), (status, "Status"),
+              (c.get("compiled_by"), "Compiled by"), (c.get("record_keeper"), "Record keeper"),
+              (c.get("up_to_date") and long_date(c["up_to_date"]), "Records up to date as of")]
+    glance_html = "".join(f"<div><dt>{esc(v)}</dt><dd>{esc(k)}</dd></div>" for v, k in glance if v)
+
+    history = ""
+    if c.get("history"):
+        paras = "".join(f"\n          <p>{esc(t)}</p>" for t in c["history"])
+        history = f"""
+        <section>
+          <h2>History</h2>{paras}
+        </section>"""
+
+    location = ""
+    if c.get("lat") is not None:
+        lat, lon = c["lat"], c["lon"]
+        # Keyless Google Maps embed, satellite view, centred on the cemetery.
+        embed = f"https://maps.google.com/maps?q={lat:.6f},{lon:.6f}&amp;t=k&amp;z=17&amp;output=embed"
+        gmaps = f"https://www.google.com/maps/search/?api=1&amp;query={lat:.6f}%2C{lon:.6f}"
+        directions = f"https://www.google.com/maps/dir/?api=1&amp;destination={lat:.6f}%2C{lon:.6f}"
+        location = f"""
+        <section>
+          <h2>Location</h2>
+          <p>{esc(c.get("lot") + ", " if c.get("lot") else "")}{esc(cemetery_place(c))}.</p>
+          <div class="cem-map">
+            <iframe src="{embed}" title="Map of {name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <dl class="cem-coords">
+            <div><dt>Latitude</dt><dd>{dms(lat, "N", "S")} <span class="muted">({lat:.6f})</span></dd></div>
+            <div><dt>Longitude</dt><dd>{dms(lon, "E", "W")} <span class="muted">({lon:.6f})</span></dd></div>
+          </dl>
+          <p class="cem-map-links">
+            <a href="{directions}" target="_blank" rel="noopener">Directions in Google Maps</a>
+            <a href="{gmaps}" target="_blank" rel="noopener">Open in Google Maps</a>
+          </p>
+        </section>"""
+
+    return f"""  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="../cemeteries.html">Cemeteries</a> <span aria-hidden="true">/</span>
+          <span>{name}</span>
+        </nav>
+        <p class="eyebrow">{esc(c.get("township") or c.get("location") or "Ontario")}</p>
+        <h1>{name}</h1>
+        <p class="page-lede">{lede}</p>
+      </div>
+    </section>
+
+    <div class="container prose-layout">
+      <article class="prose">{location}{history}
+        <section>
+          <h2>About these records</h2>
+          <p>
+            Our records for {name} come from transcriptions made in the field by
+            volunteers, checked against parish registers, cemetery records and
+            obituaries. Some stones are broken or worn, so a few inscriptions may be
+            incomplete. If you spot a mistake, please <a href="../contact.html">let us know</a>.
+          </p>
+        </section>
+      </article>
+
+      <aside class="prose-aside" aria-label="{name} at a glance">
+        <div class="aside-card">
+          <p class="eyebrow">At a glance</p>
+          <dl class="glance">{glance_html}</dl>
+          <a href="../search.html?cemetery={code}" class="btn btn-primary btn-block">Search this cemetery</a>
+          <a href="../cemeteries.html" class="btn btn-text btn-block">All cemeteries</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+"""
+
+
+def build_cemetery_pages(cemeteries, records):
+    head, foot = page_shell("cemeteries.html", "../")
+    counts = {}
+    for r in records:
+        counts[r["code"]] = counts.get(r["code"], 0) + 1
+    out_dir = OUT / "cemeteries"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for c in cemeteries:
+        path = f"cemeteries/{c['code']}.html"
+        count = counts.get(c["code"], 0)
+        title = f"{c['name']} Cemetery, {cemetery_place(c)} | CemSearch"
+        desc = (f"{c['name']} Cemetery in {cemetery_place(c)}: location, map, history, and "
+                f"{count:,} searchable burial records.")
+        page = set_title(head, title, desc)
+        page = add_head(page, seo_tags(title, desc, path, data=cemetery_data(c, page_url(path), count)))
+        page += cemetery_main(c, count) + foot
+        page += '  <script src="../js/main.js"></script>\n</body>\n</html>\n'
+        (out_dir / f"{c['code']}.html").write_text(page, encoding="utf-8")
+        paths.append(path)
+    return paths
 
 
 # ---------------------------------------------------------------------------
@@ -544,6 +701,8 @@ Sitemap: {BASE}/sitemap.xml
 
 
 def build_llms(cemeteries, total, indexed):
+    cem_links = "\n".join(f"  - [{c['name']} Cemetery]({BASE}/cemeteries/{c['code']}.html): location, "
+                          f"map, history and who compiled the records" for c in cemeteries)
     names = ", ".join(f"{c['name']} Cemetery ({c.get('location', 'Ontario')})" for c in cemeteries)
     text = f"""# CemSearch
 
@@ -562,6 +721,7 @@ When citing a record, please link to its record page. Each page includes a sugge
 - [Home]({BASE}/): overview and coverage area
 - [Search records]({BASE}/search.html): interactive search for people (for human visitors)
 - [Cemeteries]({BASE}/cemeteries.html): coverage map and the cemeteries searchable on this site
+{cem_links}
 - [Tutorial]({BASE}/tutorial.html): how to search and read records
 - [About]({BASE}/about.html): sources, accuracy, corrections, and copyright
 - [Contact]({BASE}/contact.html): how to reach the team and send corrections
@@ -590,14 +750,16 @@ def main():
     build_static_pages()
     cemeteries, records = load_records()
     indexed = build_record_pages(records)
+    cem_pages = build_cemetery_pages(cemeteries, records)
     build_404()
-    n_urls = build_sitemaps(indexed)
+    n_urls = build_sitemaps(cem_pages + indexed)
     build_robots()
     build_llms(cemeteries, len(records), indexed)
 
     print(f"Built {OUT.relative_to(ROOT)}/ for {BASE} ({'indexable' if INDEXABLE else 'preview: noindex'})")
     print(f"  {len(records)} record pages; {len(records) - len(indexed)} recent (deaths since "
           f"{RECENT_CUTOFF}) kept out of search engines")
+    print(f"  {len(cem_pages)} cemetery page(s)")
     print(f"  sitemap: {n_urls} URLs; robots.txt, llms.txt, 404.html")
 
 

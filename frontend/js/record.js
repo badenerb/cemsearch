@@ -110,6 +110,7 @@
     $('rec-plot').replaceChildren(...plot.map(([k, v]) =>
       el('div', {}, el('dt', { textContent: v }), el('dd', { textContent: k }))));
     $('rec-cem-search').href = `search.html?cemetery=${encodeURIComponent(r.code)}`;
+    $('rec-cem-about').href = `cemeteries/${encodeURIComponent(r.code)}.html`;
 
     const cite = citation(r);
     $('rec-cite').textContent = cite;

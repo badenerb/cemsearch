@@ -1,5 +1,27 @@
 {
   "cemeteries": [
-    { "code": "CANTON", "name": "Canton", "location": "Canton, Northumberland County", "file": "canton.json" }
+    {
+      "code": "CANTON",
+      "name": "Canton",
+      "location": "Canton, Northumberland County",
+      "file": "canton.json",
+      "township": "Hope Township",
+      "county": "Northumberland County",
+      "lot": "Concession 4, Lots 11 & 12",
+      "active": true,
+      "compiled_by": "Ruth Woodruff",
+      "record_keeper": "Peter Bolton",
+      "up_to_date": "2000-12-01",
+      "lat": 43.99638889,
+      "lon": -78.34638889,
+      "history": [
+        "The first burial in what is now Canton Cemetery, across the road from an original Bible Christian church, was that of Susan Hawkins, who died April 25, 1811, of smallpox. Following this, a son Daniel was buried in February 1813, a grandson Azel on October 20, 1819, and Evalina Hawkins on February 28, 1833.",
+        "Apparently James Hawkins mistakenly buried his wife just off his property, on the west boundary of his farm, on land owned by Dr. L.B. Powers. On April 15, 1837, James acquired 1¼ acres from Dr. Powers, which contained the existing graves and all of the land that is now Canton Cemetery.",
+        "On December 23, 1837, negotiations began to sell the land to the Wesleyan Methodist Church. James Hawkins died July 18, 1841, and was buried beside Susan. The land transfer was completed May 26, 1843, by his son James. This sale, for “eight pounds of lawful money”, included land for “Hope Chapel”, a church and meeting house, as well as the cemetery.",
+        "On October 31, 1931, the cemetery deed was transferred from the United Church of Canada to the Canton Cemetery Trust for one dollar. On November 12, 1989, a parcel of approximately 1¼ acres was purchased on the east side of the cemetery to allow for expansion, with the first two sections ready in late 1995.",
+        "There are many burials with records gone, some broken stones, and some effaced, so inscriptions are not complete. Perpetuity money is invested with a trust company and pays for caretaking. Each year some work is done raising stones and improving the grounds.",
+        "The cemetery was recorded and checked on July 21, 1976, by Mrs. E. Barrowclough, Mrs. Evelyn Wilson, Mr. Cecil Moore and his wife, Jean Hawkins Moore, and on July 26, 1976, by Mrs. E. Barrowclough, Mrs. M. Langdon, and Mr. and Mrs. Cecil Moore. Records were updated and checked in July 1996 by John Smith and Ron Smith, and revised November 22, 1996, by John Smith. The cemetery was photographed and updated in May 2020 by Ron Smith."
+      ]
+    }
   ]
 }
