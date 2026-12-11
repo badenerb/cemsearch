@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -75,9 +75,7 @@
     <section class="section">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Coverage Map</p>
           <h2>Find a cemetery</h2>
-          <div class="rule" aria-hidden="true"></div>
         </header>
 
         <div class="map-card" id="map-card">
@@ -105,16 +103,14 @@
     <section class="section section-alt">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Searchable Online</p>
           <h2>Cemeteries on the new site</h2>
-          <div class="rule" aria-hidden="true"></div>
           <p class="section-sub">
             We are moving the CemSearch collection to this new site one cemetery
             at a time. These cemeteries can be searched here now.
           </p>
         </header>
         <ul class="cemetery-list" id="online-cemeteries">
-          <li class="cemetery-item"><p class="meta">Loading…</p></li>
+          <li class="cemetery-item is-loading"><p class="meta">Loading cemeteries…</p></li>
         </ul>
       </div>
     </section>

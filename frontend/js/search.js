@@ -26,6 +26,7 @@
     browseAll: $('browse-all'), tableWrap: $('results-table-wrap'), body: $('results-body'),
     pager: $('pager'), pagerInfo: $('pager-info'), cemetery: $('cemetery'), dialog: $('record'),
     toolbar: $('results-toolbar'), range: $('results-range'),
+    results: document.querySelector('.results'),
   };
 
   let records = [];          // every record, across all cemeteries
@@ -88,6 +89,7 @@
     els.summary.textContent = `Searching ${n} burial records from ${k} ` +
       `cemeter${k === 1 ? 'y' : 'ies'}. More cemeteries will be added as they are converted.`;
     els.browseAll.disabled = false;
+    els.results.removeAttribute('aria-busy');
   }
 
   /* ---------- Search ---------- */
@@ -343,5 +345,7 @@
     console.error(err);
     els.summary.textContent = 'Sorry, the records could not be loaded. Please try again later.';
     els.status.textContent = 'Records unavailable.';
+    els.results.removeAttribute('aria-busy');
+    els.empty.replaceChildren(el('p', { textContent: 'Sorry, the records could not be loaded. Please refresh the page or try again later.' }));
   });
 })();

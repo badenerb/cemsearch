@@ -18,13 +18,18 @@
       const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
       scope.textContent = `Now searchable: ${list}, with more on the way. `;
     })
-    .catch(() => { /* the form still works without the list */ });
+    .catch(() => {
+      // The search form still works without the list; replace the spinner with a link.
+      const list = document.getElementById('recent-cemeteries');
+      if (list) list.innerHTML = '<li class="cemetery-item"><p class="meta">The cemetery list could not be loaded. See all cemeteries on the <a href="cemeteries.html">Cemeteries page</a>.</p></li>';
+    });
 
   // "Newly added cemeteries": the last four in the list (new ones are
   // appended to data/cemeteries.json), newest first.
   function renderRecent(cemeteries) {
     const list = document.getElementById('recent-cemeteries');
-    if (!list || !cemeteries.length) return;
+    if (!list) return;
+    if (!cemeteries.length) { list.closest('.section')?.remove(); return; }
     const el = (tag, props = {}, ...kids) => {
       const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n;
     };
@@ -32,7 +37,7 @@
       const href = `search.html?cemetery=${encodeURIComponent(c.code)}`;
       return el('li', { className: 'cemetery-item' },
         el('div', {},
-          el('h3', {}, el('a', { href, textContent: `${c.name} Cemetery` })),
+          el('h3', {}, el('a', { href: `cemeteries/${encodeURIComponent(c.code)}.html`, textContent: `${c.name} Cemetery` })),
           el('p', { className: 'meta', textContent: c.location ? `${c.location}, Ontario` : 'Ontario' })),
         el('a', { className: 'badge badge-link', href, textContent: 'Search records' }));
     }));

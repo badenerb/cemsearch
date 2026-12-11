@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -53,16 +53,16 @@
     <!-- ============ Hero + Search ============ -->
     <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">South-Central Ontario · Genealogy &amp; Burial Records</p>
-        <h1>Honouring the past.<br>Connecting generations.</h1>
-        <p class="hero-lede">
-          Search burial records, headstone inscriptions, and family notes from
-          960 cemeteries across south-central Ontario, from Haliburton to the
-          Quebec border, and discover where your ancestors rest.
-        </p>
+        <div class="hero-text">
+          <h1>Cemetery and burial records for south&#8209;central Ontario</h1>
+          <p class="hero-lede">
+            Search names, dates, and headstone inscriptions transcribed by
+            volunteers since the late 1990s, from Haliburton to the Quebec border.
+          </p>
+        </div>
 
-        <form class="search-card" id="home-search" action="search.html" method="get" role="search">
-          <h2 class="search-title">Search Burial Records</h2>
+        <form class="search-card" id="home-search" action="search.html" method="get" role="search" aria-labelledby="home-search-title">
+          <h2 class="search-title" id="home-search-title">Search burial records</h2>
           <div class="search-grid">
             <div class="field">
               <label for="first-name">First name</label>
@@ -101,7 +101,7 @@
       </div>
     </section>
 
-    <!-- ============ Stats ============ -->
+    <!-- ============ Collection figures ============ -->
     <section class="stats" aria-label="The CemSearch collection at a glance">
       <div class="container stats-grid">
         <div class="stat"><span class="stat-num">960</span><span class="stat-label">Cemeteries documented</span></div>
@@ -112,125 +112,77 @@
     </section>
 
     <!-- ============ Coverage area ============ -->
-    <section class="section coverage">
-      <div class="container coverage-inner">
-        <div class="coverage-text">
-          <p class="eyebrow">Our Coverage Area</p>
-          <h2>Rooted in south-central Ontario</h2>
-          <div class="rule rule-left" aria-hidden="true"></div>
-          <p>
-            CemSearch is a genealogy resource built for people searching for
-            their roots in a 27-county area of south-central Ontario, Canada.
-            Volunteers have been documenting its cemeteries since the late 1990s,
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2>Where we cover</h2>
+          <p class="section-sub">
+            CemSearch covers a 27-county area of south-central Ontario, Canada.
+            Volunteers have been recording its cemeteries since the late 1990s,
             and the work continues today.
           </p>
-          <ul class="extent-list">
-            <li><span>North</span> to Haliburton</li>
-            <li><span>East</span> to the Quebec border</li>
-            <li><span>West</span> to Bowmanville</li>
-            <li><span>Beyond</span> a few selected cemeteries in Connecticut, USA</li>
-          </ul>
-          <a href="cemeteries.html" class="btn btn-outline">Explore the cemetery map</a>
+          <a href="cemeteries.html" class="btn btn-outline">Open the cemetery map</a>
         </div>
-
-        <figure class="compass" aria-hidden="true">
-          <svg viewBox="0 0 320 320">
-            <circle cx="160" cy="160" r="150" class="ring"/>
-            <circle cx="160" cy="160" r="118" class="ring ring-inner"/>
-            <path d="M160 26 176 144 160 160 144 144Z" class="pt pt-dark"/>
-            <path d="M160 294 144 176 160 160 176 176Z" class="pt"/>
-            <path d="M294 160 176 176 160 160 176 144Z" class="pt pt-dark"/>
-            <path d="M26 160 144 144 160 160 144 176Z" class="pt"/>
-            <path d="M160 92 168 152 160 160 152 152Z M228 160 168 168 160 160 168 152Z M160 228 152 168 160 160 168 168Z M92 160 152 152 160 160 152 168Z" class="pt pt-minor" transform="rotate(45 160 160)"/>
-            <circle cx="160" cy="160" r="7" class="hub"/>
-          </svg>
-          <span class="cp cp-n">Haliburton</span>
-          <span class="cp cp-e">Quebec<br>border</span>
-          <span class="cp cp-s">Lake Ontario</span>
-          <span class="cp cp-w">Bowmanville</span>
-        </figure>
+        <dl class="extent-list">
+          <div><dt>North</dt><dd>Haliburton</dd></div>
+          <div><dt>East</dt><dd>The Quebec border</dd></div>
+          <div><dt>South</dt><dd>Lake Ontario</dd></div>
+          <div><dt>West</dt><dd>Bowmanville</dd></div>
+          <div><dt>Also</dt><dd>A few cemeteries in Connecticut, USA</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ============ Ways to explore ============ -->
-    <section class="section">
+    <!-- ============ Getting started ============ -->
+    <section class="section section-alt">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Explore</p>
-          <h2>Ways to begin your research</h2>
-          <div class="rule" aria-hidden="true"></div>
-        </header>
-
-        <div class="card-grid">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            </div>
-            <h3>Search by Name</h3>
-            <p>Look up individuals by name, dates, and location across every cemetery in our index.</p>
-            <a href="search.html" class="card-link">Start a search <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            </div>
-            <h3>Browse Cemeteries</h3>
-            <p>Find cemeteries across south-central Ontario on our coverage map, with details for each one.</p>
-            <a href="cemeteries.html" class="card-link">Browse locations <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 19V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v12"/><path d="M2 19h20M9 9h6M9 13h6"/></svg>
-            </div>
-            <h3>Research Guides</h3>
-            <p>Learn to read weathered stones, interpret symbols, and use sexton and church records.</p>
-            <a href="tutorial.html" class="card-link">Read the guides <span aria-hidden="true">→</span></a>
-          </article>
-
-        </div>
+        <h2>Getting started</h2>
+        <ul class="start-list">
+          <li>
+            <h3><a href="search.html">Search by name</a></h3>
+            <p>Start with a surname. If you aren’t sure of the spelling, choose “Sounds like”; it checks maiden names too.</p>
+          </li>
+          <li>
+            <h3><a href="cemeteries.html">Look up a cemetery</a></h3>
+            <p>See where a cemetery is, read its history, and search everyone we have recorded there.</p>
+          </li>
+          <li>
+            <h3><a href="tutorial.html">Read the tutorial</a></h3>
+            <p>How the search form works, how to read the results, and what each field in a record means.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ============ Recently added ============ -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Recently Indexed</p>
+        <div class="section-head">
           <h2>Newly added cemeteries</h2>
-          <div class="rule" aria-hidden="true"></div>
-        </header>
-
+          <a href="cemeteries.html">All cemeteries</a>
+        </div>
         <ul class="cemetery-list" id="recent-cemeteries">
           <!-- Filled by js/home.js from data/cemeteries.json -->
-          <li class="cemetery-item">
-            <p class="meta">See all the cemeteries we cover on the <a href="cemeteries.html">Cemeteries page</a>.</p>
-          </li>
+          <li class="cemetery-item is-loading"><p class="meta">Loading cemeteries…</p></li>
         </ul>
-
-        <div class="center">
-          <a href="cemeteries.html" class="btn btn-outline">View all cemeteries</a>
-        </div>
       </div>
     </section>
 
-    <!-- ============ Call to action ============ -->
+    <!-- ============ Volunteers ============ -->
     <section class="cta">
       <div class="container cta-inner">
         <blockquote>
-          “To live in hearts we leave behind is not to die.”
-          <cite>— Thomas Campbell</cite>
+          <p>“To live in hearts we leave behind is not to die.”</p>
+          <cite>Thomas Campbell, <i>Hallowed Ground</i></cite>
         </blockquote>
         <div class="cta-body">
-          <h2>Preserved by dedicated volunteers</h2>
+          <h2>Recorded by volunteers</h2>
           <p>
-            Every record on CemSearch was transcribed and photographed by our
-            volunteers, who have been documenting the cemeteries of
-            south-central Ontario since the late 1990s so that families can
-            find their history.
+            Every record on CemSearch was transcribed and photographed by
+            volunteers, who have walked the cemeteries of south-central Ontario
+            since the late 1990s so that families can find their history.
           </p>
-          <a href="search.html" class="btn btn-gold">Start your search</a>
+          <a href="about.html" class="btn btn-inverse">About the project</a>
         </div>
       </div>
     </section>

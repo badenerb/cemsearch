@@ -87,9 +87,6 @@ document.querySelectorAll('.js-copy-email').forEach(btn => {
   dialog.innerHTML = `
     <form method="dialog">
       <button class="notice-close" value="close" aria-label="Close">×</button>
-      <div class="notice-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-      </div>
       <h2 id="donate-title">Donations coming soon</h2>
       <p>Thank you for wanting to support CemSearch! Online donations aren’t set up yet. We’re working on it, so please check back soon.</p>
       <p class="muted">Have a question in the meantime? <a href="${contact}">Contact us</a>.</p>
