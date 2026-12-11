@@ -1107,7 +1107,7 @@ kbd {
 }
 @media (max-width: 560px) {
   body { font-size: 1rem; }
-  .container { padding: 0 var(--space-2); }
+  .container { padding-left: var(--space-2); padding-right: var(--space-2); }   /* sides only: keep each layout's top/bottom spacing */
   .search-card { padding: var(--space-3) var(--space-2); }
   .search-grid { grid-template-columns: minmax(0, 1fr); }
   .stat { padding: var(--space-3) var(--space-2); }
