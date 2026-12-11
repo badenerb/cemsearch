@@ -676,6 +676,7 @@ kbd {
   background: var(--color-surface); border: 1px solid var(--color-border);
   border-radius: var(--radius-md); padding: var(--space-3);
 }
+.aside-card .btn-block + .btn-block { margin-top: var(--space-1); }   /* stacked buttons don't touch */
 .aside-card .btn-text { display: block; text-align: center; margin-top: var(--space-1); }
 .glance { margin: 0 0 var(--space-3); }
 .glance > div { padding: var(--space-1-5) 0; border-bottom: 1px solid var(--color-border); }
