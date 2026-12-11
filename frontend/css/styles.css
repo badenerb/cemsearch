@@ -234,7 +234,18 @@ strong, b { font-weight: var(--weight-semibold); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after  { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- Homepage hero ---------- */
-.hero { background: var(--color-inverse); color: var(--color-inverse-muted); padding: var(--space-8) 0; }
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--color-inverse); color: var(--color-inverse-muted);
+  padding: var(--space-8) 0 var(--space-10);
+}
+/* A faint row of headstone silhouettes along the bottom edge. */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70' preserveAspectRatio='none'%3E%3Cpath fill='%23eef2f0' fill-opacity='.07' d='M0 70V52h14V40a8 8 0 0 1 16 0v12h22V30a11 11 0 0 1 22 0v22h20V44h4v-6h4v6h4v8h26V36a9 9 0 0 1 18 0v16h24V42a7 7 0 0 1 14 0v10h18V28a12 12 0 0 1 24 0v24h10v18z'/%3E%3C/svg%3E") repeat-x bottom / 480px 70px;
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; }
 .hero-inner {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-6); align-items: center;
@@ -941,6 +952,7 @@ kbd {
 @media (max-width: 700px) {
   .section { padding: var(--space-8) 0; }
   .hero, .cta { padding: var(--space-6) 0; }
+  .hero { padding-bottom: var(--space-8); }
   .memoriam { grid-template-columns: minmax(0, 1fr); padding: var(--space-3); }
   .record-panel { padding: var(--space-3); }
   .record-panel .record-fields-page { grid-template-columns: minmax(0, 1fr); }
