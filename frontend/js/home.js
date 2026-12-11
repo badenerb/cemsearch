@@ -107,7 +107,6 @@
   if (!input) return;
   const wanted = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) ' +
                             'and (prefers-reduced-motion: no-preference)');
-  const resting = input.placeholder;          // "e.g. Henwood"
   // Common surnames in the records, mixing the collection's Scottish,
   // French-Canadian and Mohawk families. Added names are at most about 90 px
   // wide ("e.g. Maracle|"), so they fit the field at every desktop width.
@@ -120,12 +119,16 @@
   let timer = null;
   let onScreen = true;
   let done = false;                           // the visitor has used the field
-  // Start from the name already showing ("Henwood") and erase it straight
-  // away, so the motion begins as the page loads; then type the next name.
+  // On computers the field opens on a random name from the list (phones keep
+  // the page's "e.g. Henwood"), and the animation erases it straight away,
+  // so the motion begins as the page loads; then it types the next name.
   // After that the names come in random order: each round types every name
   // once, freshly shuffled, never the same name twice in a row.
   let name, shown, phase, blinks, bag = [];
-  const reset = () => { name = 0; shown = NAMES[0].length; phase = 'erase'; blinks = 0; };
+  const first = wanted.matches ? Math.floor(Math.random() * NAMES.length) : 0;
+  const resting = wanted.matches ? PREFIX + NAMES[first] : input.placeholder;
+  input.placeholder = resting;
+  const reset = () => { name = first; shown = NAMES[first].length; phase = 'erase'; blinks = 0; };
   function nextName(current) {
     if (!bag.length) {
       bag = NAMES.map((_, i) => i);
