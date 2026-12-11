@@ -850,6 +850,27 @@ kbd {
 .field-hint { font-size: .8rem; color: var(--c-muted); margin: .3rem 0 0; }
 .panel-actions { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
 
+/* Side-by-side layout: the filters scroll on their own, inside the window,
+   so Search and the cemetery choice stay in reach however long the results
+   are. The Search button stays pinned to the bottom of the panel. */
+@media (min-width: 961px) {
+  .search-panel {
+    max-height: calc(100vh - 92px - 1.5rem);
+    max-height: calc(100dvh - 92px - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;          /* scrolling the panel doesn't scroll the page */
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-border) transparent;
+    padding-bottom: 0;
+  }
+  .search-panel .panel-actions {
+    position: sticky; bottom: 0; z-index: 1;
+    background: var(--c-surface);
+    margin: 0 -1.25rem; padding: .75rem 1.25rem .85rem;
+    border-top: 1px solid var(--c-border);
+  }
+}
+
 .results-head {
   display: flex; align-items: baseline; justify-content: space-between;
   flex-wrap: wrap; gap: .5rem 1rem;
