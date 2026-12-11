@@ -148,6 +148,18 @@
           <button type="button" id="browse-all" class="btn btn-outline btn-sm" disabled>Browse all records</button>
         </div>
 
+        <div id="results-toolbar" class="results-toolbar" hidden>
+          <p id="results-range" class="results-range"></p>
+          <div class="per-page" role="group" aria-labelledby="per-page-label">
+            <span id="per-page-label">Show</span>
+            <button type="button" class="per-page-btn" data-per="20" aria-pressed="true">20</button>
+            <button type="button" class="per-page-btn" data-per="50" aria-pressed="false">50</button>
+            <button type="button" class="per-page-btn" data-per="75" aria-pressed="false">75</button>
+            <button type="button" class="per-page-btn" data-per="100" aria-pressed="false">100</button>
+            <span>per page</span>
+          </div>
+        </div>
+
         <div id="results-table-wrap" class="table-wrap" hidden>
           <table class="data-table results-table">
             <thead>

@@ -14,7 +14,9 @@
     plotParts, stoneKey, recordUrl, el, fieldList, loadAll,
   } = window.CemRecords;
 
-  const PAGE_SIZE = 25;
+  const PAGE_SIZES = [20, 50, 75, 100];
+  const DEFAULT_PER = 20;
+  const PER_KEY = 'cemsearch.perPage';   // remembers the visitor's choice
   const FIELDS = ['last', 'lm', 'first', 'fm', 'born', 'died', 'range', 'cemetery', 'notes'];
 
   const $ = id => document.getElementById(id);
@@ -23,11 +25,13 @@
     summary: $('collection-summary'), status: $('results-status'), empty: $('results-empty'),
     browseAll: $('browse-all'), tableWrap: $('results-table-wrap'), body: $('results-body'),
     pager: $('pager'), pagerInfo: $('pager-info'), cemetery: $('cemetery'), dialog: $('record'),
+    toolbar: $('results-toolbar'), range: $('results-range'),
   };
 
   let records = [];          // every record, across all cemeteries
   let results = [];          // current filtered + sorted list
   let page = 0;
+  let perPage = DEFAULT_PER;
   let sort = { key: 'name', dir: 1 };
 
   /* ---------- Matching ---------- */
@@ -150,7 +154,31 @@
       if (browse) params.set('all', '1');
       else for (const f of FIELDS) if (q[f] && !isDefault(f, q[f])) params.set(f, q[f]);
       history.replaceState(null, '', `${location.pathname}?${params}`);
+      writePerToUrl();
     }
+  }
+
+  /* ---------- Results per page ---------- */
+
+  const validPer = v => (PAGE_SIZES.includes(Number(v)) ? Number(v) : null);
+
+  // The page size goes in the address (when not the default) so a shared
+  // link shows the same view.
+  function writePerToUrl() {
+    const params = new URLSearchParams(location.search);
+    if (perPage === DEFAULT_PER) params.delete('per'); else params.set('per', perPage);
+    const qs = params.toString();
+    history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+  }
+
+  function setPerPage(n) {
+    // Keep the first record now on screen in view after the change.
+    const first = page * perPage;
+    perPage = n;
+    page = Math.floor(first / perPage);
+    try { localStorage.setItem(PER_KEY, String(n)); } catch { /* private mode */ }
+    document.querySelectorAll('.per-page-btn').forEach(b =>
+      b.setAttribute('aria-pressed', String(Number(b.dataset.per) === n)));
   }
 
   /* ---------- Rendering ---------- */
@@ -159,7 +187,8 @@
     const n = results.length;
     els.empty.hidden = n > 0;
     els.tableWrap.hidden = n === 0;
-    els.pager.hidden = n <= PAGE_SIZE;
+    els.pager.hidden = n <= perPage;
+    els.toolbar.hidden = n <= PAGE_SIZES[0];   // nothing to choose with 20 or fewer
 
     if (n === 0) {
       els.status.textContent = 'No records found.';
@@ -179,11 +208,12 @@
   }
 
   function renderPage() {
-    const start = page * PAGE_SIZE;
-    const rows = results.slice(start, start + PAGE_SIZE).map(r => {
+    const start = page * perPage;
+    const shown = results.slice(start, start + perPage);
+    const rows = shown.map(r => {
       const nameCell = el('td', {}, recordLink(r, sortName(r)));
       if (r.maiden) nameCell.append(el('span', { className: 'muted', textContent: ` (née ${r.maiden})` }));
-      return el('tr', {},
+      return el('tr', { className: 'result-row', recordRef: r },
         nameCell,
         el('td', { className: 'nw', textContent: formatDate(r.born) }),
         el('td', { className: 'nw', textContent: formatDate(r.died) }),
@@ -193,7 +223,10 @@
     });
     els.body.replaceChildren(...rows);
 
-    const pages = Math.ceil(results.length / PAGE_SIZE);
+    const pages = Math.ceil(results.length / perPage);
+    const fmt = x => x.toLocaleString('en-CA');
+    els.range.textContent = `Showing ${fmt(start + 1)}–${fmt(start + shown.length)} of ${fmt(results.length)}`;
+    els.pager.hidden = results.length <= perPage;
     els.pagerInfo.textContent = `Page ${page + 1} of ${pages}`;
     els.pager.querySelector('[data-page="prev"]').disabled = page === 0;
     els.pager.querySelector('[data-page="next"]').disabled = page >= pages - 1;
@@ -235,6 +268,7 @@
     results = [];
     els.tableWrap.hidden = true;
     els.pager.hidden = true;
+    els.toolbar.hidden = true;
     els.empty.hidden = false;
     els.status.textContent = '';
     history.replaceState(null, '', location.pathname);
@@ -256,6 +290,34 @@
     $('results-heading').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  document.querySelectorAll('.per-page-btn').forEach(btn => btn.addEventListener('click', () => {
+    const n = Number(btn.dataset.per);
+    if (n === perPage) return;
+    setPerPage(n);
+    renderPage();
+    writePerToUrl();
+  }));
+
+  // The whole row opens the quick view, not just the name. The name stays a
+  // real link for keyboard and screen-reader users. Ctrl/⌘-click or
+  // middle-click a row to open the full record in a new tab.
+  function rowRecord(e) {
+    const tr = e.target.closest('tr.result-row');
+    if (!tr || e.target.closest('a, button')) return null;      // links handle themselves
+    if (getSelection().toString()) return null;                 // let people copy text
+    return tr.recordRef;
+  }
+  els.body.addEventListener('click', e => {
+    const r = rowRecord(e);
+    if (!r) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) window.open(recordUrl(r), '_blank', 'noopener');
+    else openRecord(r);
+  });
+  els.body.addEventListener('auxclick', e => {
+    const r = e.button === 1 && rowRecord(e);
+    if (r) { e.preventDefault(); window.open(recordUrl(r), '_blank', 'noopener'); }
+  });
+
   $('record-close').addEventListener('click', closeRecord);
   els.dialog.addEventListener('click', e => { if (e.target === els.dialog) closeRecord(); });
 
@@ -263,6 +325,9 @@
 
   load().then(() => {
     const params = new URLSearchParams(location.search);
+    let saved = null;
+    try { saved = localStorage.getItem(PER_KEY); } catch { /* private mode */ }
+    setPerPage(validPer(params.get('per')) || validPer(saved) || DEFAULT_PER);
     const q = Object.fromEntries(FIELDS.map(f => [f, params.get(f) || '']));
     if (!q.lm) q.lm = 'contains';   // Contains is the default: broadest useful match
     if (!q.fm) q.fm = 'contains';
