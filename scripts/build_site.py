@@ -110,7 +110,8 @@ def full_name(r):
 
 
 def life_span(r):
-    return f"{format_date(r.get('born')) or '?'} – {format_date(r.get('died')) or '?'}"
+    born, died = format_date(r.get("born")), format_date(r.get("died"))
+    return f"{born or '?'} – {died or '?'}" if born or died else "Dates not recorded"
 
 
 def short_span(r):
@@ -133,7 +134,7 @@ def person_fields(r):
     buried = {"Y": "Yes", "N": "No — named on stone only"}.get(r.get("buried"), "Unknown")
     fields = [("Surname", r.get("surname")), ("Given name(s)", r.get("given")),
               ("Maiden name", r.get("maiden")), ("Sex", sex),
-              ("Born", format_date(r.get("born"))), ("Died", format_date(r.get("died"))),
+              ("Born", format_date(r.get("born"))), ("Died", format_date(r.get("died")) or "Not recorded"),
               ("Age", format_age(r.get("age"))), ("Buried here", buried)]
     return [(k, v) for k, v in fields if v]
 

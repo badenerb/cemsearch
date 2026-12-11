@@ -7,7 +7,10 @@ Usage:
 The original .DBF/.DBT/.MDX files are private and git-ignored. This script
 writes the public copy, and leaves out:
   * the table's "_INFO_" metadata row
-  * anyone with no death date, since they may still be living
+  * anyone with no death date who is not marked as buried here, since they
+    may still be living (pre-arranged stones). People marked buried here
+    with no recorded date are historic graves and are kept, as the old
+    site shows them.
 and it removes contributors' email addresses, street addresses, postal codes
 and phone numbers from the memo notes.
 
@@ -90,18 +93,20 @@ def convert(dbf_path):
     table = DBF(dbf_path, encoding="cp1252", char_decode_errors="replace")
     records, skipped_living, meta = [], 0, {}
 
-    for row in table:
+    # A record's id is its row number in the .DBF, so a record keeps the same
+    # page address even when the rules for leaving records out change.
+    for row_no, row in enumerate(table, start=1):
         if clean(row["STONE_NO"]) == "_INFO_":
             meta = {"name": clean(row["GIVEN"]), "code": clean(row["FILE_NO"])}
             continue
         died = clean_date(row["DIED"])
-        if not died:
+        if not died and clean(row["BURIED"]) != "Y":
             skipped_living += 1
             continue
 
         surname, given = clean(row["SURNAME"]), clean(row["GIVEN"])
         rec = {
-            "id": len(records) + 1,
+            "id": row_no,
             "surname": surname,
             "given": given,
             "maiden": clean(row["MAIDEN"]),
@@ -141,7 +146,7 @@ def main():
     dest.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(f"{src.name}: wrote {len(records)} records to {dest}")
-    print(f"  left out {skipped} record(s) with no death date (possibly living)")
+    print(f"  left out {skipped} record(s) with no death date and not buried here (possibly living)")
     print(f"  stored surname Soundex differs from standard for {len(mismatches)} record(s)")
 
 

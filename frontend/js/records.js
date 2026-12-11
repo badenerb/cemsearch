@@ -55,7 +55,9 @@ window.CemRecords = (() => {
     return parts.join(', ');
   }
 
-  const lifeSpan = r => [formatDate(r.born) || '?', formatDate(r.died) || '?'].join(' – ');
+  const lifeSpan = r => (r.born || r.died)
+    ? [formatDate(r.born) || '?', formatDate(r.died) || '?'].join(' – ')
+    : 'Dates not recorded';
   const shortSpan = r => [formatDate(r.born), formatDate(r.died)].filter(Boolean).join(' – ');
 
   /* ---------- Names and places ---------- */
@@ -74,7 +76,7 @@ window.CemRecords = (() => {
     const buried = { Y: 'Yes', N: 'No — named on stone only' }[r.buried] || 'Unknown';
     return [
       ['Surname', r.surname], ['Given name(s)', r.given], ['Maiden name', r.maiden],
-      ['Sex', sex], ['Born', formatDate(r.born)], ['Died', formatDate(r.died)],
+      ['Sex', sex], ['Born', formatDate(r.born)], ['Died', formatDate(r.died) || 'Not recorded'],
       ['Age', formatAge(r.age)], ['Buried here', buried],
       ['Section', r.section], ['Row', r.row], ['Plot', r.plot], ['Stone', r.stone],
     ].filter(([, v]) => v);
