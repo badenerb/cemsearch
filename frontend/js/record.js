@@ -83,6 +83,7 @@
     const name = fullName(r);
     document.title = `${name} | CemSearch`;
     $('crumb-name').textContent = name;
+    $('rec-correct').href = `contact.html?record=${encodeURIComponent(r.uid)}#report`;
     $('rec-cemetery').textContent = `${r.cemetery} Cemetery`;
     $('rec-name').textContent = name;
     $('rec-dates').textContent = lifeSpan(r);

@@ -386,7 +386,7 @@ def record_main(r, others):
         <a href="../search.html" class="btn btn-text" id="rec-back">← Back to search</a>
         <div class="record-actions-right">
           <button type="button" class="btn btn-outline btn-sm" id="rec-print">Print</button>
-          <a href="../contact.html" class="btn btn-outline btn-sm">Suggest a correction</a>
+          <a href="../contact.html?record={esc(r['uid'])}#report" class="btn btn-outline btn-sm">Suggest a correction</a>
         </div>
       </div>
 
@@ -575,7 +575,7 @@ def cemetery_main(c, count):
             Our records for {name} come from transcriptions made in the field by
             volunteers, checked against parish registers, cemetery records and
             obituaries. Some stones are broken or worn, so a few inscriptions may be
-            incomplete. If you spot a mistake, please <a href="../contact.html">let us know</a>.
+            incomplete. If you spot a mistake, or know of a burial that is missing, please <a href="../contact.html?type=missing&amp;cemetery={code}#report">let us know</a>.
           </p>
         </section>
       </article>
@@ -585,6 +585,7 @@ def cemetery_main(c, count):
           <p class="eyebrow">At a glance</p>
           <dl class="glance">{glance_html}</dl>
           <a href="../search.html?cemetery={code}" class="btn btn-primary btn-block">Search this cemetery</a>
+          <a href="../contact.html?type=missing&amp;cemetery={code}#report" class="btn btn-outline btn-block">Report a missing burial</a>
           <a href="../cemeteries.html" class="btn btn-text btn-block">All cemeteries</a>
         </div>
       </aside>
