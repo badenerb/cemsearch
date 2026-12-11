@@ -824,7 +824,18 @@ kbd {
   background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md);
   padding: var(--space-1-5) var(--space-2); overflow-wrap: anywhere;
 }
-.record-missing { text-align: center; padding: var(--space-8) 0 var(--space-10); }
+.record-missing, .container.record-missing { text-align: center; padding-top: var(--space-8); padding-bottom: var(--space-10); }  /* top/bottom only, and outranks the phone .container padding */
+.nf-cemetery { max-width: 34rem; margin: 0 auto var(--space-3); }
+.nf-search { max-width: 30rem; margin: 0 auto; text-align: left; }
+.nf-search label { display: block; margin-bottom: var(--space-1); font-weight: var(--weight-semibold); }
+.nf-search-row { display: flex; gap: var(--space-1); }
+.nf-search input {
+  flex: 1; min-width: 0; padding: var(--space-1-5) var(--space-2);
+  font: inherit; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-text);
+}
+.nf-search input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-subtle); }
+.nf-links { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-4) 0 0; }
 
 /* ---------- Cemetery detail pages (cemeteries/<CODE>.html) ---------- */
 .cem-map { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; margin: var(--space-2) 0; background: var(--color-surface-muted); }

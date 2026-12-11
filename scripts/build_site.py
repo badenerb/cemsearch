@@ -766,13 +766,38 @@ def build_404():
       </div>
     </section>
     <div class="container record-missing">
-      <p>Try searching the records, or start from the home page.</p>
-      <p>
-        <a href="{BASE_PATH}/search.html" class="btn btn-primary">Search the records</a>
-        <a href="{BASE_PATH}/index.html" class="btn btn-outline">Home page</a>
+      <p class="nf-cemetery" id="nf-cemetery" hidden></p>
+      <form class="nf-search" action="{BASE_PATH}/search.html" method="get" role="search" aria-label="Search the records">
+        <label for="nf-last">Search the records by last name</label>
+        <div class="nf-search-row">
+          <input id="nf-last" name="last" type="text" autocomplete="off" placeholder="e.g. Henwood" required>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+      <p class="nf-links">
+        <a href="{BASE_PATH}/index.html">Home page</a>
+        <a href="{BASE_PATH}/cemeteries.html">Cemeteries</a>
+        <a href="{BASE_PATH}/contact.html">Contact us</a>
       </p>
     </div>
   </main>
+  <script>
+    /* A broken record address (records/CODE-…) still names its cemetery:
+       point to that cemetery if it is on the site. */
+    (() => {{
+      const m = location.pathname.match(/[/]records[/]([A-Za-z0-9@]+)-/);
+      if (!m) return;
+      fetch('{BASE_PATH}/data/cemeteries.json').then(r => r.json()).then(d => {{
+        const c = d.cemeteries.find(x => x.code === m[1].toUpperCase());
+        if (!c) return;
+        const p = document.getElementById('nf-cemetery'), a = document.createElement('a');
+        a.href = '{BASE_PATH}/search.html?cemetery=' + encodeURIComponent(c.code);
+        a.textContent = 'search ' + c.title;
+        p.append('This looks like a record from ' + c.title + '. You can ', a, '.');
+        p.hidden = false;
+      }}).catch(() => {{}});
+    }})();
+  </script>
 
 '''
     page = head + main + foot + f'  <script src="{BASE_PATH}/js/main.js"></script>\n</body>\n</html>\n'
