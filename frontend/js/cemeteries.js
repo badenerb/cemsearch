@@ -26,8 +26,7 @@
 
   fetch('data/cemeteries.json')
     .then(r => r.json())
-    .then(m => Promise.all(m.cemeteries.map(c =>
-      fetch(`data/${c.file}`).then(r => r.json()).then(d => ({ ...c, count: d.count })))))
+    .then(m => m.cemeteries)   // record counts are in the manifest (scripts/build_site.py)
     .then(cems => {
       list.replaceChildren(...cems.map(c => el('li', { className: 'cemetery-item' },
         el('div', {},

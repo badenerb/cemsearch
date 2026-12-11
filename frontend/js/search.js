@@ -1,7 +1,11 @@
 /* CemSearch — client-side burial record search.
  *
- * Loads every cemetery's records (see records.js) and filters in the browser.
- * The search is kept in the URL (?last=...&lm=...) so results can be
+ * The page never downloads the whole collection. A search with a last name
+ * fetches only the surname files it needs (data/search/, built by
+ * scripts/build_site.py): one file for "Sounds like", or for the other
+ * match types, the files for the surnames that match (from the list in
+ * data/search/surnames.json). A search with only a cemetery loads that
+ * cemetery's file. The filters then run in the browser. The search is kept in the URL (?last=...&lm=...) so results can be
  * bookmarked or shared, and so other pages can link straight to a search.
  *
  * Clicking a name opens a quick view; from there "View full record" goes to
@@ -11,10 +15,16 @@
 (() => {
   const {
     norm, soundex, year, formatDate, lifeSpan, shortSpan, fullName, sortName,
-    plotParts, stoneKey, recordUrl, el, fieldList, loadAll,
+    plotParts, stoneKey, recordUrl, el, fieldList,
+    loadManifest, loadCemetery, loadSearchFile, loadForUid,
   } = window.CemRecords;
 
   const PAGE_SIZES = [20, 50, 75, 100];
+  // A last name matching more surname groups than this (one letter with
+  // "Contains", say) would mean downloading most of the collection. With a
+  // cemetery chosen, that cemetery's file is used instead; without one, the
+  // visitor is asked for more letters.
+  const MAX_GROUPS = 150;
   const DEFAULT_PER = 20;
   const PER_KEY = 'cemsearch.perPage';   // remembers the visitor's choice
   const FIELDS = ['last', 'lm', 'first', 'fm', 'born', 'died', 'range', 'cemetery', 'notes'];
@@ -23,13 +33,13 @@
   const form = $('search-form');
   const els = {
     summary: $('collection-summary'), status: $('results-status'), empty: $('results-empty'),
-    browseAll: $('browse-all'), tableWrap: $('results-table-wrap'), body: $('results-body'),
+    tableWrap: $('results-table-wrap'), body: $('results-body'),
     pager: $('pager'), pagerInfo: $('pager-info'), cemetery: $('cemetery'), dialog: $('record'),
     toolbar: $('results-toolbar'), range: $('results-range'),
     results: document.querySelector('.results'),
   };
 
-  let records = [];          // every record, across all cemeteries
+  let cemeteries = [];       // from the manifest, with record counts
   let results = [];          // current filtered + sorted list
   let page = 0;
   let perPage = DEFAULT_PER;
@@ -79,17 +89,63 @@
   /* ---------- Data ---------- */
 
   async function load() {
-    const data = await loadAll();
-    records = data.records;
-    for (const c of data.cemeteries) {
+    cemeteries = await loadManifest();
+    for (const c of cemeteries) {
       els.cemetery.append(el('option', { value: c.code, textContent: c.name }));
     }
-    const n = records.length.toLocaleString('en-CA');
-    const k = data.cemeteries.length;
+    const n = cemeteries.reduce((sum, c) => sum + (c.count || 0), 0).toLocaleString('en-CA');
+    const k = cemeteries.length;
     els.summary.textContent = `Searching ${n} burial records from ${k} ` +
       `cemeter${k === 1 ? 'y' : 'ies'}. More cemeteries will be added as they are converted.`;
-    els.browseAll.disabled = false;
     els.results.removeAttribute('aria-busy');
+  }
+
+  // Files already fetched this visit, so changing a filter doesn't fetch again.
+  const cache = new Map();
+  const once = (key, load) => cache.get(key) || cache.set(key, load()).get(key);
+
+  const byCode = code => cemeteries.find(c => c.code === code);
+  const tag = r => {
+    const c = byCode(r.code) || {};
+    return { ...r, cemetery: c.name || r.code, location: c.location || '', uid: `${r.code}-${r.id}` };
+  };
+  const groupRecords = key => once(`g:${key}`, () =>
+    loadSearchFile(key).then(d => (d ? d.records.map(tag) : [])));
+  const cemeteryRecords = code => once(`c:${code}`, () => {
+    const c = byCode(code);
+    return c ? loadCemetery(c) : Promise.resolve([]);
+  });
+  const surnameList = () => once('names', () => loadSearchFile('surnames').then(d => (d ? d.names : [])));
+
+  // The surname files that can hold a match for the last-name search.
+  async function surnameKeys(last, mode) {
+    if (mode === 'sounds') return [soundex(last)].filter(Boolean);
+    const keys = new Set();
+    for (const name of await surnameList()) {
+      if (nameMatches(name, last, mode)) {
+        for (const word of norm(name).split(/[\s-]+/)) keys.add(soundex(word) || '_');
+      }
+    }
+    return [...keys];
+  }
+
+  class TooBroad extends Error {}
+
+  // The records a search has to look through: the matching surname files,
+  // or a whole cemetery when there's no last name.
+  async function candidates(q) {
+    if (q.last) {
+      const keys = await surnameKeys(q.last, q.lm);
+      if (keys.length > MAX_GROUPS) {
+        if (q.cemetery) return cemeteryRecords(q.cemetery);
+        throw new TooBroad();
+      }
+      const lists = await Promise.all(keys.map(groupRecords));
+      const unique = new Map();
+      for (const r of lists.flat()) unique.set(r.uid, r);   // a record can be in several files
+      return [...unique.values()];
+    }
+    return cemeteryRecords(q.cemetery);
   }
 
   /* ---------- Search ---------- */
@@ -104,9 +160,11 @@
     for (const f of FIELDS) if (q[f] != null && form.elements[f]) form.elements[f].value = q[f];
   }
 
-  const hasCriteria = q => ['last', 'first', 'born', 'died', 'cemetery', 'notes'].some(f => q[f]);
+  // A search needs a last name or a cemetery; anything else would mean
+  // downloading every record in the collection.
+  const hasCriteria = q => Boolean(q.last || q.cemetery);
 
-  function search(q) {
+  function search(q, records) {
     const range = Number(q.range) || 0;
     const born = q.born ? Number(q.born) : null;
     const died = q.died ? Number(q.died) : null;
@@ -142,19 +200,42 @@
 
   const isDefault = (f, v) => ((f === 'lm' || f === 'fm') && v === 'contains') || (f === 'range' && v === '0');
 
-  function run(q, { updateUrl = true, browse = false } = {}) {
-    if (!browse && !hasCriteria(q)) {
-      els.status.textContent = 'Enter at least one search term.';
+  let runId = 0;   // a newer search wins if an older one is still loading
+
+  async function run(q, { updateUrl = true } = {}) {
+    if (!hasCriteria(q)) {
+      els.status.textContent = 'Enter a last name, or choose a cemetery.';
+      form.elements.last.focus();
       return;
     }
-    results = browse ? records.slice() : search(q);
+    const id = ++runId;
+    els.status.textContent = 'Searching…';
+    els.results.setAttribute('aria-busy', 'true');
+    let found;
+    try {
+      found = search(q, await candidates(q));
+    } catch (err) {
+      if (id !== runId) return;
+      els.results.removeAttribute('aria-busy');
+      if (err instanceof TooBroad) {
+        els.status.textContent = 'That last name matches too many names. Type more letters, ' +
+          'use “Starts with” or “Sounds like”, or choose a cemetery.';
+        form.elements.last.focus();
+      } else {
+        console.error(err);
+        els.status.textContent = 'Sorry, the search could not be completed. Please try again.';
+      }
+      return;
+    }
+    if (id !== runId) return;
+    els.results.removeAttribute('aria-busy');
+    results = found;
     page = 0;
     sortResults();
-    render(q, browse);
+    render(q);
     if (updateUrl) {
       const params = new URLSearchParams();
-      if (browse) params.set('all', '1');
-      else for (const f of FIELDS) if (q[f] && !isDefault(f, q[f])) params.set(f, q[f]);
+      for (const f of FIELDS) if (q[f] && !isDefault(f, q[f])) params.set(f, q[f]);
       history.replaceState(null, '', `${location.pathname}?${params}`);
       writePerToUrl();
     }
@@ -185,7 +266,7 @@
 
   /* ---------- Rendering ---------- */
 
-  function render(q, browse) {
+  function render(q) {
     const n = results.length;
     els.empty.hidden = n > 0;
     els.tableWrap.hidden = n === 0;
@@ -199,13 +280,13 @@
         el('ul', { className: 'check-list' },
           el('li', { textContent: '“Sounds like” for the last name, if you aren’t sure of the spelling' }),
           el('li', { textContent: 'Removing the dates, or widening the year range' }),
+          el('li', { textContent: 'Choosing “All cemeteries”' }),
           el('li', { textContent: 'Fewer words in “Notes contain”' })));
       return;
     }
 
-    const label = browse ? 'All records' : 'Found';
-    els.status.textContent = `${label}: ${n.toLocaleString('en-CA')} record${n === 1 ? '' : 's'}` +
-      (!browse && q.notes && n > 100 ? '. Tip: add more words to “Notes contain” to narrow this down.' : '');
+    els.status.textContent = `Found: ${n.toLocaleString('en-CA')} record${n === 1 ? '' : 's'}` +
+      (q.notes && n > 100 ? '. Tip: add more words to “Notes contain” to narrow this down.' : '');
     renderPage();
   }
 
@@ -239,17 +320,26 @@
   function openRecord(r) {
     $('record-cemetery').textContent = `${r.cemetery} Cemetery`;
     $('record-name').textContent = fullName(r);
+    $('record-name').dataset.uid = r.uid;
     $('record-dates').textContent = lifeSpan(r);
     $('record-fields').replaceChildren(...fieldList(r));
 
     $('record-memo-wrap').hidden = !r.memo;
     $('record-memo').textContent = r.memo || '';
 
+    // Others on the stone can have different surnames (a married daughter),
+    // so they come from the cemetery's own file, loaded when needed.
+    $('record-stone-wrap').hidden = true;
     const key = stoneKey(r);
-    const others = key ? records.filter(o => o !== r && stoneKey(o) === key) : [];
-    $('record-stone-wrap').hidden = others.length === 0;
-    $('record-stone').replaceChildren(...others.map(o =>
-      el('li', {}, recordLink(o, fullName(o)), el('span', { className: 'muted', textContent: ` ${shortSpan(o)}` }))));
+    if (key) {
+      cemeteryRecords(r.code).then(all => {
+        if ($('record-name').dataset.uid !== r.uid) return;   // another record opened meanwhile
+        const others = all.filter(o => o.uid !== r.uid && stoneKey(o) === key);
+        $('record-stone-wrap').hidden = others.length === 0;
+        $('record-stone').replaceChildren(...others.map(o =>
+          el('li', {}, recordLink(o, fullName(o)), el('span', { className: 'muted', textContent: ` ${shortSpan(o)}` }))));
+      }).catch(() => { /* the quick view still works without it */ });
+    }
 
     $('record-full').href = recordUrl(r);
 
@@ -275,7 +365,6 @@
     els.status.textContent = '';
     history.replaceState(null, '', location.pathname);
   });
-  els.browseAll.addEventListener('click', () => { form.reset(); run(readForm(), { browse: true }); });
 
   document.querySelectorAll('.sort').forEach(btn => btn.addEventListener('click', () => {
     sort = { key: btn.dataset.sort, dir: sort.key === btn.dataset.sort ? -sort.dir : 1 };
@@ -335,12 +424,17 @@
     if (!q.fm) q.fm = 'contains';
     if (!q.range) q.range = '0';
     writeForm(q);
-    if (params.get('all')) run(q, { updateUrl: false, browse: true });
-    else if (hasCriteria(q)) run(q, { updateUrl: false });
+    if (hasCriteria(q)) run(q, { updateUrl: false });
 
+    // A shared link to an open quick view (#r=CANTON-104-0).
     const m = location.hash.match(/^#r=(.+)$/);
-    const target = m && records.find(r => r.uid === decodeURIComponent(m[1]));
-    if (target) openRecord(target);
+    if (m) {
+      const uid = decodeURIComponent(m[1]);
+      loadForUid(uid).then(({ records }) => {
+        const target = records.find(r => r.uid === uid);
+        if (target) openRecord(target);
+      }).catch(() => {});
+    }
   }).catch(err => {
     console.error(err);
     els.summary.textContent = 'Sorry, the records could not be loaded. Please try again later.';

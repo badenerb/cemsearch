@@ -11,7 +11,7 @@ window.CemRecords = (() => {
   /* ---------- Text ---------- */
 
   // Lower-case and strip accents, for matching.
-  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
   // Standard American Soundex.
   function soundex(name) {
@@ -102,19 +102,26 @@ window.CemRecords = (() => {
     return res.json();
   });
 
-  const loadManifest = () => getJson('data/cemeteries.json').then(m => m.cemeteries);
+  // The manifest: the cemeteries (with record counts) and the search files' version.
+  let manifest = null;
+  const loadManifestData = () => manifest || (manifest = getJson('data/cemeteries.json'));
+  const loadManifest = () => loadManifestData().then(m => m.cemeteries);
+
+  // One of the search files made by scripts/build_site.py: a surname group
+  // ('H535') or the list of every surname ('surnames'). A group nobody is in
+  // has no file, so a 404 means "no records".
+  async function loadSearchFile(name) {
+    const { searchVersion = '' } = await loadManifestData();
+    const res = await fetch(`data/search/${encodeURIComponent(name)}.json?v=${searchVersion}`);
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`search file ${name}: ${res.status}`);
+    return res.json();
+  }
 
   // One cemetery's records, each tagged with its cemetery and site-wide uid.
   function loadCemetery(c) {
     return getJson(`data/${c.file}`).then(d => d.records.map(r =>
       ({ ...r, code: c.code, cemetery: c.name, location: c.location, uid: `${c.code}-${r.id}` })));
-  }
-
-  // Everything: [{ cemeteries, records }]
-  async function loadAll() {
-    const cemeteries = await loadManifest();
-    const lists = await Promise.all(cemeteries.map(loadCemetery));
-    return { cemeteries, records: lists.flat() };
   }
 
   // Just the records of the cemetery a uid belongs to.
@@ -130,6 +137,6 @@ window.CemRecords = (() => {
   return {
     norm, soundex, year, formatDate, formatAge, lifeSpan, shortSpan,
     fullName, sortName, plotParts, stoneKey, recordUrl, detailFields,
-    el, fieldList, loadManifest, loadCemetery, loadAll, loadForUid,
+    el, fieldList, loadManifest, loadCemetery, loadForUid, loadSearchFile,
   };
 })();

@@ -31,6 +31,7 @@ import html
 import json
 import re
 import shutil
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -250,6 +251,86 @@ REDIRECT = """<!DOCTYPE html>
 <body><p><a href="search.html">Search the records</a></p></body>
 </html>
 """
+
+
+# ---------------------------------------------------------------------------
+# Search index: records grouped by surname sound
+# ---------------------------------------------------------------------------
+# The search page never downloads the whole collection. Records are split
+# into small files by Soundex code (data/search/H535.json), and a search
+# fetches only the files it needs:
+#   * "Sounds like" Henwood -> the one file H535.json
+#   * Contains / Starts with / Exact -> data/search/surnames.json (every
+#     distinct surname and maiden name) says which names match; the files
+#     for those names' Soundex codes are fetched.
+# A record is filed under the code of every word of its surname and maiden
+# name, and under the old system's stored codes, so it is found by exactly
+# the searches that found it before. norm() and soundex() match records.js.
+
+SDX_CODES = {**dict.fromkeys("bfpv", "1"), **dict.fromkeys("cgjkqsxz", "2"),
+             **dict.fromkeys("dt", "3"), "l": "4", **dict.fromkeys("mn", "5"), "r": "6"}
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", (s or "").lower())
+    return re.sub(r"[\u0300-\u036f]", "", s).strip()
+
+
+def soundex(name):
+    letters = re.sub(r"[^a-z]", "", norm(name))
+    if not letters:
+        return ""
+    out, prev = letters[0].upper(), SDX_CODES.get(letters[0], "")
+    for c in letters[1:]:
+        code = SDX_CODES.get(c, "")
+        if code and code != prev:
+            out += code
+        if c not in "hw":
+            prev = code
+    return (out + "000")[:4]
+
+
+def search_keys(r):
+    """Every Soundex file a record belongs in."""
+    keys = {r.get("sdx"), r.get("msdx")}
+    for name in (r.get("surname"), r.get("maiden")):
+        keys.update(soundex(w) for w in re.split(r"[\s-]+", norm(name)))
+    return {k for k in keys if k} or {"_"}
+
+
+def build_search_index(cemeteries, records):
+    out_dir = OUT / "data" / "search"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    groups, names = {}, set()
+    for r in records:
+        rec = {k: v for k, v in r.items() if k not in ("cemetery", "location", "uid")}
+        for key in search_keys(r):
+            groups.setdefault(key, []).append(rec)
+        names.update(n for n in (r.get("surname"), r.get("maiden")) if n)
+
+    sha = hashlib.sha256()
+    for key in sorted(groups):
+        text = json.dumps({"records": groups[key]}, ensure_ascii=False, separators=(",", ":"))
+        (out_dir / f"{key}.json").write_text(text, encoding="utf-8")
+        sha.update(key.encode() + text.encode("utf-8"))
+    text = json.dumps({"names": sorted(names, key=str.lower)}, ensure_ascii=False, separators=(",", ":"))
+    (out_dir / "surnames.json").write_text(text, encoding="utf-8")
+    sha.update(text.encode("utf-8"))
+
+    # The manifest tells the browser how many records each cemetery has (so
+    # no page downloads a cemetery just to count it) and the search files'
+    # version, for cache busting.
+    manifest_path = OUT / "data" / "cemeteries.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    counts = {}
+    for r in records:
+        counts[r["code"]] = counts.get(r["code"], 0) + 1
+    for c in manifest["cemeteries"]:
+        c["count"] = counts.get(c["code"], 0)
+    manifest["searchVersion"] = sha.hexdigest()[:10]
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    sizes = sorted(f.stat().st_size for f in out_dir.glob("*.json") if f.name != "surnames.json")
+    return len(groups), (out_dir / "surnames.json").stat().st_size, sizes
 
 
 # Old cemsearch.ca record links (burial/?pid=CANTON163^1) forward to the new
@@ -810,6 +891,7 @@ def main():
     cemeteries, records = load_records()
     indexed = build_record_pages(records)
     cem_pages = build_cemetery_pages(cemeteries, records)
+    n_groups, names_size, sizes = build_search_index(cemeteries, records)
     (OUT / "burial").mkdir(exist_ok=True)
     (OUT / "burial" / "index.html").write_text(
         OLD_LINK.replace("__CODES__", json.dumps(sorted(c["code"].upper() for c in cemeteries))), encoding="utf-8")
@@ -823,6 +905,8 @@ def main():
     print(f"  {len(records)} record pages; {len(records) - len(indexed)} recent (deaths since "
           f"{RECENT_CUTOFF}) kept out of search engines")
     print(f"  {len(cem_pages)} cemetery page(s)")
+    print(f"  search: {n_groups} surname files (largest {sizes[-1] // 1024} KB, median "
+          f"{sizes[len(sizes) // 2] // 1024} KB), surname list {names_size // 1024} KB")
     print(f"  sitemap: {n_urls} URLs; robots.txt, llms.txt, 404.html")
 
 
