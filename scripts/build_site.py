@@ -316,19 +316,24 @@ def search_keys(r):
 def build_search_index(cemeteries, records):
     out_dir = OUT / "data" / "search"
     out_dir.mkdir(parents=True, exist_ok=True)
-    groups, names = {}, set()
+    groups, names = {}, {}
     for r in records:
         rec = {k: v for k, v in r.items() if k not in ("cemetery", "location", "uid")}
         for key in search_keys(r):
             groups.setdefault(key, []).append(rec)
-        names.update(n for n in (r.get("surname"), r.get("maiden")) if n)
+        for n in {r.get("surname"), r.get("maiden")} - {None, ""}:
+            names[n] = names.get(n, 0) + 1   # records with this surname or maiden name
 
     sha = hashlib.sha256()
     for key in sorted(groups):
         text = json.dumps({"records": groups[key]}, ensure_ascii=False, separators=(",", ":"))
         (out_dir / f"{key}.json").write_text(text, encoding="utf-8")
         sha.update(key.encode() + text.encode("utf-8"))
-    text = json.dumps({"names": sorted(names, key=str.lower)}, ensure_ascii=False, separators=(",", ":"))
+    # Names and, in the same order, how many records each has: enough to say
+    # how many records a too-broad "contains" search would have found.
+    ordered = sorted(names, key=str.lower)
+    text = json.dumps({"names": ordered, "counts": [names[n] for n in ordered]},
+                      ensure_ascii=False, separators=(",", ":"))
     (out_dir / "surnames.json").write_text(text, encoding="utf-8")
     sha.update(text.encode("utf-8"))
 

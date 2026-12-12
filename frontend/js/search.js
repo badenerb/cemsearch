@@ -115,26 +115,48 @@
     const c = byCode(code);
     return c ? loadCemetery(c) : Promise.resolve([]);
   });
-  const surnameList = () => once('names', () => loadSearchFile('surnames').then(d => (d ? d.names : [])));
+  const surnameList = () => once('names', () => loadSearchFile('surnames')
+    .then(d => (d ? { names: d.names, counts: d.counts || [] } : { names: [], counts: [] })));
 
   // The surname files that can hold a match for the last-name search.
   async function surnameKeys(last, mode) {
     if (mode === 'sounds') return [soundex(last)].filter(Boolean);
     const keys = new Set();
-    for (const name of await surnameList()) {
+    const { names, counts } = await surnameList();
+    let matched = 0, records = 0;
+    names.forEach((name, i) => {
       if (nameMatches(name, last, mode)) {
+        matched += 1;
+        records += counts[i] || 0;
         for (const word of norm(name).split(/[\s-]+/)) keys.add(soundex(word) || '_');
       }
-    }
+    });
+    if (keys.size > MAX_GROUPS) throw new TooBroad(matched, records);
     return [...keys];
   }
 
-  class TooBroad extends Error {}
+  // A last-name search matching so many names that loading them all would be
+  // too slow. It knows how many names matched and roughly how many records
+  // (a person matching on both surname and maiden name counts twice).
+  class TooBroad extends Error {
+    constructor(names, records) { super('too broad'); this.names = names; this.records = records; }
+  }
+
+  /* ---------- Tips for searches with too many results ---------- */
+
+  const MANY = 100;   // more results than this: suggest ways to narrow them down
+  const tutorialLink = () => el('a', { href: 'tutorial.html#searching', textContent: 'Search tips in the tutorial' });
+  const listText = items => (items.length < 2 ? items.join('')
+    : `${items.slice(0, -1).join(', ')}${items.length > 2 ? ',' : ''} or ${items.at(-1)}`);
+  function showTip(content) {
+    const tip = $('results-tip');
+    if (content) tip.replaceChildren(content); else tip.replaceChildren();
+    tip.hidden = !content;
+  }
 
   // The records a search has to look through: the matching surname files.
   async function candidates(q) {
     const keys = await surnameKeys(q.last, q.lm);
-    if (keys.length > MAX_GROUPS) throw new TooBroad();
     const lists = await Promise.all(keys.map(groupRecords));
     const unique = new Map();
     for (const r of lists.flat()) unique.set(r.uid, r);   // a record can be in several files
@@ -211,8 +233,14 @@
       if (id !== runId) return;
       els.results.removeAttribute('aria-busy');
       if (err instanceof TooBroad) {
-        els.status.textContent = 'That last name matches too many names. Type more letters, ' +
-          'or use “Starts with” or “Sounds like”.';
+        const fmt = v => v.toLocaleString('en-CA');
+        els.status.textContent = `Too many to list: “${q.last}” matches ${fmt(err.names)} last names, ` +
+          `about ${fmt(err.records)} records.`;
+        showTip(el('p', {}, 'Make the last name more specific: type more of it, or choose ',
+          el('strong', { textContent: 'Starts with' }), ', ', el('strong', { textContent: 'Exact' }), ' or ',
+          el('strong', { textContent: 'Sounds like' }), ' under “Match last name”. Then add a first name, a year or a cemetery to narrow the list. ',
+          tutorialLink()));
+        els.empty.hidden = true; els.tableWrap.hidden = true; els.pager.hidden = true; els.toolbar.hidden = true;
         form.elements.last.focus();
       } else {
         console.error(err);
@@ -261,6 +289,7 @@
 
   function render(q) {
     const n = results.length;
+    showTip(null);
     els.empty.hidden = n > 0;
     els.tableWrap.hidden = n === 0;
     els.pager.hidden = n <= perPage;
@@ -278,8 +307,20 @@
       return;
     }
 
-    els.status.textContent = `Found: ${n.toLocaleString('en-CA')} record${n === 1 ? '' : 's'}` +
-      (q.notes && n > 100 ? '. Tip: add more words to “Notes contain” to narrow this down.' : '');
+    els.status.textContent = `Found: ${n.toLocaleString('en-CA')} record${n === 1 ? '' : 's'}`;
+    if (n > MANY) {
+      // Suggest only the fields this search hasn't used yet.
+      const ideas = [
+        !q.first && 'a first name',
+        !q.born && !q.died && 'a birth or death year (with a year range if you aren’t sure)',
+        !q.cemetery && 'a cemetery',
+        q.notes ? 'more words in “Notes contain”' : null,
+      ].filter(Boolean);
+      showTip(el('p', {},
+        `That’s ${n.toLocaleString('en-CA')} records to look through. `,
+        ideas.length ? `To narrow them down, add ${listText(ideas)}. ` : 'Try a more specific last name to narrow them down. ',
+        tutorialLink()));
+    }
     renderPage();
   }
 
