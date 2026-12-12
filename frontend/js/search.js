@@ -148,10 +148,12 @@
   const tutorialLink = () => el('a', { href: 'tutorial.html#searching', textContent: 'Search tips in the tutorial' });
   const listText = items => (items.length < 2 ? items.join('')
     : `${items.slice(0, -1).join(', ')}${items.length > 2 ? ',' : ''} or ${items.at(-1)}`);
-  function showTip(content) {
+  function showTip(content, kind) {
     const tip = $('results-tip');
     if (content) tip.replaceChildren(content); else tip.replaceChildren();
     tip.hidden = !content;
+    tip.classList.toggle('results-alert', kind === 'alert');
+    tip.setAttribute('role', kind === 'alert' ? 'alert' : 'note');
   }
 
   // The records a search has to look through: the matching surname files.
@@ -234,14 +236,26 @@
       els.results.removeAttribute('aria-busy');
       if (err instanceof TooBroad) {
         const fmt = v => v.toLocaleString('en-CA');
-        els.status.textContent = `Too many to list: “${q.last}” matches ${fmt(err.names)} last names, ` +
-          `about ${fmt(err.records)} records.`;
-        showTip(el('p', {}, 'Make the last name more specific: type more of it, or choose ',
-          el('strong', { textContent: 'Starts with' }), ', ', el('strong', { textContent: 'Exact' }), ' or ',
-          el('strong', { textContent: 'Sounds like' }), ' under “Match last name”. Then add a first name, a year or a cemetery to narrow the list. ',
-          tutorialLink()));
+        els.status.textContent = 'Too many to list';
+        const icon = el('span', { className: 'alert-icon', ariaHidden: 'true', textContent: '!' });
+        showTip(el('div', { className: 'too-many' }, icon,
+          el('div', {},
+            el('p', { className: 'too-many-title', textContent: 'Too many names to list' }),
+            el('p', { className: 'too-many-count' },
+              `“${q.last}” matches `, el('strong', { textContent: `${fmt(err.names)} last names` }),
+              ', about ', el('strong', { textContent: `${fmt(err.records)} records` }), '.'),
+            el('p', {}, 'Make the last name more specific: type more of it, or choose ',
+              el('strong', { textContent: 'Starts with' }), ', ', el('strong', { textContent: 'Exact' }), ' or ',
+              el('strong', { textContent: 'Sounds like' }), ' under “Match last name”. Then add a first name, a year or a cemetery to narrow the list.'),
+            el('p', {}, tutorialLink()))), 'alert');
         els.empty.hidden = true; els.tableWrap.hidden = true; els.pager.hidden = true; els.toolbar.hidden = true;
-        form.elements.last.focus();
+        // Side-by-side layout: put the cursor back in the last name. Stacked
+        // (phones, tablets): the alert is below the form, so bring it into view.
+        if (matchMedia('(max-width: 960px)').matches) {
+          $('results-tip').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          form.elements.last.focus();
+        }
       } else {
         console.error(err);
         els.status.textContent = 'Sorry, the search could not be completed. Please try again.';

@@ -914,6 +914,20 @@ kbd {
   font-size: var(--text-sm); color: var(--color-text);
 }
 .results-tip p { margin: 0; }
+/* A search too broad to run: a big, unmissable alert in place of results. */
+.results-tip.results-alert {
+  padding: var(--space-3) var(--space-4); margin-top: var(--space-1);
+  background: #fbf3e6; border: 1px solid #e5c99a; border-left: 6px solid #c27a1a;
+  font-size: var(--text-base);
+}
+.too-many { display: flex; gap: var(--space-2); align-items: flex-start; }
+.too-many > div > p + p { margin-top: var(--space-1); }
+.alert-icon {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: #c27a1a; color: #fff; font: 700 1.4rem/1 var(--font-serif);
+}
+.too-many-title { font: var(--weight-semibold) var(--text-xl)/1.2 var(--font-serif); color: var(--color-text); }
+.too-many-count { font-size: var(--text-md); }
 .results-status { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .results-empty {
   padding: var(--space-5) var(--space-4); text-align: center;
